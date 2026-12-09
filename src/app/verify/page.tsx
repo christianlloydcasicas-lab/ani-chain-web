@@ -12,9 +12,9 @@ const STATUSES = ["MINTED", "PLEDGED AS COLLATERAL", "SETTLED", "REDEEMED", "IMP
 const publicClient = createPublicClient({
   chain: baseSepolia,
   transport: fallback([
+    http(typeof window !== "undefined" ? "/api/rpc" : "https://publicnode.com"),
     http("https://publicnode.com"),
     http("https://base.org"),
-    http(),
   ]),
 });
 

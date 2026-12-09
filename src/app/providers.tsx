@@ -12,7 +12,7 @@ const config = createConfig({
   transports: {
     [baseSepolia.id]: fallback([
       http("https://base.org"),
-      http("https://blockscout.com"),
+      http(typeof window !== "undefined" ? window.location.origin + "/api/rpc" : "https://publicnode.com"),
       ...(typeof window !== "undefined" && (window as unknown as { ethereum?: unknown }).ethereum
         ? [custom((window as unknown as { ethereum: Parameters<typeof custom>[0] }).ethereum)]
         : []),
