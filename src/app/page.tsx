@@ -1,69 +1,129 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  useAccount,
+  useConnect,
+  useDisconnect,
+  useReadContract,
+  useSwitchChain,
+} from "wagmi";
+import { ANI_RECEIPT_CONFIG } from "../contracts/aniReceiptConfig";
+import { ReceiptInspector } from "../components/ReceiptInspector";
+import { AdminPanel } from "../components/AdminPanel";
+import { WarehousePanel } from "../components/WarehousePanel";
+import { PostDryingPanel } from "../components/PostDryingPanel";
+import { LifecycleActionsPanel } from "../components/LifecycleActionsPanel";
+import { AuditorPanel } from "../components/AuditorPanel";
+import { AuditFeed } from "../components/AuditFeed";
 
 export default function Home() {
+  const [mounted, setMounted] = useState(false);
+  const [selectedReceiptId, setSelectedReceiptId] = useState("3");
+  useEffect(() => setMounted(true), []);
+
+  const { address, isConnected, chainId } = useAccount();
+  const { connect, connectors } = useConnect();
+  const { disconnect } = useDisconnect();
+  const { switchChain } = useSwitchChain();
+
+  const { data: adminRole } = useReadContract({
+    ...ANI_RECEIPT_CONFIG,
+    functionName: "DEFAULT_ADMIN_ROLE",
+  });
+  const { data: warehouseRole } = useReadContract({
+    ...ANI_RECEIPT_CONFIG,
+    functionName: "WAREHOUSE_OPERATOR_ROLE",
+  });
+  const { data: auditorRole } = useReadContract({
+    ...ANI_RECEIPT_CONFIG,
+    functionName: "AUDITOR_ROLE",
+  });
+
+  const { data: isAdmin } = useReadContract({
+    ...ANI_RECEIPT_CONFIG,
+    functionName: "hasRole",
+    args: adminRole && address ? [adminRole, address] : undefined,
+    query: { enabled: Boolean(adminRole && address) },
+  });
+  const { data: isWarehouse } = useReadContract({
+    ...ANI_RECEIPT_CONFIG,
+    functionName: "hasRole",
+    args: warehouseRole && address ? [warehouseRole, address] : undefined,
+    query: { enabled: Boolean(warehouseRole && address) },
+  });
+  const { data: isAuditor } = useReadContract({
+    ...ANI_RECEIPT_CONFIG,
+    functionName: "hasRole",
+    args: auditorRole && address ? [auditorRole, address] : undefined,
+    query: { enabled: Boolean(auditorRole && address) },
+  });
+
+  const wrongNetwork = mounted && isConnected && chainId !== ANI_RECEIPT_CONFIG.chainId;
+  const roleLabel = isAdmin
+    ? "Admin"
+    : isWarehouse
+      ? "Warehouse Operator"
+      : isAuditor
+        ? "Auditor"
+        : "Farmer / Lender";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="max-w-4xl mx-auto p-6 space-y-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <h1 className="text-2xl font-bold text-emerald-400">Ani Chain Dashboard</h1>
+          <p className="text-xs text-slate-400 font-mono">
+            Contract: {ANI_RECEIPT_CONFIG.address} (Base Sepolia)
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {!mounted ? (
+          <div className="h-9 w-32 bg-slate-800 rounded animate-pulse" />
+        ) : isConnected ? (
+          <div className="flex items-center gap-3">
+            {wrongNetwork && (
+              <button
+                onClick={() => switchChain({ chainId: ANI_RECEIPT_CONFIG.chainId })}
+                className="px-3 py-1.5 text-xs bg-rose-600 hover:bg-rose-500 text-white font-medium rounded"
+              >
+                Switch to Base Sepolia
+              </button>
+            )}
+            <div className="text-right text-xs">
+              <p className="font-mono text-slate-200">
+                {address?.slice(0, 6)}...{address?.slice(-4)}
+              </p>
+              <p className="text-emerald-400">{roleLabel}</p>
+            </div>
+            <button
+              onClick={() => disconnect()}
+              className="px-3 py-1.5 text-sm bg-slate-800 hover:bg-slate-700 rounded"
+            >
+              Disconnect
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => connect({ connector: connectors[0] })}
+            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Connect Wallet
+          </button>
+        )}
+      </header>
+
+      <ReceiptInspector lookupId={selectedReceiptId} onChangeId={setSelectedReceiptId} />
+      {mounted && isAdmin && <AdminPanel />}
+      {mounted && isWarehouse && (
+        <>
+          <WarehousePanel />
+          <PostDryingPanel />
+        </>
+      )}
+      {mounted && isAuditor && <AuditorPanel />}
+      {mounted && isConnected && <LifecycleActionsPanel />}
+      {mounted && <AuditFeed onSelectReceipt={setSelectedReceiptId} />}
+    </main>
   );
 }

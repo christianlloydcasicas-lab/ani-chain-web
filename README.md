@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ani Chain — Web Dashboard & Mobile QR Verifier (`ani-chain-web`)
 
-## Getting Started
+**Ani Chain Web** is the Next.js operator portal, lender audit registry, and smartphone QR verification app for the **Ani Chain** tokenized warehouse receipt protocol on **Base Sepolia**.
 
-First, run the development server:
+* **Live Production App:** [https://vercel.app](https://vercel.app)
+* **Smart Contract (`Base Sepolia`):** [`0x112a7D6812bD10D0ABd1BC9E060DDdB997872eA8`](https://basescan.org)
 
+---
+
+## Key Features & Architecture
+
+* **Walletless Public Audit Mode:** Anyone visiting the dashboard or scanning a sack QR tag can read real-time warehouse receipt data directly from Base Sepolia without installing MetaMask.
+* **Printable Warehouse Sack QR Tags (`ReceiptInspector.tsx`):** Generates instant QR codes and print-ready physical sack labels linking directly to `/verify?id=<receiptId>`.
+* **Mobile Smartphone Verification (`/verify?id=<id>`):** Uses multi-RPC fallback (`viem`) to display a mobile-optimized verification card showing live status (`MINTED`, `PLEDGED AS COLLATERAL`, `SETTLED`, `REDEEMED`, `IMPAIRED`), net weight, moisture content, cooperative ID, PCIC policy number, and a one-tap link to Basescan ERC-1155 token history.
+* **Live On-Chain Receipt Registry (`AuditFeed.tsx`):** Auto-syncs every 10 seconds to index all minted warehouse receipts and filter by status.
+* **Role-Gated Operator & Lender Console (`LifecycleActionsPanel.tsx`):** Connecting MetaMask dynamically unlocks authorized write actions based on the connected wallet's on-chain `AccessControl` role.
+
+---
+
+## Tech Stack
+
+* **Framework:** Next.js 16 (App Router, Turbopack) + TypeScript
+* **Web3 Client:** `wagmi` v2 + `viem` v2 (Base Sepolia multi-RPC transport)
+* **UI & QR Generation:** Tailwind CSS + `qrcode.react`
+* **Hosting:** Vercel
+
+---
+
+## Local Development Setup
+
+### Prerequisites
+* **Node.js** `v20+` (LTS)
+* **MetaMask** browser extension configured for **Base Sepolia** (`Chain ID: 84532`) for testing write transactions
+
+### Run Locally
 ```bash
+git clone <your-repo-url>/ani-chain-web.git
+cd ani-chain-web
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Live Demo Walkthrough
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Inspect Receipts (No Wallet Required):**
+   * Visit **[https://vercel.app](https://vercel.app)**.
+   * Click any row (`#1`, `#2`, or `#3`) in the **Live On-Chain Receipt Registry** to inspect its commodity, dry weight, moisture level, cooperative ID (`CDA-ISABELA-001`), PCIC policy (`PCIC-R02-2026-001`), and current lifecycle status.
+2. **Scan Sack QR Code on Mobile:**
+   * Point any smartphone camera at the QR code inside **Inspect Warehouse Receipt** (or click **Print Sack Tag**).
+   * Your phone opens `https://vercel.app<id>` and links straight to the receipt's ERC-1155 token history on Base Sepolia Basescan.
+3. **Execute Role-Gated Transactions (MetaMask Required):**
+   * Click **Connect Wallet** in the top-right header on Base Sepolia to access authorized cooperative approval, receipt minting, collateral pledging, loan settlement, redemption, or PCIC impairment panels.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT
