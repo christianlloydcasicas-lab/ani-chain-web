@@ -14,7 +14,10 @@ const ALLOWED_METHODS = new Set([
   "eth_chainId",
 ]);
 
-const CONTRACT_ADDR = ANI_RECEIPT_CONFIG.address.toLowerCase();
+const ALLOWED_TARGETS = new Set([
+  ANI_RECEIPT_CONFIG.address.toLowerCase(),
+  "0xca11bde05977b3631167028862be2a173976ca11", // Canonical Multicall3 on Base Sepolia
+]);
 
 function isAllowedPayload(payload: unknown): boolean {
   const calls = Array.isArray(payload) ? payload : [payload];
@@ -28,13 +31,13 @@ function isAllowedPayload(payload: unknown): boolean {
     if (method === "eth_call") {
       if (!Array.isArray(params) || !params[0] || typeof params[0] !== "object") return false;
       const to = (params[0] as { to?: unknown }).to;
-      if (typeof to !== "string" || to.toLowerCase() !== CONTRACT_ADDR) return false;
+      if (typeof to !== "string" || !ALLOWED_TARGETS.has(to.toLowerCase())) return false;
     }
 
     if (method === "eth_getLogs") {
       if (!Array.isArray(params) || !params[0] || typeof params[0] !== "object") return false;
       const address = (params[0] as { address?: unknown }).address;
-      if (typeof address !== "string" || address.toLowerCase() !== CONTRACT_ADDR) return false;
+      if (typeof address !== "string" || !ALLOWED_TARGETS.has(address.toLowerCase())) return false;
     }
   }
   return true;
