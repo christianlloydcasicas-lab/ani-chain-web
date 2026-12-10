@@ -118,11 +118,11 @@ export default function Home() {
       {mounted && isWarehouse && (
         <>
           <WarehousePanel />
-          <PostDryingPanel />
+          <PostDryingPanel selectedReceiptId={selectedReceiptId} />
         </>
       )}
-      {mounted && isAuditor && <AuditorPanel />}
-      {mounted && isConnected && <LifecycleActionsPanel />}
+      {mounted && isAuditor && <AuditorPanel selectedReceiptId={selectedReceiptId} />}
+      {mounted && isConnected && <LifecycleActionsPanel selectedReceiptId={selectedReceiptId} />}
       {mounted && <AuditFeed onSelectReceipt={setSelectedReceiptId} />}
     </main>
   );

@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useWriteContract } from "wagmi";
 import { ANI_RECEIPT_CONFIG } from "../contracts/aniReceiptConfig";
 
-export function PostDryingPanel() {
-  const [receiptId, setReceiptId] = useState("2");
+export function PostDryingPanel({ selectedReceiptId }: { selectedReceiptId?: string }) {
+  const [receiptId, setReceiptId] = useState(selectedReceiptId || "3");
+  useEffect(() => {
+    if (selectedReceiptId) setReceiptId(selectedReceiptId);
+  }, [selectedReceiptId]);
   const [driedWeight, setDriedWeight] = useState("4750");
   const [finalMoisture, setFinalMoisture] = useState("13");
   const { writeContract, isPending } = useWriteContract();

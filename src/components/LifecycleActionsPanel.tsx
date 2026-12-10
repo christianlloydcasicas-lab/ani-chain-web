@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAccount, useWriteContract } from "wagmi";
 import { ANI_RECEIPT_CONFIG } from "../contracts/aniReceiptConfig";
 
-export function LifecycleActionsPanel() {
+export function LifecycleActionsPanel({ selectedReceiptId }: { selectedReceiptId?: string }) {
   const { address } = useAccount();
   const { writeContract, isPending } = useWriteContract();
 
-  const [receiptId, setReceiptId] = useState("2");
+  const [receiptId, setReceiptId] = useState(selectedReceiptId || "3");
+  useEffect(() => {
+    if (selectedReceiptId) setReceiptId(selectedReceiptId);
+  }, [selectedReceiptId]);
   const [targetAddr, setTargetAddr] = useState("");
   const [payoutAmount, setPayoutAmount] = useState("150000");
 

@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useWriteContract } from "wagmi";
 import { ANI_RECEIPT_CONFIG } from "../contracts/aniReceiptConfig";
 
-export function AuditorPanel() {
-  const [receiptId, setReceiptId] = useState("2");
+export function AuditorPanel({ selectedReceiptId }: { selectedReceiptId?: string }) {
+  const [receiptId, setReceiptId] = useState(selectedReceiptId || "3");
+  useEffect(() => {
+    if (selectedReceiptId) setReceiptId(selectedReceiptId);
+  }, [selectedReceiptId]);
   const [reason, setReason] = useState("Typhoon flood water intrusion - PCIC claim filed");
   const { writeContract, isPending } = useWriteContract();
 
