@@ -105,12 +105,12 @@ function VerifyContent() {
             </div>
             <div className="pt-2">
               <a
-                href={`https://basescan.org{ANI_RECEIPT_CONFIG.address}?a=${idParam}`}
+                href={`https://blockscout.com{ANI_RECEIPT_CONFIG.address}?a=${idParam}`}
                 target="_blank"
                 rel="noreferrer"
                 className="block w-full text-center py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg text-xs"
               >
-                View ERC-1155 Token #{idParam} History on Basescan ↗
+                View ERC-1155 Token #{idParam} History on Blockscout ↗
               </a>
             </div>
           </div>
