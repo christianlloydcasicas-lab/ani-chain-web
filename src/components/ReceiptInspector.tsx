@@ -31,6 +31,9 @@ export function ReceiptInspector({
   const origin = typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
   const explorerUrl = `${origin}/verify?id=${lookupId}`;
 
+  const escapeHtml = (val: string) =>
+    val.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
   const handlePrintTag = () => {
     if (!receipt) return;
     const printWin = window.open("", "_blank", "width=420,height=520");
@@ -41,10 +44,10 @@ export function ReceiptInspector({
         <head><title>Ani Chain Sack Tag #${lookupId}</title></head>
         <body style="font-family: sans-serif; text-align: center; padding: 24px;">
           <h2 style="margin-bottom: 4px;">ANI CHAIN WAREHOUSE RECEIPT</h2>
-          <p style="margin-top: 0; color: #555;">Receipt #${lookupId} • ${receipt[5]}</p>
+          <p style="margin-top: 0; color: #555;">Receipt #${escapeHtml(lookupId)} • ${escapeHtml(String(receipt[5]))}</p>
           <div style="margin: 16px auto;">${svgEl}</div>
           <p><strong>${COMMODITIES[Number(receipt[1])]}</strong> — ${receipt[2].toString()} kg (${receipt[3].toString()}% moisture)</p>
-          <p style="font-size: 12px; color: #444;">PCIC Policy: ${receipt[6]}</p>
+          <p style="font-size: 12px; color: #444;">PCIC Policy: ${escapeHtml(String(receipt[6]))}</p>
           <p style="font-size: 10px; color: #777; word-break: break-all;">Contract: ${ANI_RECEIPT_CONFIG.address}</p>
           <script>window.onload = () => { window.print(); window.close(); };</script>
         </body>
