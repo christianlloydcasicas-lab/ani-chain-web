@@ -4,7 +4,7 @@ import { ANI_RECEIPT_CONFIG } from "../../../contracts/aniReceiptConfig";
 export async function GET() {
   try {
     const res = await fetch(
-      `https://base-sepolia.blockscout.com${ANI_RECEIPT_CONFIG.address}/logs`,
+      `https://blockscout.com${ANI_RECEIPT_CONFIG.address}/logs`,
       { cache: "no-store" }
     );
     if (!res.ok) {
