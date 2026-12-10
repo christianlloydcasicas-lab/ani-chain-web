@@ -118,11 +118,11 @@ export default function Home() {
       {mounted && isWarehouse && (
         <>
           <WarehousePanel />
-          <PostDryingPanel selectedReceiptId={selectedReceiptId} />
+          <PostDryingPanel key={`pd-${selectedReceiptId}`} selectedReceiptId={selectedReceiptId} />
         </>
       )}
-      {mounted && isAuditor && <AuditorPanel selectedReceiptId={selectedReceiptId} />}
-      {mounted && isConnected && <LifecycleActionsPanel selectedReceiptId={selectedReceiptId} />}
+      {mounted && isAuditor && <AuditorPanel key={`au-${selectedReceiptId}`} selectedReceiptId={selectedReceiptId} />}
+      {mounted && isConnected && <LifecycleActionsPanel key={`lc-${selectedReceiptId}`} selectedReceiptId={selectedReceiptId} />}
       {mounted && <AuditFeed onSelectReceipt={(id) => { setSelectedReceiptId(id); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
     </main>
   );
