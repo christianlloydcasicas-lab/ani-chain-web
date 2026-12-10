@@ -1,7 +1,7 @@
 # ANI CHAIN: Cagayan Valley Post-Harvest Warehouse Receipt Pilot
 **Unlocking Fast, Fraud-Proof Working Capital for Isabela Grain Cooperatives, Rural Banks, and Crop Insurers**
 
-- **Live Pilot Demo:** https://vercel.app
+- **Live Pilot Demo:** https://ani-chain-web.vercel.app
 - **On-Chain Registry (Base Sepolia):** `0x553c7B49C7F87187D411701E637f3CE7B4997909`
 
 ## 1. The Problem in Isabela’s Corn & Palay Supply Chain
