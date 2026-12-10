@@ -4,14 +4,10 @@ import { useEffect, useState } from "react";
 import { useAccount, useWriteContract } from "wagmi";
 import { ANI_RECEIPT_CONFIG } from "../contracts/aniReceiptConfig";
 
-export function LifecycleActionsPanel({ selectedReceiptId }: { selectedReceiptId?: string }) {
+export function LifecycleActionsPanel({ receiptId, onChangeId }: { receiptId: string; onChangeId: (id: string) => void }) {
   const { address } = useAccount();
   const { writeContract, isPending } = useWriteContract();
 
-  const [receiptId, setReceiptId] = useState(selectedReceiptId || "3");
-  useEffect(() => {
-    if (selectedReceiptId) setReceiptId(selectedReceiptId);
-  }, [selectedReceiptId]);
   const [targetAddr, setTargetAddr] = useState("");
   const [payoutAmount, setPayoutAmount] = useState("150000");
 
@@ -29,7 +25,7 @@ export function LifecycleActionsPanel({ selectedReceiptId }: { selectedReceiptId
           type="number"
           min="1"
           value={receiptId}
-          onChange={(e) => setReceiptId(e.target.value)}
+          onChange={(e) => onChangeId(e.target.value)}
           placeholder="Receipt ID"
           className="px-3 py-2 bg-slate-950 border border-slate-700 rounded"
         />

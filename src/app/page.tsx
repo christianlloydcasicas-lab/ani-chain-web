@@ -122,7 +122,7 @@ export default function Home() {
         </>
       )}
       {mounted && isAuditor && <AuditorPanel key={`au-${selectedReceiptId}`} selectedReceiptId={selectedReceiptId} />}
-      {mounted && isConnected && <LifecycleActionsPanel key={`lc-${selectedReceiptId}`} selectedReceiptId={selectedReceiptId} />}
+      {mounted && isConnected && <LifecycleActionsPanel receiptId={selectedReceiptId} onChangeId={setSelectedReceiptId} />}
       {mounted && <AuditFeed onSelectReceipt={(id) => { setSelectedReceiptId(id); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
     </main>
   );
