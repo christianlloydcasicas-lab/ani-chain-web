@@ -113,7 +113,7 @@ export default function Home() {
         )}
       </header>
 
-      <ReceiptInspector lookupId={selectedReceiptId} onChangeId={setSelectedReceiptId} />
+      <ReceiptInspector key={selectedReceiptId} lookupId={selectedReceiptId} onChangeId={setSelectedReceiptId} />
       {mounted && isAdmin && <AdminPanel />}
       {mounted && isWarehouse && (
         <>
@@ -123,7 +123,7 @@ export default function Home() {
       )}
       {mounted && isAuditor && <AuditorPanel selectedReceiptId={selectedReceiptId} />}
       {mounted && isConnected && <LifecycleActionsPanel selectedReceiptId={selectedReceiptId} />}
-      {mounted && <AuditFeed onSelectReceipt={setSelectedReceiptId} />}
+      {mounted && <AuditFeed onSelectReceipt={(id) => { setSelectedReceiptId(id); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
     </main>
   );
 }
