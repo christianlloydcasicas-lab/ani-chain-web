@@ -2,7 +2,7 @@ export const ANI_RECEIPT_CONFIG = {
   "contractName": "AniReceipt",
   "network": "baseSepolia",
   "chainId": 84532,
-  "address": "0x112a7D6812bD10D0ABd1BC9E060DDdB997872eA8",
+  "address": "0x553c7B49C7F87187D411701E637f3CE7B4997909",
   "abi": [
     {
       "inputs": [
