@@ -105,7 +105,7 @@ function VerifyContent() {
             </div>
             <div className="pt-2">
               <a
-                href={`https://blockscout.com{ANI_RECEIPT_CONFIG.address}?a=${idParam}`}
+                href={`https://blockscout.com{ANI_RECEIPT_CONFIG.address}/instance/${idParam}`}
                 target="_blank"
                 rel="noreferrer"
                 className="block w-full text-center py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg text-xs"
