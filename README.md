@@ -3,7 +3,7 @@
 **Ani Chain Web** is the Next.js operator portal, lender audit registry, and smartphone QR verification app for the **Ani Chain** tokenized warehouse receipt protocol on **Base Sepolia**.
 
 * **Live Production App:** [https://vercel.app](https://vercel.app)
-* **Smart Contract (`Base Sepolia`):** [`0x553c7B49C7F87187D411701E637f3CE7B4997909`](https://basescan.org)
+* **Smart Contract (`Base Sepolia`):** [`0x553c7B49C7F87187D411701E637f3CE7B4997909`](https://base-sepolia.blockscout.com)
 
 ---
 
@@ -11,7 +11,7 @@
 
 * **Walletless Public Audit Mode:** Anyone visiting the dashboard or scanning a sack QR tag can read real-time warehouse receipt data directly from Base Sepolia without installing MetaMask.
 * **Printable Warehouse Sack QR Tags (`ReceiptInspector.tsx`):** Generates instant QR codes and print-ready physical sack labels linking directly to `/verify?id=<receiptId>`.
-* **Mobile Smartphone Verification (`/verify?id=<id>`):** Uses multi-RPC fallback (`viem`) to display a mobile-optimized verification card showing live status (`MINTED`, `PLEDGED AS COLLATERAL`, `SETTLED`, `REDEEMED`, `IMPAIRED`), net weight, moisture content, cooperative ID, PCIC policy number, and a one-tap link to Basescan ERC-1155 token history.
+* **Mobile Smartphone Verification (`/verify?id=<id>`):** Uses multi-RPC fallback (`viem`) to display a mobile-optimized verification card showing live status (`MINTED`, `PLEDGED AS COLLATERAL`, `SETTLED`, `REDEEMED`, `IMPAIRED`), net weight, moisture content, cooperative ID, PCIC policy number, and a one-tap link to Blockscout ERC-1155 token history.
 * **Live On-Chain Receipt Registry (`AuditFeed.tsx`):** Auto-syncs every 10 seconds to index all minted warehouse receipts and filter by status.
 * **Role-Gated Operator & Lender Console (`LifecycleActionsPanel.tsx`):** Connecting MetaMask dynamically unlocks authorized write actions based on the connected wallet's on-chain `AccessControl` role.
 
@@ -50,7 +50,7 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
    * Click any row (`#1`, `#2`, or `#3`) in the **Live On-Chain Receipt Registry** to inspect its commodity, dry weight, moisture level, cooperative ID (`CDA-ISABELA-001`), PCIC policy (`PCIC-R02-2026-001`), and current lifecycle status.
 2. **Scan Sack QR Code on Mobile:**
    * Point any smartphone camera at the QR code inside **Inspect Warehouse Receipt** (or click **Print Sack Tag**).
-   * Your phone opens `https://vercel.app<id>` and links straight to the receipt's ERC-1155 token history on Base Sepolia Basescan.
+   * Your phone opens `https://vercel.app<id>` and links straight to the receipt's ERC-1155 token history on Base Sepolia Blockscout.
 3. **Execute Role-Gated Transactions (MetaMask Required):**
    * Click **Connect Wallet** in the top-right header on Base Sepolia to access authorized cooperative approval, receipt minting, collateral pledging, loan settlement, redemption, or PCIC impairment panels.
 
