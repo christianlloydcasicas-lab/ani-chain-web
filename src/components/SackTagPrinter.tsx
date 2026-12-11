@@ -64,7 +64,7 @@ export function SackTagPrinter({
               max-width: 340px;
               border: 3px solid #000000;
               border-radius: 8px;
-              padding: 16px;
+              padding: 10px;
               box-sizing: border-box;
               text-align: center;
             }
@@ -102,12 +102,12 @@ export function SackTagPrinter({
             .meta-table {
               width: 100%;
               border-collapse: collapse;
-              margin-top: 14px;
+              margin-top: 8px;
               text-align: left;
               font-size: 12px;
             }
             .meta-table td {
-              padding: 6px 4px;
+              padding: 4px 4px;
               border-top: 1px solid #cccccc;
             }
             .meta-table td.label {
@@ -120,7 +120,7 @@ export function SackTagPrinter({
               text-align: right;
             }
             .footer {
-              margin-top: 12px;
+              margin-top: 8px;
               padding-top: 8px;
               border-top: 2px dashed #000000;
               font-size: 9px;
@@ -171,7 +171,7 @@ export function SackTagPrinter({
           <div className="header">ANI CHAIN • WAREHOUSE LOT TAG</div>
 
           <div className="qr-box">
-            <QRCodeSVG value={verifyUrl} size={170} level="H" />
+            <QRCodeSVG value={verifyUrl} size={140} level="H" />
           </div>
 
           <div className="token-badge">
