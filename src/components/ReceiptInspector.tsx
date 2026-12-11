@@ -1,8 +1,8 @@
 "use client";
 
 import { useReadContract } from "wagmi";
-import { QRCodeSVG } from "qrcode.react";
 import { ANI_RECEIPT_CONFIG } from "../contracts/aniReceiptConfig";
+import { SackTagPrinter } from "./SackTagPrinter";
 
 const COMMODITIES = ["Yellow Corn", "White Corn", "Palay Rice"];
 const STATUSES = ["MINTED", "PLEDGED AS COLLATERAL", "SETTLED", "REDEEMED", "IMPAIRED"];
@@ -28,34 +28,6 @@ export function ReceiptInspector({
     },
   });
 
-  const origin = typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
-  const explorerUrl = `${origin}/verify?id=${lookupId}`;
-
-  const escapeHtml = (val: string) =>
-    val.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-
-  const handlePrintTag = () => {
-    if (!receipt) return;
-    const printWin = window.open("", "_blank", "width=420,height=520");
-    if (!printWin) return;
-    const svgEl = document.getElementById("ani-receipt-qr")?.outerHTML ?? "";
-    printWin.document.write(`
-      <html>
-        <head><title>Ani Chain Sack Tag #${lookupId}</title></head>
-        <body style="font-family: sans-serif; text-align: center; padding: 24px;">
-          <h2 style="margin-bottom: 4px;">ANI CHAIN WAREHOUSE RECEIPT</h2>
-          <p style="margin-top: 0; color: #555;">Receipt #${escapeHtml(lookupId)} • ${escapeHtml(String(receipt[5]))}</p>
-          <div style="margin: 16px auto;">${svgEl}</div>
-          <p><strong>${COMMODITIES[Number(receipt[1])]}</strong> — ${receipt[2].toString()} kg (${receipt[3].toString()}% moisture)</p>
-          <p style="font-size: 12px; color: #444;">PCIC Policy: ${escapeHtml(String(receipt[6]))}</p>
-          <p style="font-size: 10px; color: #777; word-break: break-all;">Contract: ${ANI_RECEIPT_CONFIG.address}</p>
-          <script>window.onload = () => { window.print(); window.close(); };</script>
-        </body>
-      </html>
-    `);
-    printWin.document.close();
-  };
-
   return (
     <section className="p-5 rounded-lg bg-slate-900 border border-slate-800 space-y-4">
       <div className="flex items-center justify-between">
@@ -64,7 +36,7 @@ export function ReceiptInspector({
           <p className="text-xs text-slate-400">Live auto-refresh every 5s</p>
         </div>
         <div className="flex items-center gap-2">
-          <label className="text-sm text-slate-400">Receipt ID:</label>
+          <label className="text-sm text-slate-400">Token / Receipt ID:</label>
           <input
             type="number"
             min="1"
@@ -106,11 +78,11 @@ export function ReceiptInspector({
             </div>
             <div>
               <span className="text-slate-400 block">Cooperative</span>
-              <span className="font-medium">{receipt[5]}</span>
+              <span className="font-medium">{String(receipt[5])}</span>
             </div>
             <div>
               <span className="text-slate-400 block">PCIC Policy</span>
-              <span className="font-medium">{receipt[6]}</span>
+              <span className="font-medium">{String(receipt[6])}</span>
             </div>
             <div>
               <span className="text-slate-400 block">Status</span>
@@ -118,21 +90,21 @@ export function ReceiptInspector({
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-2 border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-4">
-            <div className="bg-white p-2 rounded">
-              <QRCodeSVG id="ani-receipt-qr" value={explorerUrl} size={96} />
-            </div>
-            <button
-              onClick={handlePrintTag}
-              className="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-xs font-medium"
-            >
-              Print Sack Tag
-            </button>
+          <div className="border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-4">
+            <SackTagPrinter
+              receiptId={lookupId}
+              commodity={COMMODITIES[Number(receipt[1])]}
+              netWeightKg={receipt[2].toString()}
+              moisturePercent={receipt[3].toString()}
+              coopId={String(receipt[5])}
+              pcicPolicy={String(receipt[6])}
+              contractAddress={ANI_RECEIPT_CONFIG.address}
+            />
           </div>
         </div>
       ) : (
         !isLoading && !error && (
-          <p className="text-sm text-slate-400">No receipt found for ID #{lookupId}.</p>
+          <p className="text-sm text-slate-400">No receipt found for Token / Receipt ID #{lookupId}.</p>
         )
       )}
     </section>
