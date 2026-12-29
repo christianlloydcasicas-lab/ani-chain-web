@@ -4,3 +4,36 @@ body {
   background-color: #020617;
   color: #f1f5f9;
 }
+
+:root {
+  --ink: #07120e;
+  --ink-2: #0c1c16;
+  --panel: #10241c;
+  --line: #1e3a2e;
+  --line-2: #2a4d3d;
+  --text: #e8f2ec;
+  --muted: #8fa89b;
+  --green: #34d399;
+  --green-2: #10b981;
+  --amber: #f5b942;
+  --sky: #5cc8f5;
+  --purple: #b18cf5;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), monospace;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18); }
+  50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.05); }
+}
+
+.live-pulse {
+  animation: pulse-ring 2s infinite;
+}
