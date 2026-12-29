@@ -99,18 +99,19 @@ export function ScrollBackdrop() {
 
   return (
     <div
-      className="fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none bg-[#07130e]"
+      className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none bg-[#07130e]"
       aria-hidden="true"
     >
       {SCENES.map((scene, idx) => {
         const isActive = idx === activeIndex;
         return (
-          <div
+          <img
             key={scene.id}
-            className="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-out"
+            src={scene.imageUrl}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out"
             style={{
-              backgroundImage: `url(${scene.imageUrl})`,
-              opacity: isActive ? 0.48 : 0,
+              opacity: isActive ? 0.45 : 0,
               transform: `scale(${
                 isActive ? 1.05 + scrollOffset * 0.06 : 1.14
               }) translateY(${(scrollOffset - 0.5) * -36}px)`,
@@ -124,7 +125,7 @@ export function ScrollBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 22%, rgba(11, 29, 21, 0.45) 0%, rgba(7, 19, 14, 0.80) 76%, rgba(5, 14, 10, 0.93) 100%)",
+            "radial-gradient(circle at 50% 22%, rgba(11, 29, 21, 0.42) 0%, rgba(7, 19, 14, 0.78) 76%, rgba(5, 14, 10, 0.92) 100%)",
         }}
       />
 

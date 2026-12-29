@@ -79,7 +79,7 @@ export default function HomePage() {
   return (
     <div id="top" className="min-h-screen bg-[#07120e] text-[#e8f2ec]">
       <ScrollBackdrop />
-      <header className="sticky top-0 z-50 bg-[#07120e]/85 backdrop-blur-md border-b border-[#1e3a2e]">
+      <header className="relative z-10 sticky top-0 z-50 bg-[#07120e]/85 backdrop-blur-md border-b border-[#1e3a2e]">
         <div className="max-w-[1180px] mx-auto px-6 h-[68px] flex items-center justify-between gap-5">
           <a href="#top" className="flex items-center gap-3 font-display font-bold text-[19px]">
             <AniLogoMark className="w-[34px] h-[34px]" />
@@ -119,7 +119,7 @@ export default function HomePage() {
         )}
       </header>
 
-      <main>
+      <main className="relative z-10">
         <section id="hero" className="relative py-20 lg:py-24 overflow-hidden">
           <div className="relative max-w-[1180px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
             <div>
@@ -405,7 +405,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="border-t border-[#1e3a2e] py-10 text-[#8fa89b] text-[13px]">
+      <footer className="relative z-10 border-t border-[#1e3a2e] py-10 text-[#8fa89b] text-[13px]">
         <div className="max-w-[1180px] mx-auto px-6 flex flex-wrap justify-between gap-5 items-center">
           <div className="flex items-center gap-2.5 font-display font-bold text-base text-[#e8f2ec]">
             <AniLogoMark className="w-7 h-7" />
