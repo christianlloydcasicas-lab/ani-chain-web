@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import LandingRegistry from "@/components/LandingRegistry";
 import { AniLogoMark } from "@/components/AniLogoMark";
+import { ScrollBackdrop } from "@/components/ScrollBackdrop";
 
 const ROLES = {
   admin: {
@@ -77,6 +78,7 @@ export default function HomePage() {
 
   return (
     <div id="top" className="min-h-screen bg-[#07120e] text-[#e8f2ec]">
+      <ScrollBackdrop />
       <header className="sticky top-0 z-50 bg-[#07120e]/85 backdrop-blur-md border-b border-[#1e3a2e]">
         <div className="max-w-[1180px] mx-auto px-6 h-[68px] flex items-center justify-between gap-5">
           <a href="#top" className="flex items-center gap-3 font-display font-bold text-[19px]">
@@ -106,7 +108,7 @@ export default function HomePage() {
           </div>
         </div>
         {mobileNav && (
-          <div className="md:hidden bg-[#0c1c16] border-b border-[#1e3a2e] px-6 py-4 flex flex-col gap-3 text-sm text-[#8fa89b]">
+          <div className="md:hidden bg-[#0c1c16]/55 backdrop-blur-[2px] border-b border-[#1e3a2e] px-6 py-4 flex flex-col gap-3 text-sm text-[#8fa89b]">
             <a href="#problem" onClick={() => setMobileNav(false)}>Why</a>
             <a href="#how" onClick={() => setMobileNav(false)}>How it works</a>
             <a href="#registry" onClick={() => setMobileNav(false)}>Registry</a>
@@ -118,7 +120,7 @@ export default function HomePage() {
       </header>
 
       <main>
-        <section className="relative py-20 lg:py-24 overflow-hidden">
+        <section id="hero" className="relative py-20 lg:py-24 overflow-hidden">
           <div className="relative max-w-[1180px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
             <div>
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -163,7 +165,7 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-              <div className="sm:absolute sm:-left-4 sm:bottom-6 mt-4 sm:mt-0 bg-[#10241c] border border-[#2a4d3d] rounded-[12px] px-4 py-3.5 flex items-center gap-3 shadow-xl">
+              <div className="sm:absolute sm:-left-4 sm:bottom-6 mt-4 sm:mt-0 bg-[#10241c]/80 backdrop-blur-md border border-[#2a4d3d] rounded-[12px] px-4 py-3.5 flex items-center gap-3 shadow-xl">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#34d399] live-pulse" />
                 <div>
                   <b className="block text-[13px] font-display">Receipt #3 · MINTED</b>
@@ -173,7 +175,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <section id="problem" className="py-20 bg-[#0c1c16] border-y border-[#1e3a2e]">
+        <section id="problem" className="py-20 bg-[#0c1c16]/55 backdrop-blur-[2px] border-y border-[#1e3a2e]">
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -188,7 +190,7 @@ export default function HomePage() {
                 { num: "02 / CREDIT", title: "Stored grain can't be borrowed against", desc: "Without a trusted lien record, a cooperative's harvest sits idle while farmers wait for cash — or turn to informal lenders at punishing rates." },
                 { num: "03 / RISK", title: "Calamity wipes the record", desc: "When a typhoon floods a warehouse, nobody can prove what was lost, when, or how much — so insurance claims stall and lenders absorb the shock." },
               ].map((card) => (
-                <div key={card.num} className="bg-[#10241c] border border-[#1e3a2e] hover:border-[#2a4d3d] rounded-[14px] p-6 transition-all">
+                <div key={card.num} className="bg-[#10241c]/80 backdrop-blur-md border border-[#1e3a2e] hover:border-[#2a4d3d] rounded-[14px] p-6 transition-all">
                   <div className="font-mono-code text-xs text-[#f5b942] tracking-widest">{card.num}</div>
                   <h3 className="font-display text-[19px] font-semibold mt-3.5 mb-2.5">{card.title}</h3>
                   <p className="text-sm text-[#8fa89b]">{card.desc}</p>
@@ -214,7 +216,7 @@ export default function HomePage() {
                 { num: "03", title: "Pledge", desc: "The farmer pledges the receipt as collateral. The lien is visible on-chain, so the same lot can't be double-pledged.", tag: "PLEDGED AS COLLATERAL" },
                 { num: "04", title: "Redeem", desc: "After the loan settles, the receipt is burned and the grain is released. The full history stays auditable.", tag: "REDEEMED · BURNED" },
               ].map((s) => (
-                <div key={s.num} className="relative bg-[#10241c] border border-[#1e3a2e] rounded-[14px] p-6 overflow-hidden">
+                <div key={s.num} className="relative bg-[#10241c]/80 backdrop-blur-md border border-[#1e3a2e] rounded-[14px] p-6 overflow-hidden">
                   <span className="absolute top-3.5 right-4 font-mono-code text-[34px] font-semibold text-[#34d399]/12">{s.num}</span>
                   <h3 className="font-display text-[17px] font-semibold mb-2 mt-2">{s.title}</h3>
                   <p className="text-[13.5px] text-[#8fa89b]">{s.desc}</p>
@@ -225,7 +227,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="registry" className="py-20 bg-[#0c1c16] border-y border-[#1e3a2e]">
+        <section id="registry" className="py-20 bg-[#0c1c16]/55 backdrop-blur-[2px] border-y border-[#1e3a2e]">
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -254,7 +256,7 @@ export default function HomePage() {
                     key={key}
                     onClick={() => setActiveRole(key)}
                     className={`text-left rounded-[11px] px-4 py-4 border transition-all min-w-[180px] cursor-pointer ${
-                      activeRole === key ? "border-[#34d399] bg-[#34d399]/8" : "bg-[#10241c] border-[#1e3a2e] hover:border-[#2a4d3d]"
+                      activeRole === key ? "border-[#34d399] bg-[#34d399]/8" : "bg-[#10241c]/80 backdrop-blur-md border-[#1e3a2e] hover:border-[#2a4d3d]"
                     }`}
                   >
                     <b className="block font-display text-[15px] mb-0.5">{ROLES[key].title}</b>
@@ -267,12 +269,12 @@ export default function HomePage() {
                   </button>
                 ))}
               </div>
-              <div className="bg-[#10241c] border border-[#2a4d3d] rounded-[16px] p-7">
+              <div className="bg-[#10241c]/80 backdrop-blur-md border border-[#2a4d3d] rounded-[16px] p-7">
                 <h3 className="font-display text-2xl font-bold mb-2">{ROLES[activeRole].title}</h3>
                 <p className="text-[15px] text-[#8fa89b] mb-6 max-w-[560px]">{ROLES[activeRole].desc}</p>
                 <div className="grid gap-3">
                   {ROLES[activeRole].actions.map((act, idx) => (
-                    <div key={act.t} className="flex gap-3.5 items-start bg-[#0c1c16] border border-[#1e3a2e] rounded-[10px] p-4">
+                    <div key={act.t} className="flex gap-3.5 items-start bg-[#0c1c16]/55 backdrop-blur-[2px] border border-[#1e3a2e] rounded-[10px] p-4">
                       <span className="flex-none w-6 h-6 rounded-[7px] bg-[#34d399]/12 text-[#34d399] font-mono-code text-xs grid place-items-center font-semibold">
                         {idx + 1}
                       </span>
@@ -287,7 +289,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <section id="lifecycle" className="py-20 bg-[#0c1c16] border-y border-[#1e3a2e]">
+        <section id="lifecycle" className="py-20 bg-[#0c1c16]/55 backdrop-blur-[2px] border-y border-[#1e3a2e]">
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -296,14 +298,14 @@ export default function HomePage() {
               <h2 className="font-display text-3xl sm:text-[42px] font-bold my-3.5">From sack to settlement.</h2>
               <p className="text-[#8fa89b] text-base">Step through the lifecycle of a single receipt and see which role acts at each stage.</p>
             </div>
-            <div className="bg-[#10241c] border border-[#2a4d3d] rounded-[18px] p-7">
+            <div className="bg-[#10241c]/80 backdrop-blur-md border border-[#2a4d3d] rounded-[18px] p-7">
               <div className="flex items-center overflow-x-auto pb-2 mb-7">
                 {STAGES.map((st, idx) => {
                   const isDone = idx < lcIndex;
                   const isCurrent = idx === lcIndex;
                   return (
                     <div key={st.label} onClick={() => setLcIndex(idx)} className="flex-1 min-w-[110px] text-center relative cursor-pointer">
-                      <div className={`w-11 h-11 rounded-full mx-auto mb-2.5 grid place-items-center border font-mono-code text-[13px] relative z-10 ${isCurrent ? "bg-[#34d399] border-[#34d399] text-[#04140d] font-bold" : isDone ? "bg-[#34d399]/15 border-[#34d399] text-[#34d399]" : "bg-[#0c1c16] border-[#2a4d3d] text-[#8fa89b]"}`}>
+                      <div className={`w-11 h-11 rounded-full mx-auto mb-2.5 grid place-items-center border font-mono-code text-[13px] relative z-10 ${isCurrent ? "bg-[#34d399] border-[#34d399] text-[#04140d] font-bold" : isDone ? "bg-[#34d399]/15 border-[#34d399] text-[#34d399]" : "bg-[#0c1c16]/55 backdrop-blur-[2px] border-[#2a4d3d] text-[#8fa89b]"}`}>
                         {idx + 1}
                       </div>
                       <div className={`text-xs font-medium ${isCurrent || isDone ? "text-[#e8f2ec]" : "text-[#8fa89b]"}`}>{st.label}</div>
@@ -311,7 +313,7 @@ export default function HomePage() {
                   );
                 })}
               </div>
-              <div className="bg-[#0c1c16] border border-[#1e3a2e] rounded-[12px] p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+              <div className="bg-[#0c1c16]/55 backdrop-blur-[2px] border border-[#1e3a2e] rounded-[12px] p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
                 <div>
                   <div className="font-mono-code text-[11px] text-[#34d399] tracking-widest uppercase mb-1.5">{STAGES[lcIndex].who}</div>
                   <h4 className="font-display text-lg font-semibold mb-1.5">{STAGES[lcIndex].title}</h4>
@@ -336,18 +338,18 @@ export default function HomePage() {
               <p className="text-[#8fa89b] text-base">Ani Chain is a permissioned ERC-1155 registry deployed on Base Sepolia, with role-based access control and a public read path.</p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-[#10241c] border border-[#1e3a2e] rounded-[16px] p-7">
+              <div className="bg-[#10241c]/80 backdrop-blur-md border border-[#1e3a2e] rounded-[16px] p-7">
                 <h3 className="font-display text-[19px] font-semibold mb-4">Contract</h3>
                 <div className="flex justify-between gap-4 py-2.5 border-b border-[#1e3a2e] text-[13.5px]"><span className="text-[#8fa89b]">Network</span><b className="font-mono-code text-xs font-medium">Base Sepolia (84532)</b></div>
                 <div className="flex justify-between gap-4 py-2.5 border-b border-[#1e3a2e] text-[13.5px]"><span className="text-[#8fa89b]">Standard</span><b className="font-mono-code text-xs font-medium">ERC-1155</b></div>
                 <div className="flex justify-between gap-4 py-2.5 border-b border-[#1e3a2e] text-[13.5px]"><span className="text-[#8fa89b]">Access control</span><b className="font-mono-code text-xs font-medium text-right">DEFAULT_ADMIN · WAREHOUSE_OPERATOR · AUDITOR</b></div>
                 <div className="flex justify-between gap-4 py-2.5 text-[13.5px]"><span className="text-[#8fa89b]">Receipt states</span><b className="font-mono-code text-xs font-medium text-right">MINTED · PLEDGED · REDEEMED · IMPAIRED</b></div>
-                <div className="flex items-center gap-2.5 bg-[#0c1c16] border border-[#1e3a2e] rounded-[9px] p-3 mt-4">
+                <div className="flex items-center gap-2.5 bg-[#0c1c16]/55 backdrop-blur-[2px] border border-[#1e3a2e] rounded-[9px] p-3 mt-4">
                   <code className="font-mono-code text-[11.5px] text-[#34d399] flex-1 break-all">{contractAddress}</code>
                   <button onClick={handleCopy} className="bg-[#34d399]/12 border border-[#34d399]/30 text-[#34d399] rounded-[7px] px-3 py-1.5 text-[11.5px] font-mono-code cursor-pointer">{copied ? "Copied!" : "Copy"}</button>
                 </div>
               </div>
-              <div className="bg-[#10241c] border border-[#1e3a2e] rounded-[16px] p-7">
+              <div className="bg-[#10241c]/80 backdrop-blur-md border border-[#1e3a2e] rounded-[16px] p-7">
                 <h3 className="font-display text-[19px] font-semibold mb-4">What the chain proves</h3>
                 <ul className="grid gap-3 text-sm text-[#c3d5cb]">
                   {[
@@ -366,7 +368,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="faq" className="py-20 bg-[#0c1c16] border-t border-[#1e3a2e]">
+        <section id="faq" className="py-20 bg-[#0c1c16]/55 backdrop-blur-[2px] border-t border-[#1e3a2e]">
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -376,7 +378,7 @@ export default function HomePage() {
             </div>
             <div className="grid gap-2.5 max-w-[820px]">
               {FAQS.map((item, idx) => (
-                <div key={item.q} className="bg-[#10241c] border border-[#1e3a2e] rounded-[12px] overflow-hidden">
+                <div key={item.q} className="bg-[#10241c]/80 backdrop-blur-md border border-[#1e3a2e] rounded-[12px] overflow-hidden">
                   <button onClick={() => setOpenFaq(openFaq === idx ? null : idx)} className="w-full text-left px-5 py-4 font-display text-[15.5px] font-medium flex justify-between items-center gap-4 cursor-pointer">
                     <span>{item.q}</span>
                     <span className={`text-[#34d399] font-mono-code text-lg transition-transform ${openFaq === idx ? "rotate-45" : ""}`}>+</span>
