@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import LandingRegistry from "@/components/LandingRegistry";
+import { AniLogoMark } from "@/components/AniLogoMark";
 
 const ROLES = {
   admin: {
@@ -79,9 +80,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 bg-[#07120e]/85 backdrop-blur-md border-b border-[#1e3a2e]">
         <div className="max-w-[1180px] mx-auto px-6 h-[68px] flex items-center justify-between gap-5">
           <a href="#top" className="flex items-center gap-3 font-display font-bold text-[19px]">
-            <span className="w-[34px] h-[34px] rounded-[9px] bg-[#34d399] grid place-items-center text-[#04140d] font-bold text-[17px]">
-              A
-            </span>
+            <AniLogoMark className="w-[34px] h-[34px]" />
             <span>
               Ani Chain
               <small className="block font-mono-code text-[9px] tracking-[0.16em] text-[#8fa89b] font-normal uppercase">
@@ -407,7 +406,7 @@ export default function HomePage() {
       <footer className="border-t border-[#1e3a2e] py-10 text-[#8fa89b] text-[13px]">
         <div className="max-w-[1180px] mx-auto px-6 flex flex-wrap justify-between gap-5 items-center">
           <div className="flex items-center gap-2.5 font-display font-bold text-base text-[#e8f2ec]">
-            <span className="w-7 h-7 rounded-lg bg-[#34d399] grid place-items-center text-[#04140d] text-sm">A</span>
+            <AniLogoMark className="w-7 h-7" />
             <span>Ani Chain</span>
           </div>
           <div className="font-mono-code text-[11px]">

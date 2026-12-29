@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AniLogoMark } from "@/components/AniLogoMark";
 import {
   useAccount,
   useConnect,
@@ -71,11 +72,14 @@ export default function Home() {
   return (
     <main className="max-w-4xl mx-auto p-6 space-y-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
-        <div>
-          <h1 className="text-2xl font-bold text-emerald-400">Ani Chain Dashboard</h1>
+        <div className="flex items-center gap-3">
+          <AniLogoMark className="w-9 h-9" />
+          <div>
+            <h1 className="text-2xl font-bold text-emerald-400">Ani Chain Dashboard</h1>
           <p className="text-xs text-slate-400 font-mono">
             Contract: {ANI_RECEIPT_CONFIG.address} (Base Sepolia)
           </p>
+          </div>
         </div>
 
         {!mounted ? (
