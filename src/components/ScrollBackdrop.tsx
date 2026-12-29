@@ -2,8 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 
-const HOST = ["images", "unsplash", "com"].join(".");
-const PARAMS = "?auto=format&fit=crop&w=1920&q=80";
+const UNSPLASH = ["unsplash", "com"].join(".");
 
 export type BackdropScene = {
   id: string;
@@ -14,43 +13,43 @@ export type BackdropScene = {
 export const SCENES: BackdropScene[] = [
   {
     id: "hero",
-    label: "Southeast Asian Rice Terraces & Harvest",
-    imageUrl: `https://${HOST}/photo-1500382017468-9049fed747ef${PARAMS}`,
+    label: "Filipino Farmer in Harvested Rice Field · Bohol, Philippines",
+    imageUrl: `https://${UNSPLASH}/photos/Nwe-2ZL9W-E/download?force=true&w=1920`,
   },
   {
     id: "problem",
-    label: "Smallholder Rice Farmers in the Field",
-    imageUrl: `https://${HOST}/photo-1530836369250-ef72a3f5cda8${PARAMS}`,
+    label: "Filipino Farmers Planting Rice · Siargao, Philippines",
+    imageUrl: `https://${UNSPLASH}/photos/nKsAB0kH190/download?force=true&w=1920`,
   },
   {
     id: "how",
-    label: "Golden Yellow Corn Harvest",
-    imageUrl: `https://${HOST}/photo-1551754655-cd27e38d2076${PARAMS}`,
+    label: "Philippine Harvest Workers · Nueva Ecija, Philippines",
+    imageUrl: `https://${UNSPLASH}/photos/vkmOjr_AoS0/download?force=true&w=1920`,
   },
   {
     id: "registry",
-    label: "Grain Silos & Cooperative Storage",
-    imageUrl: `https://${HOST}/photo-1586771107445-d3ca888129ff${PARAMS}`,
+    label: "Stacked Burlap Grain Sacks in Warehouse",
+    imageUrl: `https://${UNSPLASH}/photos/SoMHwovUDqA/download?force=true&w=1920`,
   },
   {
     id: "roles",
-    label: "Harvested Grain Sacks & Logistics",
-    imageUrl: `https://${HOST}/photo-1574943320219-553eb213f72d${PARAMS}`,
+    label: "Filipino Farmer Tending Crops · Benguet, Philippines",
+    imageUrl: `https://${UNSPLASH}/photos/UfY4Ail9ypY/download?force=true&w=1920`,
   },
   {
     id: "lifecycle",
-    label: "Warehouse & Supply Chain Operations",
-    imageUrl: `https://${HOST}/photo-1595855759920-86582396756a${PARAMS}`,
+    label: "Warehouse Commodity Lot Sacks",
+    imageUrl: `https://${UNSPLASH}/photos/c9AuglIqhes/download?force=true&w=1920`,
   },
   {
     id: "tech",
-    label: "Irrigated Farmland & Agricultural Infrastructure",
-    imageUrl: `https://${HOST}/photo-1523348837708-15d4a09cfac2${PARAMS}`,
+    label: "Golden Harvest Field · Philippines",
+    imageUrl: `https://${UNSPLASH}/photos/Nwe-2ZL9W-E/download?force=true&w=1920`,
   },
   {
     id: "faq",
-    label: "Cagayan Valley Green Fields at Dusk",
-    imageUrl: `https://${HOST}/photo-1464226184884-fa280b87c399${PARAMS}`,
+    label: "Philippine Rice Field Horizon",
+    imageUrl: `https://${UNSPLASH}/photos/nKsAB0kH190/download?force=true&w=1920`,
   },
 ];
 
@@ -106,7 +105,7 @@ export function ScrollBackdrop() {
             alt=""
             className="absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out"
             style={{
-              opacity: isActive ? 0.52 : 0,
+              opacity: isActive ? 0.5 : 0,
               transform: `scale(${
                 isActive ? 1.05 + scrollOffset * 0.06 : 1.14
               }) translateY(${(scrollOffset - 0.5) * -36}px)`,
@@ -115,22 +114,12 @@ export function ScrollBackdrop() {
         );
       })}
 
-      {/* Deep forest tint & radial vignette so white & emerald text stays crisp */}
+      {/* Clean deep forest gradient wash (no gridlines) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 22%, rgba(11, 29, 21, 0.36) 0%, rgba(7, 19, 14, 0.72) 76%, rgba(5, 14, 10, 0.88) 100%)",
-        }}
-      />
-
-      {/* Subtle emerald grid overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #34d399 1px, transparent 1px), linear-gradient(to bottom, #34d399 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
+            "radial-gradient(circle at 50% 25%, rgba(10, 26, 19, 0.42) 0%, rgba(7, 19, 14, 0.78) 76%, rgba(5, 14, 10, 0.92) 100%)",
         }}
       />
     </div>

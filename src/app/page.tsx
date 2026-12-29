@@ -5,6 +5,7 @@ import Link from "next/link";
 import LandingRegistry from "@/components/LandingRegistry";
 import { AniLogoMark } from "@/components/AniLogoMark";
 import { ScrollBackdrop } from "@/components/ScrollBackdrop";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const ROLES = {
   admin: {
@@ -121,6 +122,7 @@ export default function HomePage() {
 
       <main className="relative z-10">
         <section id="hero" className="relative py-20 lg:py-24 overflow-hidden">
+          <ScrollReveal keepVisibleAfterEnter>
           <div className="relative max-w-[1180px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
             <div>
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -174,8 +176,10 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+                  </ScrollReveal>
         </section>
         <section id="problem" className="py-20 bg-[#0c1c16]/55 backdrop-blur-[2px] border-y border-[#1e3a2e]">
+          <ScrollReveal>
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -198,9 +202,11 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+                  </ScrollReveal>
         </section>
 
         <section id="how" className="py-20">
+          <ScrollReveal>
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -225,9 +231,11 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+                  </ScrollReveal>
         </section>
 
         <section id="registry" className="py-20 bg-[#0c1c16]/55 backdrop-blur-[2px] border-y border-[#1e3a2e]">
+          <ScrollReveal keepVisibleAfterEnter>
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -238,9 +246,11 @@ export default function HomePage() {
             </div>
             <LandingRegistry />
           </div>
+                  </ScrollReveal>
         </section>
 
         <section id="roles" className="py-20">
+          <ScrollReveal>
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -288,8 +298,10 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+                  </ScrollReveal>
         </section>
         <section id="lifecycle" className="py-20 bg-[#0c1c16]/55 backdrop-blur-[2px] border-y border-[#1e3a2e]">
+          <ScrollReveal>
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -326,9 +338,11 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+                  </ScrollReveal>
         </section>
 
         <section id="tech" className="py-20">
+          <ScrollReveal>
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -366,9 +380,11 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+                  </ScrollReveal>
         </section>
 
         <section id="faq" className="py-20 bg-[#0c1c16]/55 backdrop-blur-[2px] border-t border-[#1e3a2e]">
+          <ScrollReveal keepVisibleAfterEnter>
           <div className="max-w-[1180px] mx-auto px-6">
             <div className="max-w-[640px] mb-11">
               <div className="font-mono-code text-[11px] tracking-[0.18em] uppercase text-[#34d399] flex items-center gap-2.5">
@@ -388,6 +404,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+                  </ScrollReveal>
         </section>
 
         <section className="py-20">
