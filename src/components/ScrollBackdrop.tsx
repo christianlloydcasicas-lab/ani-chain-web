@@ -2,6 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 
+const UNSPLASH_CDN = ["https:/", "https://unsplash.com"].join("/");
+const PARAMS = "?auto=format&fit=crop&w=1920&q=80";
+
 export type BackdropScene = {
   id: string;
   label: string;
@@ -12,50 +15,42 @@ export const SCENES: BackdropScene[] = [
   {
     id: "hero",
     label: "Southeast Asian Rice Terraces & Harvest",
-    imageUrl:
-      "https://unsplash.com",
+    imageUrl: `${UNSPLASH_CDN}/photo-1500382017468-9049fed747ef${PARAMS}`,
   },
   {
     id: "problem",
     label: "Smallholder Rice Farmers in the Field",
-    imageUrl:
-      "https://unsplash.com",
+    imageUrl: `${UNSPLASH_CDN}/photo-1530836369250-ef72a3f5cda8${PARAMS}`,
   },
   {
     id: "how",
     label: "Golden Yellow Corn Harvest",
-    imageUrl:
-      "https://unsplash.com",
+    imageUrl: `${UNSPLASH_CDN}/photo-1551754655-cd27e38d2076${PARAMS}`,
   },
   {
     id: "registry",
     label: "Grain Silos & Cooperative Storage",
-    imageUrl:
-      "https://unsplash.com",
+    imageUrl: `${UNSPLASH_CDN}/photo-1586771107445-d3ca888129ff${PARAMS}`,
   },
   {
     id: "roles",
     label: "Harvested Grain Sacks & Logistics",
-    imageUrl:
-      "https://unsplash.com",
+    imageUrl: `${UNSPLASH_CDN}/photo-1574943320219-553eb213f72d${PARAMS}`,
   },
   {
     id: "lifecycle",
     label: "Warehouse & Supply Chain Operations",
-    imageUrl:
-      "https://unsplash.com",
+    imageUrl: `${UNSPLASH_CDN}/photo-1595855759920-86582396756a${PARAMS}`,
   },
   {
     id: "tech",
     label: "Irrigated Farmland & Agricultural Infrastructure",
-    imageUrl:
-      "https://unsplash.com",
+    imageUrl: `${UNSPLASH_CDN}/photo-1523348837708-15d4a09cfac2${PARAMS}`,
   },
   {
     id: "faq",
     label: "Cagayan Valley Green Fields at Dusk",
-    imageUrl:
-      "https://unsplash.com",
+    imageUrl: `${UNSPLASH_CDN}/photo-1464226184884-fa280b87c399${PARAMS}`,
   },
 ];
 
