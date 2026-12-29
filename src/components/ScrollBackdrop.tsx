@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 
-const UNSPLASH_CDN = ["https:/", "https://unsplash.com"].join("/");
+const HOST = ["images", "unsplash", "com"].join(".");
 const PARAMS = "?auto=format&fit=crop&w=1920&q=80";
 
 export type BackdropScene = {
@@ -15,42 +15,42 @@ export const SCENES: BackdropScene[] = [
   {
     id: "hero",
     label: "Southeast Asian Rice Terraces & Harvest",
-    imageUrl: `${UNSPLASH_CDN}/photo-1500382017468-9049fed747ef${PARAMS}`,
+    imageUrl: `https://${HOST}/photo-1500382017468-9049fed747ef${PARAMS}`,
   },
   {
     id: "problem",
     label: "Smallholder Rice Farmers in the Field",
-    imageUrl: `${UNSPLASH_CDN}/photo-1530836369250-ef72a3f5cda8${PARAMS}`,
+    imageUrl: `https://${HOST}/photo-1530836369250-ef72a3f5cda8${PARAMS}`,
   },
   {
     id: "how",
     label: "Golden Yellow Corn Harvest",
-    imageUrl: `${UNSPLASH_CDN}/photo-1551754655-cd27e38d2076${PARAMS}`,
+    imageUrl: `https://${HOST}/photo-1551754655-cd27e38d2076${PARAMS}`,
   },
   {
     id: "registry",
     label: "Grain Silos & Cooperative Storage",
-    imageUrl: `${UNSPLASH_CDN}/photo-1586771107445-d3ca888129ff${PARAMS}`,
+    imageUrl: `https://${HOST}/photo-1586771107445-d3ca888129ff${PARAMS}`,
   },
   {
     id: "roles",
     label: "Harvested Grain Sacks & Logistics",
-    imageUrl: `${UNSPLASH_CDN}/photo-1574943320219-553eb213f72d${PARAMS}`,
+    imageUrl: `https://${HOST}/photo-1574943320219-553eb213f72d${PARAMS}`,
   },
   {
     id: "lifecycle",
     label: "Warehouse & Supply Chain Operations",
-    imageUrl: `${UNSPLASH_CDN}/photo-1595855759920-86582396756a${PARAMS}`,
+    imageUrl: `https://${HOST}/photo-1595855759920-86582396756a${PARAMS}`,
   },
   {
     id: "tech",
     label: "Irrigated Farmland & Agricultural Infrastructure",
-    imageUrl: `${UNSPLASH_CDN}/photo-1523348837708-15d4a09cfac2${PARAMS}`,
+    imageUrl: `https://${HOST}/photo-1523348837708-15d4a09cfac2${PARAMS}`,
   },
   {
     id: "faq",
     label: "Cagayan Valley Green Fields at Dusk",
-    imageUrl: `${UNSPLASH_CDN}/photo-1464226184884-fa280b87c399${PARAMS}`,
+    imageUrl: `https://${HOST}/photo-1464226184884-fa280b87c399${PARAMS}`,
   },
 ];
 
@@ -106,7 +106,7 @@ export function ScrollBackdrop() {
             alt=""
             className="absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out"
             style={{
-              opacity: isActive ? 0.45 : 0,
+              opacity: isActive ? 0.52 : 0,
               transform: `scale(${
                 isActive ? 1.05 + scrollOffset * 0.06 : 1.14
               }) translateY(${(scrollOffset - 0.5) * -36}px)`,
@@ -120,7 +120,7 @@ export function ScrollBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 22%, rgba(11, 29, 21, 0.42) 0%, rgba(7, 19, 14, 0.78) 76%, rgba(5, 14, 10, 0.92) 100%)",
+            "radial-gradient(circle at 50% 22%, rgba(11, 29, 21, 0.36) 0%, rgba(7, 19, 14, 0.72) 76%, rgba(5, 14, 10, 0.88) 100%)",
         }}
       />
 
