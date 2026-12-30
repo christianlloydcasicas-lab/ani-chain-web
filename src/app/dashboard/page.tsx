@@ -12,6 +12,7 @@ import {
 } from "wagmi";
 import { ANI_RECEIPT_CONFIG } from "../../contracts/aniReceiptConfig";
 import { ReceiptInspector } from "../../components/ReceiptInspector";
+import { PilotRelayBar } from "../../components/PilotRelayBar";
 import { AdminPanel } from "../../components/AdminPanel";
 import { WarehousePanel } from "../../components/WarehousePanel";
 import { PostDryingPanel } from "../../components/PostDryingPanel";
@@ -132,6 +133,8 @@ export default function DashboardConsolePage() {
             </button>
           )}
         </div>
+
+        <PilotRelayBar selectedReceiptId={selectedReceiptId} />
 
         <ReceiptInspector
           key={selectedReceiptId}
