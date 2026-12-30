@@ -1,502 +1,522 @@
+"use client";
+
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import LandingRegistry from "@/components/LandingRegistry";
+import { PilotPacketModal } from "@/components/PilotPacketModal";
+import { AniLogoMark } from "@/components/AniLogoMark";
+import { Navbar } from "@/components/Navbar";
+import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { LANDING_COPY, Lang } from "@/lib/landingContent";
 
-const CONTRACT_ADDRESS = "0x553c4892623c2670a672C9966f0B37E3d09A7909";
-const BLOCKSCOUT_URL = `https://blockscout.com{CONTRACT_ADDRESS}`;
+export default function HomePage() {
+  const [lang, setLang] = useState<Lang>("en");
+  const [activeRole, setActiveRole] = useState<"admin" | "operator" | "farmerLender" | "auditor">("admin");
+  const [stepIdx, setStepIdx] = useState<number>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [copied, setCopied] = useState(false);
+  const [packetOpen, setPacketOpen] = useState(false);
 
-const workflowSteps = [
-  {
-    step: "01",
-    title: "CDA Cooperative Onboarding",
-    description:
-      "Accredited Isabela farmer cooperatives and bonded warehouses are registered on-chain with role-based cryptographic permissions.",
-  },
-  {
-    step: "02",
-    title: "Warehouse Intake & ERC-1155 Minting",
-    description:
-      "Dried yellow corn and palay harvests are weighed, moisture-tested (<=14%), and minted as unique lot-specific warehouse receipt tokens.",
-  },
-  {
-    step: "03",
-    title: "Post-Drying Shrinkage Audit",
-    description:
-      "Warehouse operators log verified moisture adjustments and physical sack QR tags, ensuring net weight accuracy for underwriters.",
-  },
-  {
-    step: "04",
-    title: "Non-Double-Pledgeable Bank Lien",
-    description:
-      "Cooperatives pledge digital receipts to partner rural banks. Smart contract locks mathematically prevent duplicate collateralization.",
-  },
-  {
-    step: "05",
-    title: "Loan Settlement or PCIC Indemnity",
-    description:
-      "Upon repayment, the bank releases the lien for commodity sale—or triggers transparent PCIC calamity impairment workflows if storms strike.",
-  },
-];
+  const t = LANDING_COPY[lang];
+  const contractAddress = "0x553c7B49C7F87187D411701E637f3CE7B4997909";
+  const blockscoutUrl = `https://base-sepolia.blockscout.com/address/${contractAddress}`;
 
-const stakeholders = [
-  {
-    role: "Agricultural Cooperatives",
-    subtitle: "Unlock Working Capital Without Distress Selling",
-    points: [
-      "Use stored post-harvest grain as bank-grade collateral instead of selling at depressed harvest-season farmgate prices.",
-      "Maintain transparent member-level inventory records across municipal warehouses.",
-    ],
-  },
-  {
-    role: "Rural & Thrift Banks",
-    subtitle: "Eliminate Double-Pledging & Paper Quedan Fraud",
-    points: [
-      "Verify real-time collateral encumbrance status on Base before disbursing agricultural credit.",
-      "Enforce atomic on-chain lien locks that remain active until loan settlement.",
-    ],
-  },
-  {
-    role: "Warehouse Operators",
-    subtitle: "Tamper-Proof Intake & Physical QR Verification",
-    points: [
-      "Bind physical grain stacks to immutable digital receipts via scannable mobile QR tags.",
-      "Record audited moisture readings and shrinkage adjustments with full timestamp history.",
-    ],
-  },
-  {
-    role: "Crop Insurers (PCIC)",
-    subtitle: "Auditable Policy Linking & Calamity Claims",
-    points: [
-      "Link every tokenized grain lot directly to active Philippine Crop Insurance Corporation policy numbers.",
-      "Accelerate post-typhoon loss verification through on-chain calamity impairment flags.",
-    ],
-  },
-];
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(contractAddress);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
-const verificationLayers = [
-  {
-    tool: "Slither Static Analysis",
-    scope: "Full Solidity AST & Control Flow",
-    result: "0 High / 0 Medium Findings",
-    status: "PASSED",
-  },
-  {
-    tool: "Halmos Symbolic Execution",
-    scope: "Formal Mathematical Invariant Proofs",
-    result: "Double-Pledging & Unauthorized Minting Proven Impossible",
-    status: "PROVEN",
-  },
-  {
-    tool: "Foundry Property Fuzzing",
-    scope: "Stateful Lifecycle Sequences",
-    result: "256+ Randomized Runs / 0 Reverts on Valid Transitions",
-    status: "VERIFIED",
-  },
-  {
-    tool: "Base Sepolia Deployment",
-    scope: "Live Public Testnet Contract",
-    result: "Source Code Verified on Blockscout",
-    status: "LIVE",
-  },
-];
-
-export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#14261C] selection:bg-[#1B4332] selection:text-white">
-      <header className="sticky top-0 z-50 border-b border-[#14261C]/10 bg-[#FAF9F5]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1B4332] font-bold text-[#E9C46A]">
-              AC
-            </div>
-            <div>
-              <span className="text-lg font-bold tracking-tight text-[#14261C]">
-                Ani Chain
-              </span>
-              <span className="ml-2 hidden rounded-full bg-[#1B4332]/10 px-2.5 py-0.5 text-xs font-medium text-[#1B4332] sm:inline-block">
-                RWA Infrastructure
-              </span>
-            </div>
-          </div>
+    <div id="top" className="min-h-screen bg-[#f6faf7] text-[#09452C]">
+      <PilotPacketModal open={packetOpen} onClose={() => setPacketOpen(false)} />
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-[#14261C]/80 md:flex">
-            <a href="#workflow" className="hover:text-[#1B4332]">
-              Proof Workflow
-            </a>
-            <a href="#stakeholders" className="hover:text-[#1B4332]">
-              Ecosystem Modules
-            </a>
-            <a href="#rwa-architecture" className="hover:text-[#1B4332]">
-              RWA &amp; Compliance
-            </a>
-            <a href="#security" className="hover:text-[#1B4332]">
-              Formal Verification
-            </a>
-          </nav>
+      <div className="relative z-50 bg-[#09452C] border-b border-[#0DA86B]/40 px-4 py-2 text-center font-mono-code text-xs text-[#ecfdf5]">
+        <span className="inline-block w-2 h-2 rounded-full bg-[#fbbf24] mr-2 align-middle" />
+        {t.demoBanner}
+      </div>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/verify"
-              className="hidden rounded-lg border border-[#1B4332]/25 px-4 py-2 text-sm font-semibold text-[#1B4332] transition hover:bg-[#1B4332]/5 sm:inline-flex"
-            >
-              Scan QR Tag
-            </Link>
-            <Link
-              href="/dashboard"
-              className="rounded-lg bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2D6A4F]"
-            >
-              Launch Registry
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Navbar lang={lang} setLang={setLang} />
 
-      <section className="relative overflow-hidden border-b border-[#14261C]/10 py-16 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#1B4332]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1B4332] shadow-xs">
-              <span className="h-2 w-2 rounded-full bg-emerald-600" />
-              Digital Infrastructure for Philippine Grain &amp; Rural Credit
-            </div>
-
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#14261C] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-              Verifiable Warehouse Receipts for{" "}
-              <span className="text-[#1B4332]">Bank-Grade Agribusiness.</span>
-            </h1>
-
-            <p className="mt-6 text-lg leading-relaxed text-[#14261C]/75">
-              Ani Chain transforms physical harvests stored in CDA-accredited
-              warehouses into tamper-proof, non-double-pledgeable Real-World
-              Asset (RWA) receipts—bridging Isabela farmer cooperatives, rural
-              banks, and PCIC crop insurance on Base.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/dashboard"
-                className="rounded-xl bg-[#1B4332] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#2D6A4F]"
-              >
-                Explore Live Audit Registry
-              </Link>
-              <a
-                href={BLOCKSCOUT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl border border-[#14261C]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#14261C] transition hover:border-[#1B4332]"
-              >
-                Inspect Smart Contract ↗
-              </a>
-            </div>
-
-            <div className="mt-8 flex items-center gap-6 text-xs font-medium text-[#14261C]/65">
-              <span>• ERC-1155 Commodity Standard</span>
-              <span>• Halmos Formally Verified</span>
-              <span>• Zero Speculative Token Risk</span>
-            </div>
-          </div>
-
-          <div className="relative lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#14261C]/15 bg-[#1B4332]/10 shadow-xl">
-              <Image
-                src="/images/hero-warehouse.png"
-                alt="Audited yellow corn and palay grain warehouse in Isabela, Philippines"
-                fill
-                priority
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#14261C]/60 via-transparent to-transparent" />
-
-              <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/25 bg-[#14261C]/85 p-4 text-white backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6">
-                <div className="flex items-center justify-between border-b border-white/15 pb-2.5">
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#E9C46A]">
-                      On-Chain Warehouse Receipt • ERC-1155
-                    </p>
-                    <p className="text-sm font-bold">
-                      Lot #001 • Reina Mercedes Bonded Silo
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-semibold text-emerald-300">
-                    LIEN LOCKED
-                  </span>
+      <main className="relative z-10">
+        {/* Hero Section */}
+        <section id="hero" className="relative py-16 lg:py-24 bg-gradient-to-b from-white via-[#f6faf7] to-[#eef6f1] border-b border-[#d9e6de] overflow-hidden">
+          <ScrollReveal keepVisibleAfterEnter>
+            <div className="max-w-[1180px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.06fr_0.94fr] gap-12 items-center">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#dcfce7] border border-[#bbf7d0] font-mono-code text-xs font-semibold tracking-[0.08em] uppercase text-[#09452C]">
+                  <span className="w-2 h-2 rounded-full bg-[#0DA86B]" />
+                  {t.heroTag}
                 </div>
-                <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
-                  <div>
-                    <span className="block text-white/60">Commodity</span>
-                    <span className="font-semibold">Yellow Corn (Grade A)</span>
-                  </div>
-                  <div>
-                    <span className="block text-white/60">Audited Net Mass</span>
-                    <span className="font-semibold">12,500 kg (13.6% MC)</span>
-                  </div>
-                  <div>
-                    <span className="block text-white/60">PCIC Policy</span>
-                    <span className="font-semibold">R02-ISA-2026-8841</span>
-                  </div>
+                <h1 className="font-display text-[38px] sm:text-[50px] lg:text-[56px] font-bold leading-[1.08] my-5 text-[#09452C]">
+                  {t.heroTitleLead}<em className="not-italic text-[#0DA86B]">{t.heroTitleEm}</em>.
+                </h1>
+                <p className="text-[17px] text-[#365343] max-w-[540px] mb-8 leading-relaxed">
+                  {t.heroSubtitle}
+                </p>
+                <div className="flex flex-wrap gap-3.5 mb-10">
+                  <a
+                    href="#registry"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[11px] font-semibold text-sm bg-[#0DA86B] text-white hover:bg-[#09452C] shadow-sm transition-all"
+                  >
+                    {t.ctaPrimary}
+                  </a>
+                  <a
+                    href="#flow"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[11px] font-semibold text-sm bg-white border border-[#bdd3c6] text-[#09452C] hover:border-[#0DA86B] hover:text-[#0DA86B] transition-all"
+                  >
+                    {t.ctaSecondary}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setPacketOpen(true)}
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[11px] font-semibold text-sm border border-[#fcd34d] bg-[#fffbeb] text-[#92400e] hover:bg-[#fef3c7] cursor-pointer transition-all"
+                  >
+                    Pilot Packet (PDF)
+                  </button>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section className="border-b border-[#14261C]/10 bg-white py-12">
-        <div className="mx-auto max-w-7xl px-6">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-[#1B4332]/75">
-            Engineered for the “Sentro ng Agrikultura” • Cagayan Valley (Region II)
-          </p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#14261C]/10 bg-[#FAF9F5] p-5">
-              <p className="text-3xl font-extrabold text-[#1B4332]">#1</p>
-              <p className="mt-1 text-sm font-bold">Philippine Corn Producer</p>
-              <p className="mt-1 text-xs text-[#14261C]/70">
-                Isabela anchors national yellow corn output and post-harvest milling capacity.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#14261C]/10 bg-[#FAF9F5] p-5">
-              <p className="text-3xl font-extrabold text-[#1B4332]">224%</p>
-              <p className="mt-1 text-sm font-bold">Provincial Rice Sufficiency</p>
-              <p className="mt-1 text-xs text-[#14261C]/70">
-                Supplying staple palay surpluses across Northern Luzon and Metro Manila.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#14261C]/10 bg-[#FAF9F5] p-5">
-              <p className="text-3xl font-extrabold text-[#1B4332]">₱218.9B</p>
-              <p className="mt-1 text-sm font-bold">Provincial GDP Scale</p>
-              <p className="mt-1 text-xs text-[#14261C]/70">
-                Largest economic contributor in Region II with 190+ local banking branches.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[#14261C]/10 bg-[#FAF9F5] p-5">
-              <p className="text-3xl font-extrabold text-[#1B4332]">100%</p>
-              <p className="mt-1 text-sm font-bold">Collateral Exclusivity</p>
-              <p className="mt-1 text-xs text-[#14261C]/70">
-                Cryptographic lien locks eliminate duplicate paper receipt pledging.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="workflow" className="border-b border-[#14261C]/10 py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#1B4332]">
-              Operational Lifecycle
-            </span>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              From Harvest Intake to Underwritten Liquidity in Five Steps
-            </h2>
-            <p className="mt-4 text-base text-[#14261C]/75">
-              Every state transition is recorded on <code>AniReceipt.sol</code> with strict
-              role separation between warehouse operators, lenders, and auditors.
-            </p>
-          </div>
-
-          <div className="mt-12 grid items-center gap-12 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-7">
-              {workflowSteps.map((item) => (
-                <div
-                  key={item.step}
-                  className="flex gap-4 rounded-xl border border-[#14261C]/10 bg-white p-5 shadow-2xs transition hover:border-[#1B4332]/40"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1B4332] text-sm font-bold text-[#E9C46A]">
-                    {item.step}
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[#d9e6de] pt-6">
                   <div>
-                    <h3 className="text-base font-bold text-[#14261C]">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#14261C]/75">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#14261C]/15 bg-white shadow-lg">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
-                    src="/images/workflow-inspection.png"
-                    alt="Warehouse inspector scanning QR tag and testing grain moisture"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#1B4332]">
-                    Physical-to-Digital Oracle Bridge
-                  </span>
-                  <h3 className="mt-1 text-lg font-bold">
-                    Field-Verified Quality &amp; QR Sack Tagging
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#14261C]/75">
-                    Field officers can verify any sack tag offline or online via mobile
-                    QR scan—confirming exact dry tonnage, warehouse custody, and whether a
-                    rural bank holds an active lien.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="stakeholders" className="border-b border-[#14261C]/10 bg-white py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#1B4332]">
-              Role-Based Access Control
-            </span>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Purpose-Built Infrastructure for Every Value-Chain Participant
-            </h2>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {stakeholders.map((s) => (
-              <div
-                key={s.role}
-                className="rounded-2xl border border-[#14261C]/10 bg-[#FAF9F5] p-7"
-              >
-                <span className="inline-block rounded-md bg-[#1B4332]/10 px-3 py-1 text-xs font-bold text-[#1B4332]">
-                  {s.role}
-                </span>
-                <h3 className="mt-3 text-xl font-bold text-[#14261C]">{s.subtitle}</h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#14261C]/80">
-                  {s.points.map((pt, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B4332]" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="rwa-architecture" className="border-b border-[#14261C]/10 bg-[#1B4332] py-20 text-white">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E9C46A]">
-              Real-World Asset Architecture
-            </span>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Commodity-Backed RWA by Design—Built for Regulated Finance
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/80">
-              Ani Chain treats blockchain as an institutional clearing and audit layer
-              rather than a speculative token market. Every receipt corresponds to physical,
-              insured grain in accredited storage.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <div className="rounded-xl border border-white/15 bg-white/5 p-6">
-              <h3 className="text-lg font-bold text-[#E9C46A]">
-                1:1 Physical Collateralization
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
-                Each ERC-1155 token ID tracks an audited physical lot of yellow corn or
-                palay, complete with dry weight, moisture grade, and custodian ID.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/15 bg-white/5 p-6">
-              <h3 className="text-lg font-bold text-[#E9C46A]">
-                PHP &amp; Stablecoin Settlement
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
-                No volatile native token exposure. Cooperatives and rural banks settle
-                credit facilities directly in Philippine Pesos or regulated stablecoins.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/15 bg-white/5 p-6">
-              <h3 className="text-lg font-bold text-[#E9C46A]">
-                Statutory &amp; Policy Alignment
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">
-                Designed around the Warehouse Receipts Law (Act No. 2137), CDA cooperative
-                governance, and PCIC agricultural insurance workflows.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="security" className="py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#1B4332]">
-                Mathematical &amp; Audit Assurance
-              </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight">
-                4-Layer Smart Contract Verification Pipeline
-              </h2>
-            </div>
-            <a
-              href={BLOCKSCOUT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-[#1B4332] underline underline-offset-4"
-            >
-              Contract: {CONTRACT_ADDRESS.slice(0, 8)}...{CONTRACT_ADDRESS.slice(-6)} ↗
-            </a>
-          </div>
-
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[#14261C]/15 bg-white shadow-xs">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#14261C]/10 bg-[#FAF9F5] text-xs font-bold uppercase text-[#14261C]/70">
-                <tr>
-                  <th className="px-6 py-4">Verification Layer</th>
-                  <th className="px-6 py-4">Audit Scope</th>
-                  <th className="px-6 py-4">Outcome</th>
-                  <th className="px-6 py-4 text-right">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#14261C]/10">
-                {verificationLayers.map((layer) => (
-                  <tr key={layer.tool}>
-                    <td className="px-6 py-4 font-bold text-[#14261C]">{layer.tool}</td>
-                    <td className="px-6 py-4 text-[#14261C]/75">{layer.scope}</td>
-                    <td className="px-6 py-4 text-[#14261C]/85">{layer.result}</td>
-                    <td className="px-6 py-4 text-right">
-                      <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                        {layer.status}
+                    <div className="flex items-center gap-2">
+                      <b className="font-display text-[28px] font-bold text-[#09452C]"><AnimatedCounter target={4} /></b>
+                      <span className="font-mono-code text-[10px] font-semibold px-2 py-0.5 rounded bg-[#fef3c7] text-[#92400e] border border-[#fcd34d]">
+                        {t.sampleBadge}
                       </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+                    </div>
+                    <span className="text-sm font-medium text-[#4b6658]">{t.stat1Label}</span>
+                  </div>
+                  <div>
+                    <b className="block font-display text-[28px] font-bold text-[#09452C]">{t.stat2Value}</b>
+                    <span className="text-xs font-medium text-[#4b6658] leading-snug block">{t.stat2Label}</span>
+                  </div>
+                  <div>
+                    <b className="block font-display text-[28px] font-bold text-[#09452C]">{t.stat3Value}</b>
+                    <span className="text-sm font-medium text-[#4b6658]">{t.stat3Label}</span>
+                  </div>
+                </div>
+              </div>
 
-      <footer className="border-t border-[#14261C]/10 bg-white py-10 text-sm text-[#14261C]/70">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
-          <p className="font-semibold text-[#14261C]">
-            Ani Chain Protocol • Agricultural RWA Infrastructure for the Philippines
-          </p>
-          <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="hover:text-[#1B4332]">
-              Audit Registry
-            </Link>
-            <Link href="/verify" className="hover:text-[#1B4332]">
-              QR Verifier
-            </Link>
-            <a
-              href={BLOCKSCOUT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#1B4332]"
-            >
-              Base Sepolia Explorer
-            </a>
+              {/* Editorial Warehouse Photo + Overlaid Telemetry Card */}
+              <div className="relative">
+                <div className="relative rounded-[20px] overflow-hidden border border-[#bdd3c6] bg-white shadow-xl shadow-[#09452C]/10">
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src="/images/hero-warehouse.png"
+                      alt="Audited yellow corn and palay grain warehouse in Isabela, Philippines"
+                      fill
+                      priority
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#09452C]/80 via-[#09452C]/15 to-transparent" />
+                    <div className="absolute top-4 left-4 right-4 flex flex-wrap justify-between items-center gap-2 font-mono-code text-[11px] font-semibold">
+                      <span className="bg-white/95 text-[#09452C] px-3 py-1 rounded-full shadow-xs">
+                        CDA-ISABELA-001 · <span className="text-[#b45309]">{t.sampleBadge}</span>
+                      </span>
+                      <span className="bg-[#09452C]/90 text-[#ecfdf5] border border-[#0DA86B]/50 px-3 py-1 rounded-full">
+                        REGION II · CAGAYAN VALLEY
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-white">
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-2.5">
+                        <AniLogoMark className="w-8 h-8" />
+                        <div>
+                          <div className="font-mono-code text-[10px] font-bold tracking-wider text-[#0DA86B]">
+                            COLLATERAL ASSET PROOF · ERC-1155
+                          </div>
+                          <div className="font-display text-lg font-bold text-[#09452C]">
+                            Yellow Corn · White Corn · Palay Rice
+                          </div>
+                        </div>
+                      </div>
+                      <span className="font-mono-code text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#dcfce7] text-[#14532d] border border-[#86efac]">
+                        ACTIVE
+                      </span>
+                    </div>
+                    <div className="bg-[#f6faf7] border border-[#d9e6de] rounded-[12px] px-4 py-3 flex items-center gap-3">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#16a34a] live-pulse" />
+                      <div>
+                        <b className="block text-xs font-display text-[#0f2419]">Sample Receipt #3 · White Corn · 4,150 kg</b>
+                        <span className="text-[11px] text-[#4b6658] font-mono-code">Moisture: 14% · Policy: PCIC-R02-2026-003</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* Isabela Macro Proof Strip */}
+        <section className="py-12 bg-white border-b border-[#d9e6de]">
+          <div className="max-w-[1180px] mx-auto px-6">
+            <p className="text-center font-mono-code text-xs font-bold uppercase tracking-[0.14em] text-[#15803d]">
+              Engineered for the “Sentro ng Agrikultura” · Isabela, Cagayan Valley
+            </p>
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="rounded-[14px] border border-[#d9e6de] bg-[#f6faf7] p-5">
+                <p className="font-display text-3xl font-bold text-[#09452C]">#1</p>
+                <p className="mt-1 text-sm font-bold text-[#0f2419]">Philippine Corn Producer</p>
+                <p className="mt-1 text-xs text-[#4b6658]">Anchors national yellow corn output and post-harvest milling.</p>
+              </div>
+              <div className="rounded-[14px] border border-[#d9e6de] bg-[#f6faf7] p-5">
+                <p className="font-display text-3xl font-bold text-[#09452C]">224%</p>
+                <p className="mt-1 text-sm font-bold text-[#0f2419]">Provincial Rice Sufficiency</p>
+                <p className="mt-1 text-xs text-[#4b6658]">Supplies staple palay surpluses across Northern Luzon.</p>
+              </div>
+              <div className="rounded-[14px] border border-[#d9e6de] bg-[#f6faf7] p-5">
+                <p className="font-display text-3xl font-bold text-[#09452C]">₱218.9B</p>
+                <p className="mt-1 text-sm font-bold text-[#0f2419]">Provincial GDP Scale</p>
+                <p className="mt-1 text-xs text-[#4b6658]">44.7% of Region II GRDP with 190+ local bank branches.</p>
+              </div>
+              <div className="rounded-[14px] border border-[#d9e6de] bg-[#f6faf7] p-5">
+                <p className="font-display text-3xl font-bold text-[#09452C]">100%</p>
+                <p className="mt-1 text-sm font-bold text-[#0f2419]">Collateral Exclusivity</p>
+                <p className="mt-1 text-xs text-[#4b6658]">Atomic smart contract lien locks prevent double-pledging.</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </footer>
-    </div>
-  );
+        </section>
+
+        {/* Value Gap Section */}
+        <section id="problem" className="py-20 bg-[#f6faf7] border-b border-[#d9e6de]">
+          <ScrollReveal>
+            <div className="max-w-[1180px] mx-auto px-6">
+              <div className="max-w-[660px] mb-11">
+                <div className="font-mono-code text-xs font-bold tracking-[0.16em] uppercase text-[#15803d] flex items-center gap-2.5">
+                  <span className="w-[22px] h-[2px] bg-[#15803d]" /> {t.gapTag}
+                </div>
+                <h2 className="font-display text-3xl sm:text-[42px] font-bold my-3.5 text-[#0f2419]">{t.gapTitle}</h2>
+                <p className="text-[#365343] text-base leading-relaxed">{t.gapDesc}</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {t.gaps.map((card, idx) => (
+                  <div key={card.num} className={`bg-white border border-[#d9e6de] hover:border-[#0DA86B] hover:-translate-y-1 hover:shadow-md rounded-[16px] p-6 transition-all duration-300 shadow-xs animate-fade-up stagger-${idx + 1}`}>
+{card.num}
+{card.title}
+{card.desc}
+))}
+
+
+
+                    <div className="font-mono-code text-xs font-bold text-[#b45309] tracking-widest">{card.num}</div>
+                    <h3 className="font-display text-[19px] font-bold mt-3.5 mb-2.5 text-[#0f2419]">{card.title}</h3>
+                    <p className="text-sm text-[#365343] leading-relaxed">{card.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* Interactive 5-Step Flow + Field QR Inspection Photo */}
+        <section id="flow" className="py-20 bg-white border-b border-[#d9e6de]">
+          <ScrollReveal>
+            <div className="max-w-[1180px] mx-auto px-6">
+              <div className="max-w-[660px] mb-11">
+                <div className="font-mono-code text-xs font-bold tracking-[0.16em] uppercase text-[#15803d] flex items-center gap-2.5">
+                  <span className="w-[22px] h-[2px] bg-[#15803d]" /> {t.flowTag}
+                </div>
+                <h2 className="font-display text-3xl sm:text-[42px] font-bold my-3.5 text-[#0f2419]">{t.flowTitle}</h2>
+                <p className="text-[#365343] text-base leading-relaxed">{t.flowDesc}</p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-8 items-start">
+                <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[20px] p-6 sm:p-8 shadow-sm">
+                  <div className="mb-5">
+                    <div className="flex justify-between font-mono-code text-[11px] font-semibold text-[#4b6658] mb-2">
+                      <span>CUSTODY LIFECYCLE PROGRESS</span>
+                      <span className="text-[#0DA86B]">STEP {stepIdx + 1} OF {t.stages.length}</span>
+                    </div>
+                    <div className="w-full h-2 bg-[#dce8e1] rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#09452C] to-[#0DA86B] rounded-full transition-all duration-500 ease-out"
+                        style={{ width: `${((stepIdx + 1) / t.stages.length) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-7">
+                    {t.stages.map((st, idx) => {
+                      const isCurrent = idx === stepIdx;
+                      const isDone = idx < stepIdx;
+                      return (
+                        <button
+                          key={st.label}
+                          onClick={() => setStepIdx(idx)}
+                          className={`text-left rounded-[12px] p-3.5 border transition-all cursor-pointer ${
+                            isCurrent
+                              ? "bg-[#15803d] border-[#15803d] text-white shadow-sm"
+                              : isDone
+                              ? "bg-[#dcfce7]/70 border-[#86efac] text-[#14532d]"
+                              : "bg-white border-[#d9e6de] text-[#365343] hover:border-[#15803d]"
+                          }`}
+                        >
+                          <div className={`font-mono-code text-xs font-bold mb-1 ${isCurrent ? "text-[#bbf7d0]" : "text-[#15803d]"}`}>
+                            {st.label}
+                          </div>
+                          <div className="text-xs font-medium leading-snug">{st.title}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="bg-white border border-[#d9e6de] rounded-[14px] p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+                    <div>
+                      <div className="font-mono-code text-xs font-bold text-[#15803d] tracking-wider uppercase mb-1.5">
+                        {t.stages[stepIdx].signer}
+                      </div>
+                      <h3 className="font-display text-xl font-bold mb-2 text-[#0f2419]">{t.stages[stepIdx].title}</h3>
+                      <p className="text-sm text-[#365343] max-w-[540px] leading-relaxed">{t.stages[stepIdx].desc}</p>
+                    </div>
+                    <div className="flex gap-2.5 flex-none">
+                      <button
+                        onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
+                        disabled={stepIdx === 0}
+                        className="bg-[#f6faf7] border border-[#bdd3c6] text-[#0f2419] hover:border-[#15803d] disabled:opacity-35 rounded-[10px] px-4 py-2.5 text-sm font-medium cursor-pointer"
+                      >
+                        ← Back
+                      </button>
+                      <button
+                        onClick={() => setStepIdx((i) => Math.min(t.stages.length - 1, i + 1))}
+                        disabled={stepIdx === t.stages.length - 1}
+                        className="bg-[#15803d] text-white hover:bg-[#166534] disabled:opacity-35 rounded-[10px] px-4 py-2.5 text-sm font-medium cursor-pointer"
+                      >
+                        Next →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Field QR Inspection Documentary Photo */}
+                <div className="overflow-hidden rounded-[20px] border border-[#bdd3c6] bg-[#f6faf7] shadow-sm">
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src="/images/workflow-inspection.png"
+                      alt="Warehouse inspector scanning QR tag and testing grain moisture"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <span className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-[#15803d]">
+                      Physical-to-Digital Oracle Bridge
+                    </span>
+                    <h3 className="font-display text-lg font-bold mt-1 text-[#09452C]">
+                      Field QR Sack Tagging
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#365343]">
+                      Officers and lenders scan weatherproof QR tags on stored grain sacks to verify net weight, moisture grade, and active rural bank liens.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* Live Base Sepolia Receipt Registry */}
+        <section id="registry" className="py-20 bg-[#0b1f16] text-[#eef6f1] border-b border-[#1e3a2e]">
+          <ScrollReveal keepVisibleAfterEnter>
+            <div className="max-w-[1180px] mx-auto px-6">
+              <div className="max-w-[680px] mb-11">
+                <div className="font-mono-code text-xs tracking-[0.16em] uppercase text-[#34d399] flex items-center gap-2.5">
+                  <span className="w-[22px] h-[1px] bg-[#34d399]" /> {t.registryTag} · <span className="text-[#f5b942]">{t.sampleBadge}</span>
+                </div>
+                <h2 className="font-display text-3xl sm:text-[42px] font-bold my-3.5">{t.registryTitle}</h2>
+                <p className="text-[#d4e6dc] text-base leading-relaxed">
+                  {t.registryDesc}
+                </p>
+              </div>
+              <LandingRegistry />
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* Interactive Role Switcher */}
+        <section id="roles" className="py-20 bg-white border-b border-[#d9e6de]">
+          <ScrollReveal>
+            <div className="max-w-[1180px] mx-auto px-6">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-11">
+                <div className="max-w-[660px]">
+                  <div className="font-mono-code text-xs font-bold tracking-[0.16em] uppercase text-[#0DA86B] flex items-center gap-2.5">
+                    <span className="w-[22px] h-[2px] bg-[#0DA86B]" /> {t.rolesTag}
+                  </div>
+                  <h2 className="font-display text-3xl sm:text-[42px] font-bold my-3.5 text-[#09452C]">{t.rolesTitle}</h2>
+                  <p className="text-[#365343] text-base leading-relaxed">{t.rolesDesc}</p>
+                </div>
+                <Link href="/solutions" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
+                  Compare stakeholder workflows →
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] gap-6 items-start">
+                <div className="flex lg:flex-col gap-2.5 overflow-x-auto pb-1">
+                  {(Object.keys(t.roles) as Array<keyof typeof t.roles>).map((key) => {
+                    const isActive = activeRole === key;
+                    return (
+                      <button
+                        key={key}
+                        onClick={() => setActiveRole(key)}
+                        className={`text-left rounded-[14px] px-4 py-4 border transition-all min-w-[220px] cursor-pointer ${
+                          isActive
+                            ? "border-[#0DA86B] border-l-4 bg-[#f2fbf6] text-[#09452C] shadow-sm"
+                            : "bg-[#f6faf7] border-[#d9e6de] text-[#365343] hover:border-[#0DA86B] hover:bg-white"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <b className="block font-display text-[15px] text-[#09452C]">{t.roles[key].title}</b>
+                          {isActive && <span className="text-[#0DA86B] text-xs font-bold">●</span>}
+                        </div>
+                        <span className="text-xs text-[#4b6658] mt-1 block">{t.roles[key].sub}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div key={activeRole} className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[20px] p-7 sm:p-8 shadow-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <h3 className="font-display text-2xl font-bold text-[#09452C]">{t.roles[activeRole].title}</h3>
+                    <span className="font-mono-code text-[11px] font-semibold px-3 py-1 rounded-full bg-[#dcfce7] text-[#09452C] border border-[#86efac]">
+                      {activeRole === "farmerLender" ? "ZERO WALLET REQUIRED" : "ACCREDITED ON-CHAIN SIGNER"}
+                    </span>
+                  </div>
+                  <p className="text-[15px] text-[#365343] mb-6 leading-relaxed">{t.roles[activeRole].desc}</p>
+                  <div className="grid gap-3">
+                    {t.roles[activeRole].actions.map((act, idx) => (
+                      <div key={act.t} className="flex gap-3.5 items-start bg-white border border-[#d9e6de] rounded-[13px] p-4">
+                        <span className="flex-none w-7 h-7 rounded-[8px] bg-[#09452C] text-white font-mono-code text-xs grid place-items-center font-bold">
+                          {idx + 1}
+                        </span>
+                        <div>
+                          <b className="block text-[15px] mb-1 text-[#09452C]">{act.t}</b>
+                          <p className="text-sm text-[#365343]">{act.d}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-6 pt-5 border-t border-[#d9e6de] flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs font-mono-code text-[#4b6658]">Base Sepolia AccessControl</span>
+                    <Link href="/dashboard" className="text-xs font-semibold bg-[#09452C] hover:bg-[#0DA86B] text-white px-4 py-2 rounded-[9px]">
+                      Simulate Role in Console →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* RWA Architecture & Formal Verification */}
+        <section id="security" className="py-20 bg-[#f6faf7] border-b border-[#d9e6de]">
+          <ScrollReveal>
+            <div className="max-w-[1180px] mx-auto px-6 space-y-12">
+              <div className="rounded-[24px] bg-[#09452C] p-8 sm:p-10 text-white">
+                <span className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#E9C46A]">
+                  Commodity-Backed RWA Architecture
+                </span>
+                <h2 className="font-display text-2xl sm:text-4xl font-bold mt-2">
+                  Built for Regulated Agricultural Credit
+                </h2>
+                <div className="mt-8 grid gap-5 md:grid-cols-3 text-sm">
+                  <div className="rounded-xl border border-white/15 bg-white/5 p-5">
+                    <b className="text-[#E9C46A] block mb-1.5">1:1 Physical Grain Backing</b>
+                    <p className="text-white/80">Each ERC-1155 token tracks a weighed, moisture-tested lot stored in an accredited Isabela warehouse.</p>
+                  </div>
+                  <div className="rounded-xl border border-white/15 bg-white/5 p-5">
+                    <b className="text-[#E9C46A] block mb-1.5">PHP &amp; Stablecoin Settlement</b>
+                    <p className="text-white/80">Zero speculative native token dependency; loans settle directly in Philippine Pesos or regulated stablecoins.</p>
+                  </div>
+                  <div className="rounded-xl border border-white/15 bg-white/5 p-5">
+                    <b className="text-[#E9C46A] block mb-1.5">Act No. 2137 &amp; PCIC Aligned</b>
+                    <p className="text-white/80">Complements paper quedans with cryptographic lien exclusivity and calamity impairment flags.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white border border-[#d9e6de] rounded-[18px] p-7 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <h3 className="font-display text-xl font-bold text-[#09452C]">4-Layer Smart Contract Verification</h3>
+                  <div className="flex items-center gap-2">
+                    <code className="font-mono-code text-xs bg-[#f6faf7] border border-[#bdd3c6] px-2.5 py-1 rounded text-[#15803d]">
+                      {contractAddress.slice(0, 10)}...{contractAddress.slice(-6)}
+                    </code>
+                    <button onClick={handleCopy} className="bg-[#dcfce7] text-[#14532d] font-mono-code text-xs font-semibold px-3 py-1 rounded cursor-pointer">
+                      {copied ? "Copied!" : "Copy"}
+                    </button>
+                    <a href={blockscoutUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#0DA86B] underline">
+                      Blockscout ↗
+                    </a>
+                  </div>
+                </div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                  <div className="p-4 rounded-xl bg-[#f6faf7] border border-[#d9e6de]">
+                    <b className="block text-[#09452C] mb-1">Slither Static Analysis</b>
+                    <span className="text-[#365343]">0 High / 0 Medium findings across AST</span>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#f6faf7] border border-[#d9e6de]">
+                    <b className="block text-[#09452C] mb-1">Halmos Symbolic Proofs</b>
+                    <span className="text-[#365343]">Double-pledging proven mathematically impossible</span>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#f6faf7] border border-[#d9e6de]">
+                    <b className="block text-[#09452C] mb-1">Foundry Fuzzing</b>
+                    <span className="text-[#365343]">256+ randomized lifecycle sequence runs</span>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#f6faf7] border border-[#d9e6de]">
+                    <b className="block text-[#09452C] mb-1">Base Sepolia Verified</b>
+                    <span className="text-[#365343]">Live public source code on Blockscout</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* Legal Status & FAQ */}
+        <section id="faq" className="py-20 bg-white">
+          <ScrollReveal keepVisibleAfterEnter>
+            <div className="max-w-[1180px] mx-auto px-6">
+              <div className="max-w-[660px] mb-11">
+                <div className="font-mono-code text-xs font-bold tracking-[0.16em] uppercase text-[#15803d] flex items-center gap-2.5">
+                  <span className="w-[22px] h-[2px] bg-[#15803d]" /> {t.faqTag}
+                </div>
+                <h2 className="font-display text-3xl sm:text-[42px] font-bold my-3.5 text-[#0f2419]">{t.faqTitle}</h2>
+              </div>
+              <div className="grid gap-3 max-w-[840px]">
+                {t.faqs.map((item, idx) => (
+                  <div key={item.q} className="bg-[#f6faf7] border border-[#d9e6de] rounded-[14px] overflow-hidden">
+                    <button
+                      onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+className="w-full text-left px-5 py-4 font-display text-base font-bold text-[#0f2419] flex justify-between items-center gap-4 cursor-pointer"
+>
+{item.q}
+<span className={text-[#15803d] font-mono-code text-lg font-bold transition-transform ${openFaq === idx ? "rotate-45" : ""}}>
++
+
+
+{openFaq === idx && (
+{item.a}
+)}
+
+))}
+
+
+
+AniChain
+
+Built by AniChain Labs
+
+Independent agricultural fintech R&D building Act No. 2137 & RA 11057 compliant warehouse receipt verification tools.
+Testnet Prototype · Base Sepolia · Sample Data Only
+© 2026 AniChain Labs. Not a bank or licensed warehouseman.
+
+
+
+
+);
 }
