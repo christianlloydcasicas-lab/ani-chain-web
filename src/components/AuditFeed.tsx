@@ -17,11 +17,11 @@ interface ReceiptRow {
 
 const COMMODITIES = ["Yellow Corn", "White Corn", "Palay Rice"];
 const STATUS_META: Record<number, { label: string; color: string }> = {
-  0: { label: "MINTED", color: "bg-emerald-950 text-emerald-400 border border-emerald-800" },
-  1: { label: "PLEDGED AS COLLATERAL", color: "bg-sky-950 text-sky-400 border border-sky-800" },
-  2: { label: "SETTLED", color: "bg-indigo-950 text-indigo-400 border border-indigo-800" },
-  3: { label: "REDEEMED", color: "bg-purple-950 text-purple-400 border border-purple-800" },
-  4: { label: "IMPAIRED", color: "bg-rose-950 text-rose-400 border border-rose-800" },
+  0: { label: "MINTED", color: "bg-[#dcfce7] text-[#14532d] border border-[#86efac]" },
+  1: { label: "PLEDGED AS COLLATERAL", color: "bg-[#fef3c7] text-[#92400e] border border-[#fcd34d]" },
+  2: { label: "SETTLED", color: "bg-sky-50 text-sky-800 border border-sky-200" },
+  3: { label: "REDEEMED", color: "bg-purple-50 text-purple-800 border border-purple-200" },
+  4: { label: "IMPAIRED", color: "bg-rose-50 text-rose-800 border border-rose-200" },
 };
 
 export function AuditFeed({ onSelectReceipt }: { onSelectReceipt: (id: string) => void }) {
@@ -54,13 +54,12 @@ export function AuditFeed({ onSelectReceipt }: { onSelectReceipt: (id: string) =
           bigint,
         ];
 
-        // Stop scanning once we hit the first unminted ID (id === 0n)
         if (!data || data[0] === 0n) break;
 
         const statusCode = Number(data[10]);
         const meta = STATUS_META[statusCode] ?? {
           label: "UNKNOWN",
-          color: "bg-slate-800 text-slate-300",
+          color: "bg-slate-100 text-slate-700 border border-slate-300",
         };
 
         list.push({
@@ -89,55 +88,59 @@ export function AuditFeed({ onSelectReceipt }: { onSelectReceipt: (id: string) =
   }, [fetchAllReceipts]);
 
   return (
-    <section className="p-5 rounded-lg bg-slate-900 border border-slate-800 space-y-4">
-      <div className="flex items-center justify-between">
+    <section className="rounded-[18px] bg-white border border-[#bdd3c6] p-6 shadow-xs space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold">Live On-Chain Receipt Registry</h2>
-          <p className="text-xs text-slate-400">Auto-refreshes every 10s • Click any row to inspect</p>
+          <h2 className="font-display text-xl font-bold text-[#09452C]">
+            Live On-Chain Receipt Registry
+          </h2>
+          <p className="text-xs text-[#4b6658] mt-0.5">
+            Auto-refreshes every 10s · Click any row to load into Inspector &amp; QR Tag Printer
+          </p>
         </div>
         <button
           onClick={fetchAllReceipts}
-          className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded text-xs"
+          className="px-3.5 py-1.5 bg-[#f6faf7] hover:bg-[#e5efe9] border border-[#bdd3c6] text-[#09452C] font-semibold rounded-[9px] text-xs transition-colors cursor-pointer"
         >
           Sync Now
         </button>
       </div>
 
       {loading ? (
-        <p className="text-sm text-slate-400">Reading on-chain receipts from Base Sepolia...</p>
+        <p className="text-sm text-[#4b6658]">Reading on-chain receipts from Base Sepolia...</p>
       ) : rows.length === 0 ? (
-        <p className="text-sm text-slate-400">No minted receipts found yet.</p>
+        <p className="text-sm text-[#4b6658]">No minted receipts found yet.</p>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto rounded-[12px] border border-[#d9e6de]">
           <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-slate-800 text-slate-400">
-                <th className="py-2 pr-3">ID</th>
-                <th className="py-2 pr-3">Commodity</th>
-                <th className="py-2 pr-3">Weight / Moisture</th>
-                <th className="py-2 pr-3">Cooperative</th>
-                <th className="py-2 pr-3">PCIC Policy</th>
-                <th className="py-2 text-right">Status</th>
+            <thead className="bg-[#f6faf7] border-b border-[#d9e6de] text-[#4b6658] font-mono-code uppercase">
+              <tr>
+                <th className="py-3 px-4">ID</th>
+                <th className="py-3 px-4">Commodity</th>
+                <th className="py-3 px-4">Weight / Moisture</th>
+                <th className="py-3 px-4">Cooperative</th>
+                <th className="py-3 px-4">PCIC Policy</th>
+                <th className="py-3 px-4 text-right">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-[#e5efe9]">
               {rows.map((r) => (
                 <tr
                   key={r.id}
                   onClick={() => onSelectReceipt(r.id)}
-                  className="hover:bg-slate-950/70 cursor-pointer"
+                  className="hover:bg-[#f6faf7] transition-colors cursor-pointer"
                 >
-                  <td className="py-2.5 pr-3 font-mono text-emerald-400 font-semibold">
+                  <td className="py-3 px-4 font-mono-code text-[#0DA86B] font-bold">
                     #{r.id}
                   </td>
-                  <td className="py-2.5 pr-3 font-medium text-slate-100">{r.commodity}</td>
-                  <td className="py-2.5 pr-3 text-slate-300">
+                  <td className="py-3 px-4 font-semibold text-[#09452C]">{r.commodity}</td>
+                  <td className="py-3 px-4 text-[#365343]">
                     {r.weightKg} kg ({r.moisture}%)
                   </td>
-                  <td className="py-2.5 pr-3 text-slate-300">{r.coopId}</td>
-                  <td className="py-2.5 pr-3 font-mono text-slate-400">{r.pcicPolicy}</td>
-                  <td className="py-2.5 text-right whitespace-nowrap">
-                    <span className={`px-2 py-0.5 rounded font-medium ${r.badgeColor}`}>
+                  <td className="py-3 px-4 text-[#365343]">{r.coopId}</td>
+                  <td className="py-3 px-4 font-mono-code text-[#4b6658]">{r.pcicPolicy}</td>
+                  <td className="py-3 px-4 text-right whitespace-nowrap">
+                    <span className={`px-2.5 py-0.5 rounded-full font-mono-code text-[11px] font-bold ${r.badgeColor}`}>
                       {r.status}
                     </span>
                   </td>

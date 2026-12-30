@@ -106,12 +106,12 @@ export function SackTagPrinter({
 
   return (
     <div className="flex flex-col items-center">
-      <div className="flex flex-col items-center rounded-lg border border-slate-700 bg-white p-3 text-center shadow-sm">
+      <div className="flex flex-col items-center rounded-[12px] border border-[#bdd3c6] bg-white p-3 text-center shadow-2xs">
         <QRCodeSVG value={verifyUrl} size={112} level="H" includeMargin={false} className="mx-auto block" />
-        <div className="mt-2 w-full rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold tracking-wider text-emerald-400">
+        <div className="mt-2 w-full rounded-[7px] bg-[#09452C] px-2 py-0.5 font-mono-code text-[11px] font-bold tracking-wider text-[#ecfdf5]">
           TOKEN #{receiptId}
         </div>
-        <div className="mt-1 font-mono text-[10px] font-semibold text-slate-800">
+        <div className="mt-1 font-mono-code text-[10px] font-semibold text-[#365343]">
           {resolvedQuedan} · Lien ₱{resolvedLien}
         </div>
       </div>
@@ -119,7 +119,7 @@ export function SackTagPrinter({
       <button
         type="button"
         onClick={handlePrintTag}
-        className="mt-2 w-full rounded-md border border-slate-600 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-emerald-500 hover:bg-slate-700 hover:text-white cursor-pointer"
+        className="mt-2.5 w-full rounded-[9px] bg-[#09452C] hover:bg-[#0DA86B] px-3 py-1.5 text-xs font-semibold text-white transition-colors shadow-2xs cursor-pointer"
       >
         Print Sack Tag
       </button>
@@ -127,14 +127,11 @@ export function SackTagPrinter({
       <div ref={printAreaRef} className="hidden">
         <div className="tag-container">
           <div className="header">ANI CHAIN • WAREHOUSE LOT TAG</div>
-
           <div className="qr-box">
             <QRCodeSVG value={verifyUrl} size={132} level="H" />
           </div>
-
           <div className="token-badge">TOKEN / RECEIPT #{formattedId}</div>
           <div className="sub-label">Act No. 2137 Digital Twin (Base Sepolia)</div>
-
           <table className="meta-table">
             <tbody>
               <tr>
@@ -167,7 +164,6 @@ export function SackTagPrinter({
               </tr>
             </tbody>
           </table>
-
           <div className="footer">
             <strong>SCAN TO VERIFY LIVE LIEN &amp; QUEDAN LINK:</strong>
             <br />

@@ -30,34 +30,42 @@ export function ReceiptInspector({
   });
 
   return (
-    <section className="p-5 rounded-lg bg-slate-900 border border-slate-800 space-y-4">
-      <div className="flex items-center justify-between">
+    <section className="rounded-[18px] bg-white border border-[#bdd3c6] p-6 shadow-xs space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold">Inspect Warehouse Receipt</h2>
-          <p className="text-xs text-slate-400">Live auto-refresh every 5s</p>
+          <h2 className="font-display text-xl font-bold text-[#09452C]">
+            Inspect Warehouse Receipt
+          </h2>
+          <p className="text-xs text-[#4b6658] mt-0.5">
+            Live Base Sepolia auto-refresh every 5s
+          </p>
         </div>
         <div className="flex items-center gap-2">
-          <label className="text-sm text-slate-400">Token / Receipt ID:</label>
+          <label className="text-xs font-semibold text-[#365343]">
+            Token / Receipt ID:
+          </label>
           <input
             type="number"
             min="1"
             value={lookupId}
             onChange={(e) => onChangeId(e.target.value)}
-            className="w-20 px-2 py-1 bg-slate-950 border border-slate-700 rounded text-sm"
+            className="w-20 px-3 py-1.5 bg-[#f6faf7] border border-[#bdd3c6] rounded-[9px] text-sm font-mono-code font-semibold text-[#09452C] focus:outline-none focus:border-[#0DA86B]"
           />
           <button
             onClick={() => refetch()}
-            className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded text-xs"
+            className="px-3.5 py-1.5 bg-[#f6faf7] hover:bg-[#e5efe9] border border-[#bdd3c6] text-[#09452C] font-semibold rounded-[9px] text-xs transition-colors cursor-pointer"
           >
             Refresh
           </button>
         </div>
       </div>
 
-      {isLoading && <p className="text-sm text-slate-400">Loading receipt from Base Sepolia...</p>}
+      {isLoading && (
+        <p className="text-sm text-[#4b6658]">Loading receipt from Base Sepolia...</p>
+      )}
 
       {error && (
-        <p className="text-xs text-rose-400 bg-rose-950/50 p-3 rounded border border-rose-800 font-mono">
+        <p className="text-xs text-rose-700 bg-rose-50 p-3.5 rounded-[12px] border border-rose-200 font-mono-code">
           RPC Error: {error.message}
         </p>
       )}
@@ -65,60 +73,64 @@ export function ReceiptInspector({
       {receipt && receipt[0] > BigInt(0) ? (() => {
         const meta = getQuedanMeta(lookupId, String(receipt[6]));
         return (
-        <div className="flex flex-col md:flex-row gap-4 bg-slate-950 p-4 rounded border border-slate-800 items-center justify-between">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm flex-1 w-full">
-            <div>
-              <span className="text-slate-400 block">Commodity</span>
-              <span className="font-medium">{COMMODITIES[Number(receipt[1])]}</span>
+          <div className="flex flex-col md:flex-row gap-5 bg-[#f6faf7] p-5 rounded-[14px] border border-[#d9e6de] items-center justify-between">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm flex-1 w-full">
+              <div>
+                <span className="text-xs text-[#4b6658] block mb-0.5">Commodity</span>
+                <span className="font-semibold text-[#09452C]">{COMMODITIES[Number(receipt[1])]}</span>
+              </div>
+              <div>
+                <span className="text-xs text-[#4b6658] block mb-0.5">Net Weight</span>
+                <span className="font-semibold text-[#09452C]">{receipt[2].toString()} kg</span>
+              </div>
+              <div>
+                <span className="text-xs text-[#4b6658] block mb-0.5">Moisture</span>
+                <span className="font-semibold text-[#09452C]">{receipt[3].toString()}%</span>
+              </div>
+              <div>
+                <span className="text-xs text-[#4b6658] block mb-0.5">Cooperative</span>
+                <span className="font-semibold text-[#09452C]">{String(receipt[5])}</span>
+              </div>
+              <div>
+                <span className="text-xs text-[#4b6658] block mb-0.5">PCIC Policy</span>
+                <span className="font-mono-code text-xs font-semibold text-[#09452C]">{String(receipt[6])}</span>
+              </div>
+              <div>
+                <span className="text-xs text-[#4b6658] block mb-0.5">Status</span>
+                <span className="inline-block font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] border border-[#86efac]">
+                  {STATUSES[Number(receipt[10])]}
+                </span>
+              </div>
+              <div>
+                <span className="text-xs text-[#4b6658] block mb-0.5">Paper Quedan (Act 2137)</span>
+                <span className="font-mono-code font-semibold text-[#b45309]">{meta.paperQuedanNo}</span>
+              </div>
+              <div>
+                <span className="text-xs text-[#4b6658] block mb-0.5">Prior Whse Lien</span>
+                <span className="font-mono-code font-semibold text-[#b45309]">₱{meta.warehouseLienPhp}</span>
+              </div>
             </div>
-            <div>
-              <span className="text-slate-400 block">Net Weight</span>
-              <span className="font-medium">{receipt[2].toString()} kg</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block">Moisture</span>
-              <span className="font-medium">{receipt[3].toString()}%</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block">Cooperative</span>
-              <span className="font-medium">{String(receipt[5])}</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block">PCIC Policy</span>
-              <span className="font-medium">{String(receipt[6])}</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block">Status</span>
-              <span className="font-semibold text-emerald-400">{STATUSES[Number(receipt[10])]}</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block">Paper Quedan (Act 2137)</span>
-              <span className="font-mono font-medium text-amber-300">{meta.paperQuedanNo}</span>
-            </div>
-            <div>
-              <span className="text-slate-400 block">Prior Whse Lien</span>
-              <span className="font-mono font-medium text-amber-300">₱{meta.warehouseLienPhp}</span>
-            </div>
-          </div>
 
-          <div className="border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-4">
-            <SackTagPrinter
-              receiptId={lookupId}
-              commodity={COMMODITIES[Number(receipt[1])]}
-              netWeightKg={receipt[2].toString()}
-              moisturePercent={receipt[3].toString()}
-              coopId={String(receipt[5])}
-              pcicPolicy={String(receipt[6])}
-              paperQuedanNo={meta.paperQuedanNo}
-              warehouseLienPhp={meta.warehouseLienPhp}
-              contractAddress={ANI_RECEIPT_CONFIG.address}
-            />
+            <div className="border-t md:border-t-0 md:border-l border-[#d9e6de] pt-4 md:pt-0 md:pl-5">
+              <SackTagPrinter
+                receiptId={lookupId}
+                commodity={COMMODITIES[Number(receipt[1])]}
+                netWeightKg={receipt[2].toString()}
+                moisturePercent={receipt[3].toString()}
+                coopId={String(receipt[5])}
+                pcicPolicy={String(receipt[6])}
+                paperQuedanNo={meta.paperQuedanNo}
+                warehouseLienPhp={meta.warehouseLienPhp}
+                contractAddress={ANI_RECEIPT_CONFIG.address}
+              />
+            </div>
           </div>
-        </div>
         );
       })() : (
         !isLoading && !error && (
-          <p className="text-sm text-slate-400">No receipt found for Token / Receipt ID #{lookupId}.</p>
+          <p className="text-sm text-[#4b6658]">
+            No receipt found for Token / Receipt ID #{lookupId}.
+          </p>
         )
       )}
     </section>
