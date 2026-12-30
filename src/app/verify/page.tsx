@@ -2,9 +2,11 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { Navbar } from "@/components/Navbar";
 import { createPublicClient, http, fallback } from "viem";
 import { baseSepolia } from "viem/chains";
 import { ANI_RECEIPT_CONFIG } from "../../contracts/aniReceiptConfig";
+import { getQuedanMeta } from "../../lib/quedanMeta";
 
 const COMMODITIES = ["Yellow Corn", "White Corn", "Palay Rice"];
 const STATUSES = ["MINTED", "PLEDGED AS COLLATERAL", "SETTLED", "REDEEMED", "IMPAIRED"];
@@ -12,15 +14,18 @@ const STATUSES = ["MINTED", "PLEDGED AS COLLATERAL", "SETTLED", "REDEEMED", "IMP
 const publicClient = createPublicClient({
   chain: baseSepolia,
   transport: fallback([
-    http(typeof window !== "undefined" ? "/api/rpc" : "https://publicnode.com"),
-    http("https://publicnode.com"),
+    http(typeof window !== "undefined" ? "/api/rpc" : "https://base.org"),
     http("https://base.org"),
+    http("https://publicnode.com"),
   ]),
 });
 
 function VerifyContent() {
   const searchParams = useSearchParams();
   const idParam = searchParams.get("id") || "1";
+  const quedanParam = searchParams.get("quedan");
+  const lienParam = searchParams.get("lien");
+
   const [data, setData] = useState<readonly unknown[] | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -53,8 +58,15 @@ function VerifyContent() {
     };
   }, [idParam]);
 
+  const meta = getQuedanMeta(idParam, data ? String(data[6]) : undefined);
+  const resolvedQuedan = quedanParam || meta.paperQuedanNo;
+  const resolvedLien = lienParam || meta.warehouseLienPhp;
+
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 p-5 flex items-center justify-center">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      <Navbar />
+      <main className="flex-1 p-5 flex items-center justify-center">
+        <div className="w-full flex justify-center animate-fade-up">
       <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5 shadow-xl">
         <div className="border-b border-slate-800 pb-4">
           <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
@@ -78,6 +90,14 @@ function VerifyContent() {
             <div className="flex justify-between py-1.5 border-b border-slate-800/70">
               <span className="text-slate-400">Current Status</span>
               <span className="font-bold text-emerald-400">{STATUSES[Number(data[10])]}</span>
+            </div>
+            <div className="flex justify-between py-1.5 border-b border-slate-800/70">
+              <span className="text-slate-400">Paper Quedan (Act 2137)</span>
+              <span className="font-mono text-xs font-semibold text-amber-300">{resolvedQuedan}</span>
+            </div>
+            <div className="flex justify-between py-1.5 border-b border-slate-800/70">
+              <span className="text-slate-400">Prior Whse Lien</span>
+              <span className="font-mono text-xs font-semibold text-amber-300">₱{resolvedLien}</span>
             </div>
             <div className="flex justify-between py-1.5 border-b border-slate-800/70">
               <span className="text-slate-400">Commodity</span>
@@ -116,7 +136,9 @@ function VerifyContent() {
           </div>
         )}
       </div>
-    </main>
+    </div>
+      </main>
+    </div>
   );
 }
 

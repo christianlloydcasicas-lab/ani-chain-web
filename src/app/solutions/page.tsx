@@ -1,0 +1,181 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { Navbar } from "@/components/Navbar";
+import { AniLogoMark } from "@/components/AniLogoMark";
+import { ScrollReveal } from "@/components/ScrollReveal";
+
+export default function SolutionsPage() {
+  return (
+    <div className="min-h-screen bg-[#f6faf7] text-[#09452C]">
+      <Navbar />
+
+      <main>
+        {/* Hero Header */}
+        <section className="py-16 lg:py-20 bg-gradient-to-b from-white to-[#eef6f1] border-b border-[#d9e6de]">
+          <div className="max-w-[1040px] mx-auto px-6 animate-fade-up">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#dcfce7] border border-[#bbf7d0] font-mono-code text-xs font-semibold uppercase text-[#09452C]">
+              AniChain For Every Stakeholder
+            </div>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold mt-4 mb-5 leading-tight text-[#09452C]">
+              Built for{" "}
+              <span className="text-[#0DA86B]">Cooperatives, Rural Banks &amp; Auditors</span>.
+            </h1>
+            <p className="text-lg text-[#365343] max-w-[720px] leading-relaxed">
+              Every participant in the Philippine grain value chain interacts with the same tamper-evident warehouse receipt—with role-specific controls that fit existing workflows.
+            </p>
+          </div>
+        </section>
+
+        {/* 1. Cooperatives & Farmers */}
+        <section id="coops" className="py-16 bg-white border-b border-[#d9e6de] scroll-mt-20">
+          <ScrollReveal>
+            <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div>
+                <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
+                  01 · Cooperatives &amp; Farmers
+                </div>
+                <h2 className="font-display text-3xl font-bold mb-4">
+                  Turn Harvested Grain Into Bank-Ready Collateral Without Crypto Complexity
+                </h2>
+                <p className="text-[#365343] leading-relaxed mb-5">
+                  Farmers never need a crypto wallet, seed phrase, or gas fees. Cooperative staff log weigh-in tickets and moisture readings once, generating an instant digital <em>quedan</em> and printable QR sack tag.
+                </p>
+                <ul className="space-y-2.5 text-sm text-[#365343]">
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Mobile-friendly weigh-in &amp; moisture logging (`13%–14%`)</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Printable QR lot tags for physical warehouse sack stacks</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Faster working-capital loan approvals at partner rural banks</li>
+                </ul>
+              </div>
+              <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
+                <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">COOP WORKFLOW SNAPSHOT</div>
+                <div className="font-display text-xl font-bold mb-3">From Scale Ticket to QR Lot Tag in 60 Seconds</div>
+                <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
+                  Each minted receipt binds the farmer’s cooperative ID, commodity variety (Yellow Corn, White Corn, Palay), net weight, and PCIC policy number into a single verifiable record.
+                </p>
+                <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
+                  Try Warehouse Minting in Console →
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 2. Rural Banks & Lenders */}
+        <section id="banks" className="py-16 bg-[#f6faf7] border-b border-[#d9e6de] scroll-mt-20">
+          <ScrollReveal>
+            <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div className="order-2 lg:order-1 bg-white border border-[#bdd3c6] rounded-[18px] p-7 shadow-xs">
+                <div className="font-mono-code text-xs text-[#b45309] font-bold mb-2">CREDIT RISK PROTECTION</div>
+                <div className="font-display text-xl font-bold mb-3">Cryptographic Lien Lock (`PLEDGED` State)</div>
+                <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
+                  Once a rural bank locks a receipt as collateral, the smart contract blocks any second pledge or warehouse withdrawal until the lender explicitly releases the lien upon loan repayment.
+                </p>
+                <Link href="/verify" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
+                  Open Public Quedan Verifier →
+                </Link>
+              </div>
+              <div className="order-1 lg:order-2">
+                <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
+                  02 · Rural Banks &amp; Lenders
+                </div>
+                <h2 className="font-display text-3xl font-bold mb-4">
+                  Verify Collateral Authenticity &amp; Lien Priority in Seconds
+                </h2>
+                <p className="text-[#365343] leading-relaxed mb-5">
+                  Eliminate phone-tag with distant warehouses and prevent duplicate financing across competing lenders. Loan officers scan a QR tag or enter a receipt ID to verify live collateral status before disbursing pesos.
+                </p>
+                <ul className="space-y-2.5 text-sm text-[#365343]">
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Instant confirmation that a receipt is `MINTED` and unencumbered</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Exclusive bank custody lock (`PLEDGED`) aligned with RA 11057</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Direct verification of active PCIC crop insurance policy numbers</li>
+                </ul>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 3. PCIC & Field Auditors */}
+        <section id="auditors" className="py-16 bg-white border-b border-[#d9e6de] scroll-mt-20">
+          <ScrollReveal>
+            <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div>
+                <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
+                  03 · PCIC &amp; Field Auditors
+                </div>
+                <h2 className="font-display text-3xl font-bold mb-4">
+                  Immutable Pre-Calamity Stock Proof &amp; Impairment Logs
+                </h2>
+                <p className="text-[#365343] leading-relaxed mb-5">
+                  When typhoons or flooding strike Cagayan Valley or Visayas warehouses, adjusters need indisputable proof of stored grain volume prior to the event. AniChain timestamps every deposit and lets authorized auditors flag verified damage (`IMPAIRED`).
+                </p>
+                <ul className="space-y-2.5 text-sm text-[#365343]">
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Timestamped pre-typhoon deposit records linked to PCIC policy IDs</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Dedicated `AUDITOR_ROLE` for transparent calamity impairment tagging</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Real-time visibility for both cooperative and lending bank</li>
+                </ul>
+              </div>
+              <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
+                <div className="font-mono-code text-xs text-[#09452C] font-bold mb-2">AUDIT &amp; CLAIMS TELEMETRY</div>
+                <div className="font-display text-xl font-bold mb-3">Verifiable Chain of Custody</div>
+                <p className="text-sm text-[#4b6658] leading-relaxed">
+                  Every state transition (`MINTED → PLEDGED → IMPAIRED` or `REDEEMED`) emits an immutable Base event log—eliminating backdated paper entries during insurance claims.
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 4. Warehouse Operators */}
+        <section id="operators" className="py-16 bg-[#f6faf7] scroll-mt-20">
+          <ScrollReveal>
+            <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div className="order-2 lg:order-1 bg-white border border-[#bdd3c6] rounded-[18px] p-7 shadow-xs">
+                <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">CUSTODY &amp; RELEASE GATE</div>
+                <div className="font-display text-xl font-bold mb-3">Zero Unauthorized Grain Release</div>
+                <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
+                  Warehousemen see immediately whether a sack stack is locked by a bank lien before releasing grain to a buyer or miller, protecting the warehouse from Act No. 2137 liability.
+                </p>
+                <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
+                  Explore Operator Actions →
+                </Link>
+              </div>
+              <div className="order-1 lg:order-2">
+                <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
+                  04 · Warehouse Operators
+                </div>
+                <h2 className="font-display text-3xl font-bold mb-4">
+                  Post-Drying Shrinkage Logs &amp; Bank-Gated Release
+                </h2>
+                <p className="text-[#365343] leading-relaxed mb-5">
+                  Maintain accurate net dry-weight records and enforce strict release rules. Once the lender marks a loan settled, the operator executes final redemption (`REDEEMED`) to close out the lot cleanly.
+                </p>
+                <ul className="space-y-2.5 text-sm text-[#365343]">
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Clear separation between `WAREHOUSE_OPERATOR` and `DEFAULT_ADMIN`</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Instant QR scan lookup on any warehouse smartphone</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Full audit trail from harvest intake to final buyer release</li>
+                </ul>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+      </main>
+
+      <footer className="bg-[#0b1f16] border-t border-[#1e3a2e] py-10 text-[#c8ddd2] text-sm">
+        <div className="max-w-[1180px] mx-auto px-6 flex flex-col sm:flex-row justify-between gap-6 items-start sm:items-center">
+          <div className="flex items-center gap-2.5 font-display font-bold text-base">
+            <AniLogoMark className="w-8 h-8" variant="inverse" />
+            <span>
+              <span className="text-white">Ani</span>
+              <span className="text-[#A7F3D0]">Chain</span>
+            </span>
+          </div>
+          <div className="font-mono-code text-xs text-[#8fa89b]">
+            © 2026 AniChain Labs · Built for Philippine Agri-Finance
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

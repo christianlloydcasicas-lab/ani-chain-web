@@ -3,6 +3,7 @@
 import { useReadContract } from "wagmi";
 import { ANI_RECEIPT_CONFIG } from "../contracts/aniReceiptConfig";
 import { SackTagPrinter } from "./SackTagPrinter";
+import { getQuedanMeta } from "../lib/quedanMeta";
 
 const COMMODITIES = ["Yellow Corn", "White Corn", "Palay Rice"];
 const STATUSES = ["MINTED", "PLEDGED AS COLLATERAL", "SETTLED", "REDEEMED", "IMPAIRED"];
@@ -61,9 +62,11 @@ export function ReceiptInspector({
         </p>
       )}
 
-      {receipt && receipt[0] > BigInt(0) ? (
+      {receipt && receipt[0] > BigInt(0) ? (() => {
+        const meta = getQuedanMeta(lookupId, String(receipt[6]));
+        return (
         <div className="flex flex-col md:flex-row gap-4 bg-slate-950 p-4 rounded border border-slate-800 items-center justify-between">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm flex-1 w-full">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm flex-1 w-full">
             <div>
               <span className="text-slate-400 block">Commodity</span>
               <span className="font-medium">{COMMODITIES[Number(receipt[1])]}</span>
@@ -88,6 +91,14 @@ export function ReceiptInspector({
               <span className="text-slate-400 block">Status</span>
               <span className="font-semibold text-emerald-400">{STATUSES[Number(receipt[10])]}</span>
             </div>
+            <div>
+              <span className="text-slate-400 block">Paper Quedan (Act 2137)</span>
+              <span className="font-mono font-medium text-amber-300">{meta.paperQuedanNo}</span>
+            </div>
+            <div>
+              <span className="text-slate-400 block">Prior Whse Lien</span>
+              <span className="font-mono font-medium text-amber-300">₱{meta.warehouseLienPhp}</span>
+            </div>
           </div>
 
           <div className="border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-4">
@@ -98,11 +109,14 @@ export function ReceiptInspector({
               moisturePercent={receipt[3].toString()}
               coopId={String(receipt[5])}
               pcicPolicy={String(receipt[6])}
+              paperQuedanNo={meta.paperQuedanNo}
+              warehouseLienPhp={meta.warehouseLienPhp}
               contractAddress={ANI_RECEIPT_CONFIG.address}
             />
           </div>
         </div>
-      ) : (
+        );
+      })() : (
         !isLoading && !error && (
           <p className="text-sm text-slate-400">No receipt found for Token / Receipt ID #{lookupId}.</p>
         )

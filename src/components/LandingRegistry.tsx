@@ -5,6 +5,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { createPublicClient, http } from "viem";
 import { baseSepolia } from "viem/chains";
 import { ANI_RECEIPT_CONFIG } from "@/contracts/aniReceiptConfig";
+import { getQuedanMeta } from "@/lib/quedanMeta";
 
 type ReceiptRow = {
   id: number;
@@ -104,7 +105,9 @@ export default function LandingRegistry() {
     [receipts, selectedId]
   );
 
-  const verifyUrl = `https://vercel.app{selected?.id ?? 3}`;
+  const meta = getQuedanMeta(selected?.id, selected?.policy);
+  const verifyQuery = `id=${selected?.id ?? 3}&quedan=${encodeURIComponent(meta.paperQuedanNo)}&lien=${encodeURIComponent(meta.warehouseLienPhp)}`;
+  const verifyUrl = `https://vercel.app{verifyQuery}`;
   return (
     <div className="bg-[#10241c] border border-[#2a4d3d] rounded-[18px] overflow-hidden shadow-[0_30px_60px_-40px_rgba(0,0,0,0.9)]">
       <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-[#1e3a2e]">
@@ -138,17 +141,17 @@ export default function LandingRegistry() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.95fr]">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.48fr_0.92fr]">
         <div className="overflow-x-auto border-b lg:border-b-0 lg:border-r border-[#1e3a2e]">
           <table className="w-full border-collapse text-[13px]">
             <thead>
               <tr className="border-b border-[#1e3a2e] text-left font-mono-code text-[10.5px] tracking-widest uppercase text-[#8fa89b]">
-                <th className="py-3 px-4 font-medium">ID</th>
-                <th className="py-3 px-4 font-medium">Commodity</th>
-                <th className="py-3 px-4 font-medium">Weight / Moisture</th>
-                <th className="py-3 px-4 font-medium">Cooperative</th>
-                <th className="py-3 px-4 font-medium">PCIC Policy</th>
-                <th className="py-3 px-4 font-medium">Status</th>
+                <th className="py-3 px-3 font-medium">ID</th>
+                <th className="py-3 px-3 font-medium">Commodity</th>
+                <th className="py-3 px-3 font-medium">Weight / Moisture</th>
+                <th className="py-3 px-3 font-medium">Cooperative</th>
+                <th className="py-3 px-3 font-medium">PCIC Policy</th>
+                <th className="py-3 px-3 font-medium">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -167,12 +170,12 @@ export default function LandingRegistry() {
                       r.id === selected?.id ? "bg-[#34d399]/10" : "hover:bg-[#34d399]/5"
                     }`}
                   >
-                    <td className="py-3.5 px-4 font-mono-code text-[#34d399] font-semibold whitespace-nowrap">#{r.id}</td>
-                    <td className="py-3.5 px-4 font-medium whitespace-nowrap">{r.commodity}</td>
-                    <td className="py-3.5 px-4 whitespace-nowrap">{r.weight.toLocaleString()} kg ({r.moisture}%)</td>
-                    <td className="py-3.5 px-4 whitespace-nowrap">{r.coop}</td>
-                    <td className="py-3.5 px-4 font-mono-code text-[11.5px] text-[#8fa89b] whitespace-nowrap">{r.policy}</td>
-                    <td className="py-3.5 px-4 whitespace-nowrap">
+                    <td className="py-3.5 px-3 font-mono-code text-[#34d399] font-semibold whitespace-nowrap">#{r.id}</td>
+                    <td className="py-3.5 px-3 font-medium whitespace-nowrap">{r.commodity}</td>
+                    <td className="py-3.5 px-3 whitespace-nowrap">{r.weight.toLocaleString()} kg ({r.moisture}%)</td>
+                    <td className="py-3.5 px-3 whitespace-nowrap">{r.coop}</td>
+                    <td className="py-3.5 px-3 font-mono-code text-[11.5px] text-[#8fa89b] whitespace-nowrap">{r.policy}</td>
+                    <td className="py-3.5 px-3 whitespace-nowrap">
                       <span className={`inline-block px-2.5 py-0.5 rounded-[5px] font-mono-code text-[10px] tracking-wider font-medium border ${STATUS_BADGE[r.status] || STATUS_BADGE.MINTED}`}>
                         {r.status}
                       </span>
@@ -220,6 +223,14 @@ export default function LandingRegistry() {
                   {selected.status}
                 </span>
               </div>
+              <div>
+                <span className="block font-mono-code text-[10px] tracking-widest uppercase text-[#8fa89b] mb-1">Paper Quedan (Act 2137)</span>
+                <b className="font-mono-code text-xs font-medium text-[#f5b942]">{meta.paperQuedanNo}</b>
+              </div>
+              <div>
+                <span className="block font-mono-code text-[10px] tracking-widest uppercase text-[#8fa89b] mb-1">Prior Whse Lien</span>
+                <b className="font-mono-code text-xs font-medium text-[#f5b942]">₱{meta.warehouseLienPhp}</b>
+              </div>
             </div>
 
             <div className="bg-[#f4f7f5] text-[#0b1a13] rounded-[10px] p-4 font-mono-code">
@@ -244,12 +255,18 @@ export default function LandingRegistry() {
               <div className="flex justify-between text-[10.5px] py-1 border-b border-dotted border-[#c3d2c8]">
                 <span className="text-[#5c7266]">MOISTURE</span><b>{selected.moisture}%</b>
               </div>
-              <div className="flex justify-between text-[10.5px] py-1">
+              <div className="flex justify-between text-[10.5px] py-1 border-b border-dotted border-[#c3d2c8]">
                 <span className="text-[#5c7266]">PCIC POLICY</span><b>{selected.policy}</b>
+              </div>
+              <div className="flex justify-between text-[10.5px] py-1 border-b border-dotted border-[#c3d2c8]">
+                <span className="text-[#5c7266]">PAPER QUEDAN (ACT 2137)</span><b>{meta.paperQuedanNo}</b>
+              </div>
+              <div className="flex justify-between text-[10.5px] py-1">
+                <span className="text-[#5c7266]">PRIOR WHSE LIEN</span><b>PHP {meta.warehouseLienPhp}</b>
               </div>
               <div className="mt-2.5 text-[9px] tracking-widest text-[#5c7266] text-center flex items-center justify-center gap-2">
                 <span>SCAN TO VERIFY LIVE LIEN</span>
-                <a href={`/verify?id=${selected.id}`} className="text-[#0b1a13] underline font-semibold">
+                <a href={`/verify?${verifyQuery}`} className="text-[#0b1a13] underline font-semibold">
                   OPEN VERIFIER →
                 </a>
               </div>

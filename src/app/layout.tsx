@@ -20,10 +20,38 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
+const SITE_URL = ["https://", "ani-chain-web", ".vercel.app"].join("");
+const OG_IMAGE_URL = `${SITE_URL}/og-banner.png`;
+
 export const metadata: Metadata = {
-  title: "Ani Chain — Tokenized Warehouse Receipts for Filipino Farmers",
+  metadataBase: new URL(SITE_URL),
+  title: "Ani Chain — Verifiable Digital Warehouse Receipts | Ani Chain Labs",
   description:
-    "Ani Chain turns agricultural warehouse receipts into ERC-1155 collateral on Base — verifiable, bankable, and redeemable by cooperatives, lenders and insurers.",
+    "1-to-1 Digital Twins for Philippine Act No. 2137 warehouse receipts (quedans) — giving rural banks 3-second mobile QR verification with zero farmer crypto wallets or fees.",
+  openGraph: {
+    title: "Ani Chain — Warehouse receipts lenders can verify in 3 seconds",
+    description:
+      "Built by Ani Chain Labs. 1-to-1 Digital Twins for Act No. 2137 paper quedans, PCIC insurance linkage, and RA 11057 collateral safeguards.",
+    url: SITE_URL,
+    siteName: "Ani Chain Labs",
+    locale: "en_PH",
+    type: "website",
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: "Ani Chain — Warehouse receipts lenders can verify in 3 seconds",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ani Chain — Warehouse receipts lenders can verify in 3 seconds",
+    description:
+      "Built by Ani Chain Labs. 1-to-1 Digital Twins for Act No. 2137 paper quedans with zero farmer crypto wallets or fees.",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export default function RootLayout({

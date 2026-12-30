@@ -1,0 +1,178 @@
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { AniLogoMark } from "@/components/AniLogoMark";
+import { Lang } from "@/lib/landingContent";
+
+interface NavbarProps {
+  lang?: Lang;
+  setLang?: (l: Lang) => void;
+}
+
+export function Navbar({ lang, setLang }: NavbarProps) {
+  const [openMenu, setOpenMenu] = useState<"about" | "for" | null>(null);
+  const [mobileNav, setMobileNav] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <header
+      ref={navRef}
+      onMouseLeave={() => setOpenMenu(null)}
+      className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#d9e6de] shadow-xs"
+    >
+      <div className="max-w-[1180px] mx-auto px-6 h-[72px] flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-3 font-display font-bold text-[22px] tracking-tight">
+          <AniLogoMark className="w-[38px] h-[38px]" />
+          <span>
+            <span className="text-[#09452C]">Ani</span>
+            <span className="text-[#0DA86B]">Chain</span>
+            <small className="block font-mono-code text-[10px] tracking-[0.14em] text-[#0DA86B] font-semibold uppercase -mt-0.5">
+              Base Sepolia Testnet
+            </small>
+          </span>
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#365343]">
+          <button
+            type="button"
+            onMouseEnter={() => setOpenMenu("about")}
+            onClick={() => setOpenMenu(openMenu === "about" ? null : "about")}
+            className={`inline-flex items-center gap-1.5 py-2 cursor-pointer transition-colors ${
+              openMenu === "about" ? "text-[#0DA86B] font-semibold" : "hover:text-[#0DA86B]"
+            }`}
+          >
+            <span>About Us</span>
+            <span className={`text-xs transition-transform duration-200 ${openMenu === "about" ? "rotate-180" : ""}`}>▾</span>
+          </button>
+
+          <button
+            type="button"
+            onMouseEnter={() => setOpenMenu("for")}
+            onClick={() => setOpenMenu(openMenu === "for" ? null : "for")}
+            className={`inline-flex items-center gap-1.5 py-2 cursor-pointer transition-colors ${
+              openMenu === "for" ? "text-[#0DA86B] font-semibold" : "hover:text-[#0DA86B]"
+            }`}
+          >
+            <span>AniChain For</span>
+            <span className={`text-xs transition-transform duration-200 ${openMenu === "for" ? "rotate-180" : ""}`}>▾</span>
+          </button>
+
+          <Link href="/#flow" className="hover:text-[#0DA86B] transition-colors">5-Step Flow</Link>
+          <Link href="/#registry" className="hover:text-[#0DA86B] transition-colors">Live Registry</Link>
+          <Link href="/verify" className="hover:text-[#0DA86B] transition-colors">Verify Quedan</Link>
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          {lang && setLang && (
+            <div className="inline-flex rounded-[9px] border border-[#bdd3c6] bg-[#f1f7f3] p-0.5 font-mono-code text-xs">
+              <button
+                onClick={() => setLang("en")}
+                className={`px-2.5 py-1 rounded-[7px] cursor-pointer transition-colors ${
+                  lang === "en" ? "bg-[#0DA86B] text-white font-bold shadow-xs" : "text-[#365343] hover:text-[#09452C]"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => setLang("tl")}
+                className={`px-2.5 py-1 rounded-[7px] cursor-pointer transition-colors ${
+                  lang === "tl" ? "bg-[#0DA86B] text-white font-bold shadow-xs" : "text-[#365343] hover:text-[#09452C]"
+                }`}
+              >
+                TL
+              </button>
+            </div>
+          )}
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-1.5 bg-[#09452C] hover:bg-[#0DA86B] text-white font-semibold text-[13.5px] px-4 py-2.5 rounded-[10px] shadow-sm transition-all"
+          >
+            Console →
+          </Link>
+          <button
+            onClick={() => setMobileNav(!mobileNav)}
+            aria-label="Menu"
+            className="md:hidden border border-[#bdd3c6] text-[#09452C] w-9 h-9 rounded-[9px] text-base"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      {openMenu === "about" && (
+        <div className="hidden md:block absolute left-0 right-0 bg-white border-b border-[#d9e6de] shadow-xl animate-fade-up">
+          <div className="max-w-[920px] mx-auto px-6 py-8 grid grid-cols-2 divide-x divide-[#e5efe9]">
+            <div className="pr-8 space-y-5">
+              <Link href="/about" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Company</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">Learn more about AniChain Labs &amp; our Philippine mission</p>
+              </Link>
+              <Link href="/about#legal" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Legal &amp; Compliance</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">Act No. 2137, RA 11057 &amp; PCIC alignment</p>
+              </Link>
+            </div>
+            <div className="pl-8 space-y-5">
+              <Link href="/about#pilot" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Shadow Pilot Program</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">2-month rollout for cooperatives &amp; rural banks</p>
+              </Link>
+              <Link href="/about#contact" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Partner With Us</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">Request a walkthrough for your lending desk</p>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {openMenu === "for" && (
+        <div className="hidden md:block absolute left-0 right-0 bg-white border-b border-[#d9e6de] shadow-xl animate-fade-up">
+          <div className="max-w-[920px] mx-auto px-6 py-8 grid grid-cols-2 divide-x divide-[#e5efe9]">
+            <div className="pr-8 space-y-5">
+              <Link href="/solutions#coops" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Cooperatives &amp; Farmers</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">Weigh-in logs, moisture tracking &amp; printable QR sack tags</p>
+              </Link>
+              <Link href="/solutions#banks" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Rural Banks &amp; Lenders</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">Zero-wallet lien checks &amp; double-pledge prevention</p>
+              </Link>
+            </div>
+            <div className="pl-8 space-y-5">
+              <Link href="/solutions#auditors" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">PCIC &amp; Field Auditors</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">Immutable pre-calamity inventory &amp; impairment logs</p>
+              </Link>
+              <Link href="/solutions#operators" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Warehouse Operators</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">Post-drying weight adjustments &amp; custody release</p>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {mobileNav && (
+        <div className="md:hidden bg-white border-b border-[#d9e6de] px-6 py-4 flex flex-col gap-3 text-sm font-medium text-[#365343]">
+          <Link href="/about" onClick={() => setMobileNav(false)} className="font-bold text-[#09452C]">About Us</Link>
+          <Link href="/solutions" onClick={() => setMobileNav(false)} className="font-bold text-[#09452C]">AniChain For</Link>
+          <Link href="/#flow" onClick={() => setMobileNav(false)}>5-Step Flow</Link>
+          <Link href="/#registry" onClick={() => setMobileNav(false)}>Live Registry</Link>
+          <Link href="/verify" onClick={() => setMobileNav(false)}>Verify Quedan</Link>
+        </div>
+      )}
+    </header>
+  );
+}
