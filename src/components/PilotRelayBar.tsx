@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { saveQuedanMeta } from "../lib/quedanMeta";
+import { AniLogoMark } from "@/components/AniLogoMark";
+import { ANI_RECEIPT_CONFIG } from "@/contracts/aniReceiptConfig";
 
 export function PilotRelayBar({
   selectedReceiptId,
@@ -98,47 +100,62 @@ export function PilotRelayBar({
     }
   };
 
-  const explorerBase = ["https://sepolia.", "basescan.org/tx/"].join("");
+  const explorerBase = "https://blockscout.com";
+  const inputClass =
+    "w-full px-3.5 py-2.5 bg-[#f6faf7] border border-[#bdd3c6] rounded-[10px] text-[#09452C] placeholder:text-[#4b6658]/60 focus:outline-none focus:border-[#0DA86B]";
+
   return (
-    <section className="p-4 rounded-lg bg-emerald-950/30 border border-emerald-700/50 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span className="text-xs font-mono uppercase tracking-wider text-emerald-400">
-            Zero-Wallet Pilot Mode · Base Sepolia Testnet
-          </span>
-          <p className="text-sm text-slate-300">
-            Operate Warehouse, Auditor, or Bank Custody actions with a Pilot PIN — no MetaMask or test ETH required.
-          </p>
+    <section className="rounded-[18px] bg-white border border-[#bdd3c6] p-6 shadow-xs space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <AniLogoMark className="w-10 h-10 shrink-0" />
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#09452C]">
+                Shadow Pilot Relayer Console
+              </h2>
+              <span className="font-mono-code text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] border border-[#86efac]">
+                ZERO-WALLET PIN ACCESS
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-[#4b6658] mt-1">
+              Operate Warehouse, Auditor, or Bank Custody actions with a Pilot PIN — no MetaMask or test ETH required.
+            </p>
+            <p className="text-[11px] text-[#4b6658]/80 font-mono-code mt-0.5">
+              Contract: {ANI_RECEIPT_CONFIG.address} · Base Sepolia (84532)
+            </p>
+          </div>
         </div>
+
         <button
           onClick={() => setOpen(!open)}
-          className="px-3.5 py-2 text-xs font-semibold rounded bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition"
+          className="px-4 py-2.5 text-sm bg-[#09452C] hover:bg-[#0DA86B] text-white font-semibold rounded-[10px] shadow-xs transition-colors cursor-pointer"
         >
           {open ? "Hide Pilot Console" : "Open Zero-Wallet Console"}
         </button>
       </div>
 
       {open && (
-        <div className="pt-3 border-t border-emerald-800/50 space-y-4 text-sm">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="pt-5 border-t border-[#d9e6de] space-y-4 text-sm">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Pilot Access PIN</label>
+              <label className="block text-xs font-semibold text-[#365343] mb-1.5">Pilot Access PIN</label>
               <input
                 type="password"
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
-                placeholder="Enter pilot PIN"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded"
+                placeholder="Enter role-specific pilot PIN"
+                className={inputClass}
               />
             </div>
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Operator Role</label>
+              <label className="block text-xs font-semibold text-[#365343] mb-1.5">Operator Role</label>
               <select
                 value={role}
                 onChange={(e) =>
                   handleRoleChange(e.target.value as "warehouse" | "auditor" | "custody")
                 }
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded"
+                className={inputClass}
               >
                 <option value="warehouse">Warehouse Operator (Mint / Drying)</option>
                 <option value="auditor">PCIC / Quality Auditor (Impairment)</option>
@@ -146,11 +163,11 @@ export function PilotRelayBar({
               </select>
             </div>
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Action</label>
+              <label className="block text-xs font-semibold text-[#365343] mb-1.5">Action</label>
               <select
                 value={action}
                 onChange={(e) => setAction(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded"
+                className={inputClass}
               >
                 {role === "warehouse" && (
                   <>
@@ -172,110 +189,116 @@ export function PilotRelayBar({
           </div>
 
           {role === "warehouse" && action === "mintReceipt" && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Commodity</label>
-                <select value={commodity} onChange={(e) => setCommodity(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded">
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Commodity</label>
+                <select value={commodity} onChange={(e) => setCommodity(e.target.value)} className={inputClass}>
                   <option value="0">Yellow Corn</option>
                   <option value="1">White Corn</option>
                   <option value="2">Palay Rice</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Net Dry Weight (kg)</label>
-                <input value={weightKg} onChange={(e) => setWeightKg(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Net Dry Weight (kg)</label>
+                <input value={weightKg} onChange={(e) => setWeightKg(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Moisture (%)</label>
-                <input value={moisture} onChange={(e) => setMoisture(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Moisture (%)</label>
+                <input value={moisture} onChange={(e) => setMoisture(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">CDA Coop ID</label>
-                <input value={coopId} onChange={(e) => setCoopId(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">CDA Coop ID</label>
+                <input value={coopId} onChange={(e) => setCoopId(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Paper Quedan #</label>
-                <input value={paperQuedanNo} onChange={(e) => setPaperQuedanNo(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Paper Quedan #</label>
+                <input value={paperQuedanNo} onChange={(e) => setPaperQuedanNo(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">PCIC Policy ID</label>
-                <input value={pcicPolicy} onChange={(e) => setPcicPolicy(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">PCIC Policy ID</label>
+                <input value={pcicPolicy} onChange={(e) => setPcicPolicy(e.target.value)} className={inputClass} />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-xs text-slate-400 mb-1">Warehouse Location</label>
-                <input value={location} onChange={(e) => setLocation(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Warehouse Location</label>
+                <input value={location} onChange={(e) => setLocation(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Prior Warehouse Lien (PHP)</label>
-                <input value={warehouseLienPhp} onChange={(e) => setWarehouseLienPhp(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Prior Warehouse Lien (PHP)</label>
+                <input value={warehouseLienPhp} onChange={(e) => setWarehouseLienPhp(e.target.value)} className={inputClass} />
               </div>
             </div>
           )}
+
           {role === "warehouse" && action === "updatePostDryingMetrics" && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Receipt ID</label>
-                <input value={targetId} onChange={(e) => setTargetId(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Receipt ID</label>
+                <input value={targetId} onChange={(e) => setTargetId(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Final Dried Weight (kg)</label>
-                <input value={driedWeight} onChange={(e) => setDriedWeight(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Final Dried Weight (kg)</label>
+                <input value={driedWeight} onChange={(e) => setDriedWeight(e.target.value)} className={inputClass} />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Final Moisture (%)</label>
-                <input value={finalMoisture} onChange={(e) => setFinalMoisture(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Final Moisture (%)</label>
+                <input value={finalMoisture} onChange={(e) => setFinalMoisture(e.target.value)} className={inputClass} />
               </div>
             </div>
           )}
 
           {role === "auditor" && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Receipt ID</label>
-                <input value={targetId} onChange={(e) => setTargetId(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Receipt ID</label>
+                <input value={targetId} onChange={(e) => setTargetId(e.target.value)} className={inputClass} />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-xs text-slate-400 mb-1">Impairment / Inspection Reason</label>
-                <input value={reason} onChange={(e) => setReason(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Impairment / Inspection Reason</label>
+                <input value={reason} onChange={(e) => setReason(e.target.value)} className={inputClass} />
               </div>
             </div>
           )}
 
           {role === "custody" && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Receipt ID</label>
-                <input value={targetId} onChange={(e) => setTargetId(e.target.value)} className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded" />
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">Receipt ID</label>
+                <input value={targetId} onChange={(e) => setTargetId(e.target.value)} className={inputClass} />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-xs text-slate-400 mb-1">
+                <label className="block text-xs font-semibold text-[#365343] mb-1.5">
                   {action === "pledgeCollateral" ? "Bank Escrow Address (optional)" : "Recipient Address (optional)"}
                 </label>
                 <input
                   value={lenderEscrow}
                   onChange={(e) => setLenderEscrow(e.target.value)}
                   placeholder="0x... (leave blank for default pilot escrow)"
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded font-mono text-xs"
+                  className={`${inputClass} font-mono-code text-xs`}
                 />
               </div>
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               onClick={submitRelay}
               disabled={loading || !pin}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold rounded"
+              className="px-5 py-2.5 bg-[#09452C] hover:bg-[#0DA86B] disabled:opacity-45 text-white text-sm font-semibold rounded-[10px] shadow-xs transition-colors cursor-pointer"
             >
               {loading ? "Signing & Confirming on Base Sepolia..." : "Execute via Pilot Relayer"}
             </button>
-            {statusMsg && <span className="text-xs text-emerald-400">{statusMsg}</span>}
+            {statusMsg && <span className="text-xs font-medium text-[#15803d]">{statusMsg}</span>}
             {txHash && (
-              <a href={`${explorerBase}${txHash}`} target="_blank" rel="noreferrer" className="text-xs font-mono text-amber-300 underline">
-                View Tx on Basescan ↗
+              <a
+                href={`${explorerBase}${txHash}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs font-mono-code font-semibold text-[#b45309] underline"
+              >
+                View Tx on Blockscout ↗
               </a>
             )}
-            {errorMsg && <span className="text-xs text-rose-400">{errorMsg}</span>}
+            {errorMsg && <span className="text-xs font-medium text-rose-600">{errorMsg}</span>}
           </div>
         </div>
       )}
