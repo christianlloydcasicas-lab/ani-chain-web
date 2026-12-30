@@ -197,10 +197,7 @@ export default function HomePage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {t.gaps.map((card, idx) => (
                   <div key={card.num} className={`bg-white border border-[#d9e6de] hover:border-[#0DA86B] hover:-translate-y-1 hover:shadow-md rounded-[16px] p-6 transition-all duration-300 shadow-xs animate-fade-up stagger-${idx + 1}`}>
-{card.num}
-{card.title}
-{card.desc}
-))}
+
 
 
 
@@ -492,31 +489,46 @@ export default function HomePage() {
                   <div key={item.q} className="bg-[#f6faf7] border border-[#d9e6de] rounded-[14px] overflow-hidden">
                     <button
                       onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-className="w-full text-left px-5 py-4 font-display text-base font-bold text-[#0f2419] flex justify-between items-center gap-4 cursor-pointer"
->
-{item.q}
-<span className={text-[#15803d] font-mono-code text-lg font-bold transition-transform ${openFaq === idx ? "rotate-45" : ""}}>
-+
+                      className="w-full text-left px-5 py-4 font-display text-base font-bold text-[#0f2419] flex justify-between items-center gap-4 cursor-pointer"
+                    >
+                      <span>{item.q}</span>
+                      <span className={`text-[#15803d] font-mono-code text-lg font-bold transition-transform ${openFaq === idx ? "rotate-45" : ""}`}>
+                        +
+                      </span>
+                    </button>
+                    {openFaq === idx && (
+                      <div className="px-5 pb-5 text-sm sm:text-[15px] text-[#365343] leading-relaxed max-w-[740px]">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+      </main>
 
-
-{openFaq === idx && (
-{item.a}
-)}
-
-))}
-
-
-
-AniChain
-
-Built by AniChain Labs
-
-Independent agricultural fintech R&D building Act No. 2137 & RA 11057 compliant warehouse receipt verification tools.
-Testnet Prototype · Base Sepolia · Sample Data Only
-© 2026 AniChain Labs. Not a bank or licensed warehouseman.
-
-
-
-
-);
+      <footer className="relative z-10 bg-[#0b1f16] border-t border-[#1e3a2e] py-12 text-[#c8ddd2] text-sm">
+        <div className="max-w-[1180px] mx-auto px-6 flex flex-col sm:flex-row justify-between gap-6 items-start sm:items-center">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2.5 font-display font-bold text-base text-[#eef6f1]">
+              <AniLogoMark className="w-8 h-8" variant="inverse" />
+              <span className="tracking-tight"><span className="text-white">Ani</span><span className="text-[#A7F3D0]">Chain</span></span>
+              <span className="font-mono-code text-[11px] font-normal text-[#34d399] bg-[#34d399]/10 border border-[#34d399]/30 px-2 py-0.5 rounded">
+                Built by AniChain Labs
+              </span>
+            </div>
+            <p className="text-xs text-[#8fa89b] max-w-md">
+              An independent agricultural fintech software R&amp;D initiative building Act No. 2137 &amp; RA 11057 compliant warehouse receipt verification tools.
+            </p>
+          </div>
+          <div className="font-mono-code text-xs text-[#8fa89b] sm:text-right space-y-1">
+            <div className="text-[#c8ddd2]">Testnet Prototype · Base Sepolia · Sample Data Only</div>
+            <div>© 2026 AniChain Labs. Not a bank or licensed warehouseman.</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 }
