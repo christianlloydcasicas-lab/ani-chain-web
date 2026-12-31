@@ -11,8 +11,8 @@ import { privateKeyToAccount } from "viem/accounts";
 import { baseSepolia } from "viem/chains";
 
 const RPC_TRANSPORT = fallback([
-  http(process.env.BASE_SEPOLIA_RPC_URL || "https://base.org"),
-  http("https://publicnode.com"),
+  http(process.env.BASE_SEPOLIA_RPC_URL || "https://sepolia.base.org"),
+  http("https://base-sepolia-rpc.publicnode.com"),
 ]);
 
 export const publicClient = createPublicClient({

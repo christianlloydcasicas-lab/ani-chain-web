@@ -27,9 +27,9 @@ interface OnChainReceipt {
 const publicClient = createPublicClient({
   chain: baseSepolia,
   transport: fallback([
-    http(typeof window !== "undefined" ? "/api/rpc" : "https://base.org"),
-    http("https://base.org"),
-    http("https://publicnode.com"),
+    http(typeof window !== "undefined" ? "/api/rpc" : "https://sepolia.base.org"),
+    http("https://sepolia.base.org"),
+    http("https://base-sepolia-rpc.publicnode.com"),
   ]),
 });
 

@@ -11,8 +11,8 @@ const config = createConfig({
   connectors: [injected()],
   transports: {
     [baseSepolia.id]: fallback([
-      http("https://base.org"),
-      http(typeof window !== "undefined" ? window.location.origin + "/api/rpc" : "https://publicnode.com"),
+      http("https://sepolia.base.org"),
+      http(typeof window !== "undefined" ? window.location.origin + "/api/rpc" : "https://base-sepolia-rpc.publicnode.com"),
       ...(typeof window !== "undefined" && (window as unknown as { ethereum?: unknown }).ethereum
         ? [custom((window as unknown as { ethereum: Parameters<typeof custom>[0] }).ethereum)]
         : []),

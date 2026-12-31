@@ -52,7 +52,7 @@ export default function LandingRegistry() {
       try {
         const client = createPublicClient({
           chain: baseSepolia,
-          transport: http("https://base.org"),
+          transport: http("https://sepolia.base.org"),
         });
         const ids = [1n, 2n, 3n, 4n, 5n, 6n];
         const results = await Promise.allSettled(
