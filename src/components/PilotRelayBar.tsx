@@ -109,7 +109,7 @@ export function PilotRelayBar({
     }
   };
 
-  const explorerTxBase = "https://blockscout.com";
+  const explorerTxBase = "https://base-sepolia.blockscout.com/tx/";
   const inputClass =
     "w-full px-3.5 py-2.5 bg-[#f6faf7] border border-[#bdd3c6] rounded-[10px] text-[#09452C] placeholder:text-[#4b6658]/60 focus:outline-none focus:border-[#0DA86B]";
 
