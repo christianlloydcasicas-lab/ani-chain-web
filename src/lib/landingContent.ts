@@ -5,8 +5,8 @@ export const LANDING_COPY = {
     demoBanner:
       "TESTNET PROTOTYPE · Deployed on Base Sepolia using sample cooperative & PCIC data for pilot evaluation.",
     heroTag: "AgriTech · Digital Warehouse Receipts · Base Sepolia Demo",
-    heroTitleLead: "Warehouse receipts lenders can ",
-    heroTitleEm: "verify",
+    heroTitleLead: "Verified harvests, ",
+    heroTitleEm: "unlocked capital",
     heroSubtitle:
       "Ani Chain turns a farmer's stored harvest into a tamper-proof digital receipt — so cooperatives can prove what is in the warehouse, lenders can verify loan collateral, and insurers can audit calamity claims.",
     ctaPrimary: "Explore sample registry →",
