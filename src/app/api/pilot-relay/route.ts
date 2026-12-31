@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
       pk,
       async ({ walletClient, account, nonce, lowBalanceWarning }) => {
         let functionName:
-          | "mintReceipt"
+          | "mintReceiptWithQuedan"
           | "updatePostDryingMetrics"
           | "flagCalamityImpairment"
           | "pledgeCollateral"
@@ -107,17 +107,20 @@ export async function POST(req: NextRequest) {
             toHex(`${pcicPolicy}-${paperQuedan}-${Date.now()}`)
           );
 
-          functionName = "mintReceipt";
-          args = [
+          const priorLienPhp = BigInt((params?.warehouseLienPhp || "0").replace(/[^0-9]/g, "") || "0");
+          functionName = "mintReceiptWithQuedan";
+          args = [{
             commodity,
-            weightKg,
-            moisture,
-            location,
+            netWeightKg: weightKg,
+            moisturePercentage: moisture,
+            storageLocation: location,
             coopId,
-            pcicPolicy,
+            pcicPolicyId: pcicPolicy,
+            paperQuedanNo: paperQuedan,
+            priorWarehouseLienPhp: priorLienPhp,
             qualityCertHash,
             depositor,
-          ];
+          }];
         } else if (role === "warehouse" && action === "updatePostDryingMetrics") {
           functionName = "updatePostDryingMetrics";
           args = [

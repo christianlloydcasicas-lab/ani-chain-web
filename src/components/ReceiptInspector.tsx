@@ -70,55 +70,55 @@ export function ReceiptInspector({
         </p>
       )}
 
-      {receipt && receipt[0] > BigInt(0) ? (() => {
-        const meta = getQuedanMeta(lookupId, String(receipt[6]));
+      {receipt && receipt.receiptId > BigInt(0) ? (() => {
+        const meta = getQuedanMeta(lookupId, String(receipt.pcicPolicyId));
         return (
           <div className="flex flex-col md:flex-row gap-5 bg-[#f6faf7] p-5 rounded-[14px] border border-[#d9e6de] items-center justify-between">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm flex-1 w-full">
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">Commodity</span>
-                <span className="font-semibold text-[#09452C]">{COMMODITIES[Number(receipt[1])]}</span>
+                <span className="font-semibold text-[#09452C]">{COMMODITIES[Number(receipt.commodity)]}</span>
               </div>
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">Net Weight</span>
-                <span className="font-semibold text-[#09452C]">{receipt[2].toString()} kg</span>
+                <span className="font-semibold text-[#09452C]">{receipt.netWeightKg.toString()} kg</span>
               </div>
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">Moisture</span>
-                <span className="font-semibold text-[#09452C]">{receipt[3].toString()}%</span>
+                <span className="font-semibold text-[#09452C]">{receipt.moisturePercentage.toString()}%</span>
               </div>
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">Cooperative</span>
-                <span className="font-semibold text-[#09452C]">{String(receipt[5])}</span>
+                <span className="font-semibold text-[#09452C]">{String(receipt.coopId)}</span>
               </div>
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">PCIC Policy</span>
-                <span className="font-mono-code text-xs font-semibold text-[#09452C]">{String(receipt[6])}</span>
+                <span className="font-mono-code text-xs font-semibold text-[#09452C]">{String(receipt.pcicPolicyId)}</span>
               </div>
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">Status</span>
                 <span className="inline-block font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] border border-[#86efac]">
-                  {STATUSES[Number(receipt[10])]}
+                  {STATUSES[Number(receipt.status)]}
                 </span>
               </div>
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">Paper Quedan (Act 2137)</span>
-                <span className="font-mono-code font-semibold text-[#b45309]">{meta.paperQuedanNo}</span>
+                <span className="font-mono-code font-semibold text-[#b45309]">{(receipt.paperQuedanNo || meta.paperQuedanNo)}</span>
               </div>
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">Prior Whse Lien</span>
-                <span className="font-mono-code font-semibold text-[#b45309]">₱{meta.warehouseLienPhp}</span>
+                <span className="font-mono-code font-semibold text-[#b45309]">₱{(receipt.paperQuedanNo ? Number(receipt.priorWarehouseLienPhp).toLocaleString("en-PH") : meta.warehouseLienPhp)}</span>
               </div>
             </div>
 
             <div className="border-t md:border-t-0 md:border-l border-[#d9e6de] pt-4 md:pt-0 md:pl-5">
               <SackTagPrinter
                 receiptId={lookupId}
-                commodity={COMMODITIES[Number(receipt[1])]}
-                netWeightKg={receipt[2].toString()}
-                moisturePercent={receipt[3].toString()}
-                coopId={String(receipt[5])}
-                pcicPolicy={String(receipt[6])}
+                commodity={COMMODITIES[Number(receipt.commodity)]}
+                netWeightKg={receipt.netWeightKg.toString()}
+                moisturePercent={receipt.moisturePercentage.toString()}
+                coopId={String(receipt.coopId)}
+                pcicPolicy={String(receipt.pcicPolicyId)}
                 paperQuedanNo={meta.paperQuedanNo}
                 warehouseLienPhp={meta.warehouseLienPhp}
                 contractAddress={ANI_RECEIPT_CONFIG.address}

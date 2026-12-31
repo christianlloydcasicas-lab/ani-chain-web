@@ -82,6 +82,7 @@ export function PilotRelayBar({
             location,
             pcicPolicy,
             paperQuedanNo,
+            warehouseLienPhp,
             receiptId: targetId,
             driedWeightKg: driedWeight,
             finalMoisture,

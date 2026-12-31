@@ -22,7 +22,7 @@ Rural banks hesitate to scale inventory-backed crop loans because paper warehous
 3. LIVE TESTNET DEMO (BASE SEPOLIA)
 • Registry & Inspector: https://vercel.app
 • Mobile QR Verifier: https://vercel.app
-• ERC-1155 Contract: 0x553c7B49C7F87187D411701E637f3CE7B4997909`,
+• ERC-1155 Contract: 0x99bfDaea490b8CA2173E879396Fdf82895789196`,
   },
   loi: {
     tabLabel: "2. Pilot LOI",

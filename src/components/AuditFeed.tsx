@@ -34,41 +34,28 @@ export function AuditFeed({ onSelectReceipt }: { onSelectReceipt: (id: string) =
     try {
       const list: ReceiptRow[] = [];
       for (let i = 1n; i <= 50n; i++) {
-        const data = (await publicClient.readContract({
+        const data = await publicClient.readContract({
           address: ANI_RECEIPT_CONFIG.address,
           abi: ANI_RECEIPT_CONFIG.abi,
           functionName: "receipts",
           args: [i],
-        })) as readonly [
-          bigint,
-          number,
-          bigint,
-          bigint,
-          string,
-          string,
-          string,
-          `0x${string}`,
-          `0x${string}`,
-          `0x${string}`,
-          number,
-          bigint,
-        ];
+        });
 
-        if (!data || data[0] === 0n) break;
+        if (!data || data.receiptId === 0n) break;
 
-        const statusCode = Number(data[10]);
+        const statusCode = Number(data.status);
         const meta = STATUS_META[statusCode] ?? {
           label: "UNKNOWN",
           color: "bg-slate-100 text-slate-700 border border-slate-300",
         };
 
         list.push({
-          id: data[0].toString(),
-          commodity: COMMODITIES[Number(data[1])] ?? "Unknown",
-          weightKg: data[2].toString(),
-          moisture: data[3].toString(),
-          coopId: data[5],
-          pcicPolicy: data[6],
+          id: data.receiptId.toString(),
+          commodity: COMMODITIES[Number(data.commodity)] ?? "Unknown",
+          weightKg: data.netWeightKg.toString(),
+          moisture: data.moisturePercentage.toString(),
+          coopId: data.coopId,
+          pcicPolicy: data.pcicPolicyId,
           status: meta.label,
           badgeColor: meta.color,
         });

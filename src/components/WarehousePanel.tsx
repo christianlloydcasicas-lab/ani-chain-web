@@ -28,17 +28,19 @@ export function WarehousePanel() {
 
     writeContract({
       ...ANI_RECEIPT_CONFIG,
-      functionName: "mintReceipt",
-      args: [
-        Number(commodity),
-        BigInt(weightKg),
-        BigInt(moisture),
-        location,
+      functionName: "mintReceiptWithQuedan",
+      args: [{
+        commodity: Number(commodity),
+        netWeightKg: BigInt(weightKg),
+        moisturePercentage: BigInt(moisture),
+        storageLocation: location,
         coopId,
-        pcicPolicy,
-        keccak256(toHex(`${pcicPolicy}-${paperQuedanNo}-${Date.now()}`)),
-        (farmerAddr || address) as `0x${string}`,
-      ],
+        pcicPolicyId: pcicPolicy,
+        paperQuedanNo: paperQuedanNo.trim() || "QDN-2026-PENDING",
+        priorWarehouseLienPhp: BigInt(warehouseLienPhp.replace(/[^0-9]/g, "") || "0"),
+        qualityCertHash: keccak256(toHex(`${pcicPolicy}-${paperQuedanNo}-${Date.now()}`)),
+        depositor: (farmerAddr || address) as `0x${string}`,
+      }],
     });
   };
 

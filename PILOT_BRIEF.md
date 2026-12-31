@@ -2,7 +2,7 @@
 **Unlocking Fast, Fraud-Proof Working Capital for Isabela Grain Cooperatives, Rural Banks, and Crop Insurers**
 
 - **Live Pilot Demo:** https://ani-chain-web.vercel.app
-- **On-Chain Registry (Base Sepolia):** `0x553c7B49C7F87187D411701E637f3CE7B4997909`
+- **On-Chain Registry (Base Sepolia):** `0x99bfDaea490b8CA2173E879396Fdf82895789196`
 
 ## 1. The Problem in Isabela’s Corn & Palay Supply Chain
 Every harvest season in Isabela, smallholder farmers and agricultural cooperatives lose **15%–25% of potential income** because they are forced to sell wet or newly dried grain immediately at depressed farmgate prices:

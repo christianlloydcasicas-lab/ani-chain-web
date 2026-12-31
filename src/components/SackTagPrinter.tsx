@@ -25,7 +25,7 @@ export function SackTagPrinter({
   pcicPolicy,
   paperQuedanNo,
   warehouseLienPhp,
-  contractAddress = "0x553c7B49C7F87187D411701E637f3CE7B4997909",
+  contractAddress = "0x99bfDaea490b8CA2173E879396Fdf82895789196",
 }: SackTagProps) {
   const printAreaRef = useRef<HTMLDivElement>(null);
 

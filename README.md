@@ -3,7 +3,7 @@
 **Ani Chain Web** is the Next.js operator portal, lender audit registry, and smartphone QR verification app for the **Ani Chain** tokenized warehouse receipt protocol on **Base Sepolia**.
 
 * **Live Production App:** [https://ani-chain-web.vercel.app](https://ani-chain-web.vercel.app)
-* **Smart Contract (`Base Sepolia`):** [`0x553c7B49C7F87187D411701E637f3CE7B4997909`](https://base-sepolia.blockscout.com)
+* **Smart Contract (`Base Sepolia`):** [`0x99bfDaea490b8CA2173E879396Fdf82895789196`](https://base-sepolia.blockscout.com)
 
 ---
 

@@ -20,7 +20,7 @@ export default function HomePage() {
   const [packetOpen, setPacketOpen] = useState(false);
 
   const t = LANDING_COPY[lang];
-  const contractAddress = "0x553c7B49C7F87187D411701E637f3CE7B4997909";
+  const contractAddress = "0x99bfDaea490b8CA2173E879396Fdf82895789196";
   const blockscoutUrl = `https://base-sepolia.blockscout.com/address/${contractAddress}`;
 
   const handleCopy = () => {
