@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { saveQuedanMeta } from "../lib/quedanMeta";
 import { AniLogoMark } from "@/components/AniLogoMark";
 import { ANI_RECEIPT_CONFIG } from "@/contracts/aniReceiptConfig";
@@ -19,6 +19,7 @@ export function PilotRelayBar({
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [txHash, setTxHash] = useState<string | null>(null);
+  const [lowBalanceWarning, setLowBalanceWarning] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [commodity, setCommodity] = useState("0");
@@ -35,6 +36,12 @@ export function PilotRelayBar({
   const [finalMoisture, setFinalMoisture] = useState("13");
   const [reason, setReason] = useState("Typhoon moisture damage verified on site");
   const [lenderEscrow, setLenderEscrow] = useState("");
+
+  useEffect(() => {
+    if (selectedReceiptId) {
+      setTargetId(selectedReceiptId);
+    }
+  }, [selectedReceiptId]);
 
   const handleRoleChange = (nextRole: "warehouse" | "auditor" | "custody") => {
     setRole(nextRole);
@@ -88,6 +95,7 @@ export function PilotRelayBar({
         setErrorMsg(data.error || "Relay request failed.");
       } else {
         setTxHash(data.txHash);
+        setLowBalanceWarning(Boolean(data.lowBalanceWarning));
         setStatusMsg(
           `Confirmed on Base Sepolia by ${data.signer.slice(0, 6)}...${data.signer.slice(-4)}`
         );
@@ -100,7 +108,7 @@ export function PilotRelayBar({
     }
   };
 
-  const explorerBase = "https://blockscout.com";
+  const explorerTxBase = "https://blockscout.com";
   const inputClass =
     "w-full px-3.5 py-2.5 bg-[#f6faf7] border border-[#bdd3c6] rounded-[10px] text-[#09452C] placeholder:text-[#4b6658]/60 focus:outline-none focus:border-[#0DA86B]";
 
@@ -137,6 +145,12 @@ export function PilotRelayBar({
 
       {open && (
         <div className="pt-5 border-t border-[#d9e6de] space-y-4 text-sm">
+          {lowBalanceWarning && (
+            <div className="rounded-[10px] bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs text-amber-900 font-medium">
+              Low Gas Alert: Relayer wallet balance is below 0.015 Base Sepolia ETH. Top up testnet funds soon.
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div>
               <label className="block text-xs font-semibold text-[#365343] mb-1.5">Pilot Access PIN</label>
@@ -159,7 +173,7 @@ export function PilotRelayBar({
               >
                 <option value="warehouse">Warehouse Operator (Mint / Drying)</option>
                 <option value="auditor">PCIC / Quality Auditor (Impairment)</option>
-                <option value="custody">Coop Custody / Bank Escrow (Pledge / Settle)</option>
+                <option value="custody">Coop Custody / Bank Escrow (Pledge / Settle / Redeem)</option>
               </select>
             </div>
             <div>
@@ -182,6 +196,7 @@ export function PilotRelayBar({
                   <>
                     <option value="pledgeCollateral">Lock as Bank Collateral (Pledge)</option>
                     <option value="settleLoan">Settle Loan &amp; Release Lock</option>
+                    <option value="redeemReceipt">Redeem &amp; Release Physical Grain</option>
                   </>
                 )}
               </select>
@@ -265,17 +280,19 @@ export function PilotRelayBar({
                 <label className="block text-xs font-semibold text-[#365343] mb-1.5">Receipt ID</label>
                 <input value={targetId} onChange={(e) => setTargetId(e.target.value)} className={inputClass} />
               </div>
-              <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-[#365343] mb-1.5">
-                  {action === "pledgeCollateral" ? "Bank Escrow Address (optional)" : "Recipient Address (optional)"}
-                </label>
-                <input
-                  value={lenderEscrow}
-                  onChange={(e) => setLenderEscrow(e.target.value)}
-                  placeholder="0x... (leave blank for default pilot escrow)"
-                  className={`${inputClass} font-mono-code text-xs`}
-                />
-              </div>
+              {action !== "redeemReceipt" && (
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-semibold text-[#365343] mb-1.5">
+                    {action === "pledgeCollateral" ? "Bank Escrow Address (optional)" : "Recipient Address (optional)"}
+                  </label>
+                  <input
+                    value={lenderEscrow}
+                    onChange={(e) => setLenderEscrow(e.target.value)}
+                    placeholder="0x... (leave blank for default pilot escrow)"
+                    className={`${inputClass} font-mono-code text-xs`}
+                  />
+                </div>
+              )}
             </div>
           )}
 
@@ -290,7 +307,7 @@ export function PilotRelayBar({
             {statusMsg && <span className="text-xs font-medium text-[#15803d]">{statusMsg}</span>}
             {txHash && (
               <a
-                href={`${explorerBase}${txHash}`}
+                href={`${explorerTxBase}${txHash}`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs font-mono-code font-semibold text-[#b45309] underline"
