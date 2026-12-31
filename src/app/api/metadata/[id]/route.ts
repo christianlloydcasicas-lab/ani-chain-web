@@ -38,7 +38,7 @@ export async function GET(
     const pcicPolicy = String(r.pcicPolicyId ?? r[5] ?? "");
     const paperQuedan = String(r.paperQuedanNo ?? r[6] ?? "");
     const priorLien = Number(r.priorWarehouseLienPhp ?? r[7] ?? 0);
-    const status = STATUSES[Number(r.status ?? r[11] ?? 0)] ?? "UNKNOWN";
+    const status = STATUSES[Number(r.status ?? r[13] ?? 0)] ?? "UNKNOWN";
 
     return NextResponse.json({
       name: `AniChain Quedan #${id} — ${commodity} (${weight.toLocaleString()} kg)`,
