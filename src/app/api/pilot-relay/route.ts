@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
     if (!pk) return NextResponse.json({ error: `Server key for '${role}' not configured.` }, { status: 503 });
 
     const result = await enqueueRoleTx(pk, async ({ walletClient, account, nonce, lowBalanceWarning }) => {
-      let functionName: "mintReceiptWithQuedan" | "updatePostDryingMetrics" | "flagCalamityImpairment" | "pledgeCollateral" | "settleLoan" | "redeemReceipt";
+      let functionName: "mintReceiptWithQuedan" | "updatePostDryingMetrics" | "flagCalamityImpairment" | "pledgeCollateralByRelayer" | "settleLoanByRelayer" | "redeemReceipt";
       let args: readonly unknown[];
 
       if (role === "warehouse" && action === "mintReceipt") {
@@ -106,14 +106,15 @@ export async function POST(req: NextRequest) {
         const rawLender = params?.lenderEscrow?.trim() || "0x6a7AF6c72Cf5e3040DBC0E7990dB39E6c31f607E";
         if (rawLender && !isAddress(rawLender)) throw new Error("Valid 0x address required for lenderEscrow.");
         const lender = (rawLender || account.address) as `0x${string}`;
-        functionName = "pledgeCollateral";
-        args = [BigInt(params?.receiptId || "1"), lender];
+        const zeroHash = "0x0000000000000000000000000000000000000000000000000000000000000000" as `0x${string}`;
+        functionName = "pledgeCollateralByRelayer";
+        args = [BigInt(params?.receiptId || "1"), lender, zeroHash];
       } else if (role === "custody" && action === "settleLoan") {
         const rawRecipient = params?.recipient?.trim() || "0x6a7AF6c72Cf5e3040DBC0E7990dB39E6c31f607E";
         if (rawRecipient && !isAddress(rawRecipient)) throw new Error("Valid 0x address required for recipient.");
         const recipient = (rawRecipient || account.address) as `0x${string}`;
-        functionName = "settleLoan";
-        args = [BigInt(params?.receiptId || "1"), recipient, BigInt(params?.payoutAmount || "0")];
+        functionName = "settleLoanByRelayer";
+        args = [BigInt(params?.receiptId || "1"), recipient, BigInt(params?.payoutAmount || "100000")];
       } else if ((role === "custody" || role === "warehouse") && action === "redeemReceipt") {
         functionName = "redeemReceipt";
         args = [BigInt(params?.receiptId || "1")];
