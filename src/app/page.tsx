@@ -62,7 +62,11 @@ export default function HomePage() {
     }
 
     loadLiveHeroStats();
-    return () => { active = false; };
+    const timer = setInterval(loadLiveHeroStats, 10000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
   }, []);
 
   const t = LANDING_COPY[lang];
