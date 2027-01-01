@@ -23,7 +23,7 @@ export default function AboutPage() {
               {isTl ? ABOUT_TL.badge : "About AniChain Labs · Verified harvests, unlocked capital."}
             </div>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-4 mb-5 leading-tight text-[#09452C]">
-              Unlocking Rural Agricultural Credit Through{" "}
+              {isTl ? ABOUT_TL.heroLead : "Unlocking Rural Agricultural Credit Through "}
               <span className="text-[#0DA86B]">{isTl ? ABOUT_TL.heroEm : 'Verifiable Warehouse Receipts'}</span>.
             </h1>
             <p className="text-lg text-[#365343] max-w-[720px] leading-relaxed">
@@ -43,29 +43,39 @@ export default function AboutPage() {
                 <h2 className="font-display text-3xl font-bold mb-4">
                   {isTl ? ABOUT_TL.missionTitle : "Ending Double-Pledging Without Disrupting Warehouse Operations"}
                 </h2>
-                <p className="text-[#365343] leading-relaxed mb-4">
+                {isTl ? (
+                  <>
+                    <p className="text-[#365343] leading-relaxed mb-4">{ABOUT_TL.missionP1}</p>
+                    <p className="text-[#365343] leading-relaxed">{ABOUT_TL.missionP2}</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-[#365343] leading-relaxed mb-4">
                   Across Cagayan Valley, Central Luzon, and Visayas, smallholder grain farmers store harvested palay and corn in cooperative warehouses—yet rural banks often hesitate to lend against paper <em>quedans</em> due to verification delays and collateral fraud risks.
                 </p>
                 <p className="text-[#365343] leading-relaxed">
                   AniChain mirrors physical warehouse receipts as non-duplicable digital records on Base, giving bank credit officers instant proof of grain weight, moisture grade, and lien status without forcing farmers to manage crypto wallets.
                 </p>
+              
+                  </>
+                )}
               </div>
               <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7 space-y-4">
                 <div className="flex items-center gap-3">
                   <AniLogoMark className="w-10 h-10" />
                   <div>
                     <div className="font-display font-bold text-lg">AniChain Labs</div>
-                    <div className="font-mono-code text-xs text-[#4b6658]">Agri-Fintech Infrastructure R&amp;D</div>
+                    <div className="font-mono-code text-xs text-[#4b6658]">{isTl ? ABOUT_TL.labSub : "Agri-Fintech Infrastructure R&D"}</div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 pt-3 border-t border-[#d9e6de]">
                   <div>
                     <div className="font-display text-2xl font-bold text-[#0DA86B]">Zero</div>
-                    <div className="text-xs text-[#4b6658]">Custody of farmer funds or grain</div>
+                    <div className="text-xs text-[#4b6658]">{isTl ? ABOUT_TL.metric1Label : "Custody of farmer funds or grain"}</div>
                   </div>
                   <div>
                     <div className="font-display text-2xl font-bold text-[#0DA86B]">100%</div>
-                    <div className="text-xs text-[#4b6658]">On-chain audit trail per lot</div>
+                    <div className="text-xs text-[#4b6658]">{isTl ? ABOUT_TL.metric2Label : "On-chain audit trail per lot"}</div>
                   </div>
                 </div>
               </div>
@@ -74,7 +84,24 @@ export default function AboutPage() {
         </section>
 
         {/* Legal & Regulatory Alignment */}
-        <section id="legal" className="py-16 bg-[#f6faf7] border-b border-[#d9e6de]">
+        {isTl ? (<section id="legal" className="py-16 bg-[#f6faf7] border-b border-[#d9e6de]">
+          <ScrollReveal>
+            <div className="max-w-[1040px] mx-auto px-6">
+              <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">{ABOUT_TL.legalTag}</div>
+              <h2 className="font-display text-3xl font-bold mb-8">{ABOUT_TL.legalTitle}</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {ABOUT_TL.laws.map((item) => (
+                  <div key={item.code} className="bg-white border border-[#d9e6de] rounded-[16px] p-6">
+                    <div className="font-mono-code text-xs font-bold text-[#0DA86B] mb-2">{item.code}</div>
+                    <h3 className="font-display text-lg font-bold mb-2">{item.title}</h3>
+                    <p className="text-sm text-[#365343] leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+        ) : (<section id="legal" className="py-16 bg-[#f6faf7] border-b border-[#d9e6de]">
           <ScrollReveal>
             <div className="max-w-[1040px] mx-auto px-6">
               <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
@@ -110,8 +137,26 @@ export default function AboutPage() {
           </ScrollReveal>
         </section>
 
-        {/* Shadow Pilot Program */}
-        <section id="pilot" className="py-16 bg-white border-b border-[#d9e6de]">
+        )}
+        {isTl ? (<section id="pilot" className="py-16 bg-white border-b border-[#d9e6de]">
+          <ScrollReveal>
+            <div className="max-w-[1040px] mx-auto px-6">
+              <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">{ABOUT_TL.pilotTag}</div>
+              <h2 className="font-display text-3xl font-bold mb-4">{ABOUT_TL.pilotTitle}</h2>
+              <p className="text-[#365343] max-w-[700px] mb-8 leading-relaxed">{ABOUT_TL.pilotDesc}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {ABOUT_TL.phases.map((item) => (
+                  <div key={item.time} className="bg-[#f6faf7] border border-[#d9e6de] rounded-[16px] p-6">
+                    <div className="font-mono-code text-xs font-bold text-[#0DA86B] mb-1">{item.time}</div>
+                    <h3 className="font-display font-bold text-lg mb-2">{item.title}</h3>
+                    <p className="text-sm text-[#365343]">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+        ) : (<section id="pilot" className="py-16 bg-white border-b border-[#d9e6de]">
           <ScrollReveal>
             <div className="max-w-[1040px] mx-auto px-6">
               <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
@@ -144,19 +189,19 @@ export default function AboutPage() {
           </ScrollReveal>
         </section>
 
-        {/* Partner With Us */}
+        )}
         <section id="contact" className="py-16 bg-[#f6faf7]">
           <div className="max-w-[1040px] mx-auto px-6">
             <div className="bg-[#09452C] text-white rounded-[22px] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-lg">
               <div className="max-w-[580px]">
                 <div className="font-mono-code text-xs uppercase tracking-widest text-[#A7F3D0] mb-2">
-                  Partner With AniChain Labs
+                  {isTl ? ABOUT_TL.ctaTag : "Partner With AniChain Labs"}
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">
                   {isTl ? ABOUT_TL.ctaTitle : "Ready to Test Digital Quedan Verification?"}
                 </h2>
                 <p className="text-sm sm:text-base text-[#d4e6dc] leading-relaxed">
-                  Explore our live Base Sepolia sandbox registry or open the operator console to walk through minting, pledging, and redeeming a sample grain lot.
+                  {isTl ? ABOUT_TL.ctaDesc : "Explore our live Base Sepolia sandbox registry or open the operator console to walk through minting, pledging, and redeeming a sample grain lot."}
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 flex-none">
@@ -188,7 +233,7 @@ export default function AboutPage() {
             </span>
           </div>
           <div className="font-mono-code text-xs text-[#8fa89b]">
-            © 2026 AniChain Labs · Built for Philippine Agri-Finance
+            {isTl ? ABOUT_TL.footerText : "© 2026 AniChain Labs · Built for Philippine Agri-Finance"}
           </div>
         </div>
       </footer>
