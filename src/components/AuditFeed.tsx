@@ -47,7 +47,7 @@ export function AuditFeed({ onSelectReceipt }: { onSelectReceipt: (id: string) =
         const meta = data.isImpaired ? STATUS_META[4] : (STATUS_META[statusCode] ?? {
           label: "UNKNOWN",
           color: "bg-slate-100 text-slate-700 border border-slate-300",
-        };
+        });
 
         list.push({
           id: data.receiptId.toString(),
