@@ -1,27 +1,65 @@
 export const ABOUT_TL = {
   badge: "Tungkol sa AniChain Labs · Beripikadong ani, bukas na puhunan.",
-  heroLead: "Pagbubukas ng Pautang sa Kanayunan Gamit ang ",
-  heroEm: "Beripikadong Digital Quedan",
-  heroDesc: "Ang AniChain ay isang independiyenteng Philippine agri-fintech R&D initiative na bumubuo ng ligtas na beripikasyon ng kolateral para sa mga kooperatiba, rural banks, at PCIC.",
+  heroLead: "Pagpapalawak ng Pautang sa Agrikultura sa Pamamagitan ng ",
+  heroEm: "Beripikadong Digital na Warehouse Receipt",
+  heroDesc:
+    "Ang AniChain ay isang malayang inisyatibo sa pananaliksik at pagpapaunlad (R&D) ng agricultural fintech software sa Pilipinas na gumagawa ng cryptographic collateral verification tools para sa mga kooperatiba ng magsasaka, rural banks, at crop insurers.",
   missionTag: "Ang Aming Misyon",
-  missionTitle: "Pagpigil sa Double-Pledging Nang Hindi Naantala ang Bodega",
-  missionP1: "Sa Cagayan Valley, Central Luzon, at Visayas, iniimbak ng mga magsasaka ang palay at mais sa bodega ng kooperatiba—ngunit nag-aalangan ang mga bangko sa papel na quedan dahil sa mabagal na beripikasyon.",
-  missionP2: "Isinasalin ng AniChain ang papel na quedan bilang hindi madodobleng digital record sa Base upang agad makita ng bangko ang timbang, moisture grade, at lien status nang walang crypto wallet.",
+  missionTitle: "Pagwawakas sa Double-Pledging Nang Hindi Naabala ang Operasyon ng Bodega",
+  missionP1:
+    "Sa buong Cagayan Valley, Central Luzon, at Visayas, iniimbak ng maliliit na magsasaka ang kanilang inaning palay at mais sa mga bodega ng kooperatiba—ngunit madalas na nag-aalangan ang mga rural bank na magpautang gamit ang papel na quedan dahil sa mabagal na beripikasyon at panganib ng pandaraya sa kolateral.",
+  missionP2:
+    "Tinutumbasan ng AniChain ang pisikal na warehouse receipt bilang hindi madodobleng digital record sa Base, na nagbibigay sa mga bank credit officer ng agarang patunay sa timbang ng butil, grado ng halumigmig (moisture grade), at katayuan ng sangla (lien status) nang hindi pinipilit ang mga magsasaka na gumamit ng crypto wallet.",
+  labSub: "Agri-Fintech Infrastructure R&D",
+  metric1Val: "Zero",
+  metric1Label: "Pangangalaga (custody) sa pondo o ani ng magsasaka",
+  metric2Val: "100%",
+  metric2Label: "On-chain audit trail sa bawat bulto (lot)",
+  legalTag: "Balangkas ng Batas at Pagsunod",
+  legalTitle: "Idinisenyo Alinsunod sa Batas Pangkomersyo at Agrikultura ng Pilipinas",
   laws: [
-    { code: "ACT NO. 2137", title: "Warehouse Receipts Law", desc: "Sumasalamin ang digital token sa pisikal na quedan—nakatala ang uri ng ani, netong timbang, lokasyon, at naunang lien." },
-    { code: "RA 11057", title: "Personal Property Security Act", desc: "Malinaw na abiso ng kolateral kapag naka-lock (PLEDGED) ang lot sa nagpapautang na rural bank." },
-    { code: "PCIC & BSP", title: "Seguro at Non-Custodial", desc: "Iniuugnay ang bawat lot sa PCIC policy ID habang sa partner na bangko dumadaan ang pautang." },
+    {
+      code: "ACT NO. 2137",
+      title: "Batas sa Warehouse Receipts (Warehouse Receipts Law)",
+      desc: "Ang mga digital token ay sumasalamin sa pisikal na quedan na inisyu ng mga lisensyadong warehouseman—nakatala rito ang uri ng ani, netong timbang, lokasyon ng bodega, at pirma ng tagapangalaga.",
+    },
+    {
+      code: "RA 11057",
+      title: "Personal Property Security Act",
+      desc: "Sinusuportahan ang electronic movable-collateral perfection at malinaw na abiso sa prayoridad kapag ang isang bulto ng ani ay naka-lock (PLEDGED) bilang kolateral sa isang rural bank.",
+    },
+    {
+      code: "PCIC & BSP",
+      title: "Saklaw ng Seguro at Non-Custodial na Operasyon",
+      desc: "Inuugnay ang bawat bulto sa PCIC policy ID nito para sa beripikasyon ng claim sa bagyo o baha habang pinananatili ang lahat ng paglalabas ng pautang sa piso sa loob lamang ng mga rehistradong partner bank.",
+    },
   ],
   pilotTag: "2-Buwang Shadow Pilot",
-  pilotTitle: "Walang-Abalang Pagpapatupad Kasabay ng Papel na Ledger",
-  pilotDesc: "Sa loob ng 60-araw na pilot, patuloy na maglalabas ang kooperatiba ng papel na quedan habang kinokopya sa AniChain ang mga kwalipikadong lot para sa beripikasyon ng bangko.",
+  pilotTitle: "Walang-Abalang Pagpapatupad Kasabay ng Kasalukuyang Papel na Talaan",
+  pilotDesc:
+    "Sa loob ng aming 60-araw na pilot, patuloy na mag-iisyu ang mga partner na kooperatiba ng kanilang karaniwang papel na warehouse receipt habang tinutumbasan ang mga kwalipikadong bulto ng palay at mais sa AniChain para sa beripikasyon ng rural bank.",
   phases: [
-    { time: "LINGGO 1–2", title: "Paghahanda ng Bodega", desc: "Itatakda ang mga role ng kooperatiba, mag-iimprenta ng QR sack tags, at magsasanay sa mobile weigh-in." },
-    { time: "LINGGO 3–6", title: "Sabayang Beripikasyon", desc: "Susuriin ng rural bank ang kolateral gamit ang /verify QR scan bago maglabas ng working-capital loan." },
-    { time: "LINGGO 7–8", title: "Audit at Pagsusuri", desc: "Susukatin ang bilis ng pautang, zero double-pledge accuracy, at kahandaan para sa PCIC audit." },
+    {
+      time: "LINGGO 1–2",
+      title: "Pagsasanay at Paghahanda ng Bodega",
+      desc: "Itakda ang mga tungkulin sa bodega ng kooperatiba, mag-imprenta ng QR sack tags, at sanayin ang mga encoder sa mobile weigh-in logging.",
+    },
+    {
+      time: "LINGGO 3–6",
+      title: "Sabayang Beripikasyon ng Quedan",
+      desc: "Bine-verify ng mga loan officer ng rural bank ang katayuan ng kolateral sa pamamagitan ng /verify QR scan bago maglabas ng puhunang pautang (working-capital loans).",
+    },
+    {
+      time: "LINGGO 7–8",
+      title: "Pagsusuri at Pagrepaso sa Pautang",
+      desc: "Suriin ang bilis ng pagproseso ng pautang, katumpakan sa pag-iwas sa double-pledge, at kahandaan sa PCIC audit para sa mas malawak na komersyal na pagpapatupad.",
+    },
   ],
-  ctaTitle: "Handa na Bang Subukan ang Digital Quedan Verification?",
-  ctaDesc: "Tingnan ang aming live Base Sepolia registry o buksan ang console upang subukan ang pag-mint, pagsasangla, at pagtubos ng sample na ani.",
+  ctaTag: "Makipagtulungan sa AniChain Labs",
+  ctaTitle: "Handa na bang Subukan ang Digital na Beripikasyon ng Quedan?",
+  ctaDesc:
+    "Silipin ang aming live na Base Sepolia sandbox registry o buksan ang operator console upang subukan ang pag-mint, pagsasangla, at pagtubos ng isang halimbawang bulto ng ani.",
   ctaBtn: "Buksan ang Console →",
-  ctaSecondary: "Tingnan ang Sample Lots",
+  ctaSecondary: "Tingnan ang mga Halimbawang Bulto",
+  footerText: "© 2026 AniChain Labs · Binuo para sa Agrikultural na Pananalapi ng Pilipinas",
 };
