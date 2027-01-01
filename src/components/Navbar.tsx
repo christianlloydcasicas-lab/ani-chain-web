@@ -11,6 +11,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ lang, setLang }: NavbarProps) {
+  const isTl = lang === "tl";
   const [openMenu, setOpenMenu] = useState<"about" | "for" | null>(null);
   const [mobileNav, setMobileNav] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -52,7 +53,7 @@ export function Navbar({ lang, setLang }: NavbarProps) {
               openMenu === "about" ? "text-[#0DA86B] font-semibold" : "hover:text-[#0DA86B]"
             }`}
           >
-            <span>About Us</span>
+            <span>{isTl ? "Tungkol sa Amin" : "About Us"}</span>
             <span className={`text-xs transition-transform duration-200 ${openMenu === "about" ? "rotate-180" : ""}`}>▾</span>
           </button>
 
@@ -64,13 +65,13 @@ export function Navbar({ lang, setLang }: NavbarProps) {
               openMenu === "for" ? "text-[#0DA86B] font-semibold" : "hover:text-[#0DA86B]"
             }`}
           >
-            <span>AniChain For</span>
+            <span>{isTl ? "Para Kanino" : "AniChain For"}</span>
             <span className={`text-xs transition-transform duration-200 ${openMenu === "for" ? "rotate-180" : ""}`}>▾</span>
           </button>
 
-          <Link href="/#flow" className="hover:text-[#0DA86B] transition-colors">5-Step Flow</Link>
-          <Link href="/#registry" className="hover:text-[#0DA86B] transition-colors">Live Registry</Link>
-          <Link href="/verify" className="hover:text-[#0DA86B] transition-colors">Verify Quedan</Link>
+          <Link href="/#flow" className="hover:text-[#0DA86B] transition-colors">{isTl ? "5-Hakbang na Proseso" : "5-Step Flow"}</Link>
+          <Link href="/#registry" className="hover:text-[#0DA86B] transition-colors">{isTl ? "Live na Rehistro" : "Live Registry"}</Link>
+          <Link href="/verify" className="hover:text-[#0DA86B] transition-colors">{isTl ? "I-verify ang Quedan" : "Verify Quedan"}</Link>
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -115,22 +116,22 @@ export function Navbar({ lang, setLang }: NavbarProps) {
           <div className="max-w-[920px] mx-auto px-6 py-8 grid grid-cols-2 divide-x divide-[#e5efe9]">
             <div className="pr-8 space-y-5">
               <Link href="/about" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
-                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Company</div>
-                <p className="text-sm text-[#4b6658] mt-0.5">Learn more about AniChain Labs &amp; our Philippine mission</p>
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "Kompanya" : "Company"}</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Kilalanin ang AniChain Labs at ang aming misyon sa Pilipinas" : "Learn more about AniChain Labs & our Philippine mission"}</p>
               </Link>
               <Link href="/about#legal" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
-                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Legal &amp; Compliance</div>
-                <p className="text-sm text-[#4b6658] mt-0.5">Act No. 2137, RA 11057 &amp; PCIC alignment</p>
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "Batas at Pagsunod" : "Legal & Compliance"}</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Pagsunod sa Act No. 2137, RA 11057 at PCIC" : "Act No. 2137, RA 11057 & PCIC alignment"}</p>
               </Link>
             </div>
             <div className="pl-8 space-y-5">
               <Link href="/about#pilot" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
-                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Shadow Pilot Program</div>
-                <p className="text-sm text-[#4b6658] mt-0.5">2-month rollout for cooperatives &amp; rural banks</p>
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "Programang Shadow Pilot" : "Shadow Pilot Program"}</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "2-buwang pagpapatupad para sa mga kooperatiba at rural bank" : "2-month rollout for cooperatives & rural banks"}</p>
               </Link>
               <Link href="/about#contact" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
-                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Partner With Us</div>
-                <p className="text-sm text-[#4b6658] mt-0.5">Request a walkthrough for your lending desk</p>
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "Makipagtulungan sa Amin" : "Partner With Us"}</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Magpa-iskedyul ng demo para sa inyong lending desk" : "Request a walkthrough for your lending desk"}</p>
               </Link>
             </div>
           </div>
@@ -142,22 +143,22 @@ export function Navbar({ lang, setLang }: NavbarProps) {
           <div className="max-w-[920px] mx-auto px-6 py-8 grid grid-cols-2 divide-x divide-[#e5efe9]">
             <div className="pr-8 space-y-5">
               <Link href="/solutions#coops" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
-                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Cooperatives &amp; Farmers</div>
-                <p className="text-sm text-[#4b6658] mt-0.5">Weigh-in logs, moisture tracking &amp; printable QR sack tags</p>
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "Mga Kooperatiba at Magsasaka" : "Cooperatives & Farmers"}</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Talaan ng timbang, moisture tracking, at QR sack tags" : "Weigh-in logs, moisture tracking & printable QR sack tags"}</p>
               </Link>
               <Link href="/solutions#banks" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
-                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Rural Banks &amp; Lenders</div>
-                <p className="text-sm text-[#4b6658] mt-0.5">Zero-wallet lien checks &amp; double-pledge prevention</p>
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "Mga Rural Bank at Nagpapautang" : "Rural Banks & Lenders"}</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Beripikasyon nang walang wallet at pag-iwas sa double-pledge" : "Zero-wallet lien checks & double-pledge prevention"}</p>
               </Link>
             </div>
             <div className="pl-8 space-y-5">
               <Link href="/solutions#auditors" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
-                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">PCIC &amp; Field Auditors</div>
-                <p className="text-sm text-[#4b6658] mt-0.5">Immutable pre-calamity inventory &amp; impairment logs</p>
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "PCIC at mga Field Auditor" : "PCIC & Field Auditors"}</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Hindi nababagong imbentaryo bago ang sakuna at impairment logs" : "Immutable pre-calamity inventory & impairment logs"}</p>
               </Link>
               <Link href="/solutions#operators" onClick={() => setOpenMenu(null)} className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]">
-                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">Warehouse Operators</div>
-                <p className="text-sm text-[#4b6658] mt-0.5">Post-drying weight adjustments &amp; custody release</p>
+                <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "Mga Tagapamahala ng Bodega" : "Warehouse Operators"}</div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Pag-aayos ng timbang matapos patuyuin at paglabas ng ani" : "Post-drying weight adjustments & custody release"}</p>
               </Link>
             </div>
           </div>
@@ -166,11 +167,11 @@ export function Navbar({ lang, setLang }: NavbarProps) {
 
       {mobileNav && (
         <div className="md:hidden bg-white border-b border-[#d9e6de] px-6 py-4 flex flex-col gap-3 text-sm font-medium text-[#365343]">
-          <Link href="/about" onClick={() => setMobileNav(false)} className="font-bold text-[#09452C]">About Us</Link>
-          <Link href="/solutions" onClick={() => setMobileNav(false)} className="font-bold text-[#09452C]">AniChain For</Link>
-          <Link href="/#flow" onClick={() => setMobileNav(false)}>5-Step Flow</Link>
-          <Link href="/#registry" onClick={() => setMobileNav(false)}>Live Registry</Link>
-          <Link href="/verify" onClick={() => setMobileNav(false)}>Verify Quedan</Link>
+          <Link href="/about" onClick={() => setMobileNav(false)} className="font-bold text-[#09452C]">{isTl ? "Tungkol sa Amin" : "About Us"}</Link>
+          <Link href="/solutions" onClick={() => setMobileNav(false)} className="font-bold text-[#09452C]">{isTl ? "Para Kanino" : "AniChain For"}</Link>
+          <Link href="/#flow" onClick={() => setMobileNav(false)}>{isTl ? "5-Hakbang na Proseso" : "5-Step Flow"}</Link>
+          <Link href="/#registry" onClick={() => setMobileNav(false)}>{isTl ? "Live na Rehistro" : "Live Registry"}</Link>
+          <Link href="/verify" onClick={() => setMobileNav(false)}>{isTl ? "I-verify ang Quedan" : "Verify Quedan"}</Link>
         </div>
       )}
     </header>
