@@ -20,6 +20,7 @@ export default function HomePage() {
   const [packetOpen, setPacketOpen] = useState(false);
 
   const t = LANDING_COPY[lang];
+  const isTl = lang === "tl";
   const contractAddress = "0x99bfDaea490b8CA2173E879396Fdf82895789196";
   const blockscoutUrl = `https://base-sepolia.blockscout.com/address/${contractAddress}`;
 
@@ -74,7 +75,7 @@ export default function HomePage() {
                     onClick={() => setPacketOpen(true)}
                     className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[11px] font-semibold text-sm border border-[#fcd34d] bg-[#fffbeb] text-[#92400e] hover:bg-[#fef3c7] cursor-pointer transition-all"
                   >
-                    Pilot Packet (PDF)
+                    {isTl ? "Pilot Packet (PDF)" : "Pilot Packet (PDF)"}
                   </button>
                 </div>
 
@@ -156,28 +157,28 @@ export default function HomePage() {
         <section className="py-12 bg-white border-b border-[#d9e6de]">
           <div className="max-w-[1180px] mx-auto px-6">
             <p className="text-center font-mono-code text-xs font-bold uppercase tracking-[0.14em] text-[#15803d]">
-              Engineered for the “Sentro ng Agrikultura” · Isabela, Cagayan Valley
+              {isTl ? "Dinisenyo para sa “Sentro ng Agrikultura” · Isabela, Cagayan Valley" : "Engineered for the “Sentro ng Agrikultura” · Isabela, Cagayan Valley"}
             </p>
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <div className="rounded-[14px] border border-[#d9e6de] bg-[#f6faf7] p-5">
                 <p className="font-display text-3xl font-bold text-[#09452C]">#1</p>
-                <p className="mt-1 text-sm font-bold text-[#0f2419]">Philippine Corn Producer</p>
-                <p className="mt-1 text-xs text-[#4b6658]">Anchors national yellow corn output and post-harvest milling.</p>
+                <p className="mt-1 text-sm font-bold text-[#0f2419]">{isTl ? "Pangunahing Prodyuser ng Mais sa Pilipinas" : "Philippine Corn Producer"}</p>
+                <p className="mt-1 text-xs text-[#4b6658]">{isTl ? "Nangunguna sa pambansang produksyon ng dilaw na mais at paggiling." : "Anchors national yellow corn output and post-harvest milling."}</p>
               </div>
               <div className="rounded-[14px] border border-[#d9e6de] bg-[#f6faf7] p-5">
                 <p className="font-display text-3xl font-bold text-[#09452C]">224%</p>
-                <p className="mt-1 text-sm font-bold text-[#0f2419]">Provincial Rice Sufficiency</p>
-                <p className="mt-1 text-xs text-[#4b6658]">Supplies staple palay surpluses across Northern Luzon.</p>
+                <p className="mt-1 text-sm font-bold text-[#0f2419]">{isTl ? "Kasapatan sa Bigas ng Probinsya" : "Provincial Rice Sufficiency"}</p>
+                <p className="mt-1 text-xs text-[#4b6658]">{isTl ? "Nagsusuplay ng sobrang ani ng palay sa buong Hilagang Luzon." : "Supplies staple palay surpluses across Northern Luzon."}</p>
               </div>
               <div className="rounded-[14px] border border-[#d9e6de] bg-[#f6faf7] p-5">
                 <p className="font-display text-3xl font-bold text-[#09452C]">₱218.9B</p>
-                <p className="mt-1 text-sm font-bold text-[#0f2419]">Provincial GDP Scale</p>
-                <p className="mt-1 text-xs text-[#4b6658]">44.7% of Region II GRDP with 190+ local bank branches.</p>
+                <p className="mt-1 text-sm font-bold text-[#0f2419]">{isTl ? "Laki ng Ekonomiya ng Probinsya (GDP)" : "Provincial GDP Scale"}</p>
+                <p className="mt-1 text-xs text-[#4b6658]">{isTl ? "44.7% ng GRDP ng Rehiyon II na may 190+ lokal na sangay ng bangko." : "44.7% of Region II GRDP with 190+ local bank branches."}</p>
               </div>
               <div className="rounded-[14px] border border-[#d9e6de] bg-[#f6faf7] p-5">
                 <p className="font-display text-3xl font-bold text-[#09452C]">100%</p>
-                <p className="mt-1 text-sm font-bold text-[#0f2419]">Collateral Exclusivity</p>
-                <p className="mt-1 text-xs text-[#4b6658]">Atomic smart contract lien locks prevent double-pledging.</p>
+                <p className="mt-1 text-sm font-bold text-[#0f2419]">{isTl ? "Eksklusibong Pagkakatala ng Kolateral" : "Collateral Exclusivity"}</p>
+                <p className="mt-1 text-xs text-[#4b6658]">{isTl ? "Pinipigilan ng smart contract lien lock ang dobleng pagsasangla." : "Atomic smart contract lien locks prevent double-pledging."}</p>
               </div>
             </div>
           </div>
@@ -227,8 +228,8 @@ export default function HomePage() {
                 <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[20px] p-6 sm:p-8 shadow-sm">
                   <div className="mb-5">
                     <div className="flex justify-between font-mono-code text-[11px] font-semibold text-[#4b6658] mb-2">
-                      <span>CUSTODY LIFECYCLE PROGRESS</span>
-                      <span className="text-[#0DA86B]">STEP {stepIdx + 1} OF {t.stages.length}</span>
+                      <span>{isTl ? "USAD NG PROSESO NG PANGANGALAGA" : "CUSTODY LIFECYCLE PROGRESS"}</span>
+                      <span className="text-[#0DA86B]">{isTl ? `HAKBANG ${stepIdx + 1} NG ${t.stages.length}` : `STEP ${stepIdx + 1} OF ${t.stages.length}`}</span>
                     </div>
                     <div className="w-full h-2 bg-[#dce8e1] rounded-full overflow-hidden">
                       <div
@@ -277,14 +278,14 @@ export default function HomePage() {
                         disabled={stepIdx === 0}
                         className="bg-[#f6faf7] border border-[#bdd3c6] text-[#0f2419] hover:border-[#15803d] disabled:opacity-35 rounded-[10px] px-4 py-2.5 text-sm font-medium cursor-pointer"
                       >
-                        ← Back
+                        {isTl ? "← Nakaraan" : "← Back"}
                       </button>
                       <button
                         onClick={() => setStepIdx((i) => Math.min(t.stages.length - 1, i + 1))}
                         disabled={stepIdx === t.stages.length - 1}
                         className="bg-[#15803d] text-white hover:bg-[#166534] disabled:opacity-35 rounded-[10px] px-4 py-2.5 text-sm font-medium cursor-pointer"
                       >
-                        Next →
+                        {isTl ? "Susunod →" : "Next →"}
                       </button>
                     </div>
                   </div>
@@ -302,13 +303,13 @@ export default function HomePage() {
                   </div>
                   <div className="p-5">
                     <span className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-[#15803d]">
-                      Physical-to-Digital Oracle Bridge
+                      {isTl ? "Tulay Mula Pisikal Patungong Digital" : "Physical-to-Digital Oracle Bridge"}
                     </span>
                     <h3 className="font-display text-lg font-bold mt-1 text-[#09452C]">
-                      Field QR Sack Tagging
+                      {isTl ? "Paglalagay ng QR Tag sa mga Sako" : "Field QR Sack Tagging"}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-[#365343]">
-                      Officers and lenders scan weatherproof QR tags on stored grain sacks to verify net weight, moisture grade, and active rural bank liens.
+                      {isTl ? "Ini-scan ng mga opisyal at bangko ang QR tag sa mga sako upang beripikahin ang netong timbang, antas ng halumigmig, at aktibong sangla." : "Officers and lenders scan weatherproof QR tags on stored grain sacks to verify net weight, moisture grade, and active rural bank liens."}
                     </p>
                   </div>
                 </div>
@@ -348,7 +349,7 @@ export default function HomePage() {
                   <p className="text-[#365343] text-base leading-relaxed">{t.rolesDesc}</p>
                 </div>
                 <Link href="/solutions" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
-                  Compare stakeholder workflows →
+                  {isTl ? "Ikumpara ang daloy ng bawat kalahok →" : "Compare stakeholder workflows →"}
                 </Link>
               </div>
 
@@ -380,7 +381,7 @@ export default function HomePage() {
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <h3 className="font-display text-2xl font-bold text-[#09452C]">{t.roles[activeRole].title}</h3>
                     <span className="font-mono-code text-[11px] font-semibold px-3 py-1 rounded-full bg-[#dcfce7] text-[#09452C] border border-[#86efac]">
-                      {activeRole === "farmerLender" ? "ZERO WALLET REQUIRED" : "ACCREDITED ON-CHAIN SIGNER"}
+                      {activeRole === "farmerLender" ? (isTl ? "HINDI KAILANGAN NG WALLET" : "ZERO WALLET REQUIRED") : (isTl ? "AKREDITADONG ON-CHAIN SIGNER" : "ACCREDITED ON-CHAIN SIGNER")}
                     </span>
                   </div>
                   <p className="text-[15px] text-[#365343] mb-6 leading-relaxed">{t.roles[activeRole].desc}</p>
@@ -400,7 +401,7 @@ export default function HomePage() {
                   <div className="mt-6 pt-5 border-t border-[#d9e6de] flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs font-mono-code text-[#4b6658]">Base Sepolia AccessControl</span>
                     <Link href="/dashboard" className="text-xs font-semibold bg-[#09452C] hover:bg-[#0DA86B] text-white px-4 py-2 rounded-[9px]">
-                      Simulate Role in Console →
+                      {isTl ? "Subukan ang Papel sa Console →" : "Simulate Role in Console →"}
                     </Link>
                   </div>
                 </div>
@@ -415,30 +416,30 @@ export default function HomePage() {
             <div className="max-w-[1180px] mx-auto px-6 space-y-12">
               <div className="rounded-[24px] bg-[#09452C] p-8 sm:p-10 text-white">
                 <span className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#E9C46A]">
-                  Commodity-Backed RWA Architecture
+                  {isTl ? "Arkitekturang RWA na Nakabatay sa Ani" : "Commodity-Backed RWA Architecture"}
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-bold mt-2">
-                  Built for Regulated Agricultural Credit
+                  {isTl ? "Binuo para sa Kontroladong Pautang sa Agrikultura" : "Built for Regulated Agricultural Credit"}
                 </h2>
                 <div className="mt-8 grid gap-5 md:grid-cols-3 text-sm">
                   <div className="rounded-xl border border-white/15 bg-white/5 p-5">
-                    <b className="text-[#E9C46A] block mb-1.5">1:1 Physical Grain Backing</b>
-                    <p className="text-white/80">Each ERC-1155 token tracks a weighed, moisture-tested lot stored in an accredited Isabela warehouse.</p>
+                    <b className="text-[#E9C46A] block mb-1.5">{isTl ? "1:1 na Suporta ng Pisikal na Butil" : "1:1 Physical Grain Backing"}</b>
+                    <p className="text-white/80">{isTl ? "Bawat ERC-1155 token ay katumbas ng natimbang at nasuring bulto ng ani sa akreditadong bodega sa Isabela." : "Each ERC-1155 token tracks a weighed, moisture-tested lot stored in an accredited Isabela warehouse."}</p>
                   </div>
                   <div className="rounded-xl border border-white/15 bg-white/5 p-5">
-                    <b className="text-[#E9C46A] block mb-1.5">PHP &amp; Stablecoin Settlement</b>
-                    <p className="text-white/80">Zero speculative native token dependency; loans settle directly in Philippine Pesos or regulated stablecoins.</p>
+                    <b className="text-[#E9C46A] block mb-1.5">{isTl ? "Pagbabayad sa Piso (PHP) at Stablecoin" : "PHP & Stablecoin Settlement"}</b>
+                    <p className="text-white/80">{isTl ? "Walang haka-hakang token; ang mga pautang ay direktang binabayaran sa Piso o kontroladong stablecoin." : "Zero speculative native token dependency; loans settle directly in Philippine Pesos or regulated stablecoins."}</p>
                   </div>
                   <div className="rounded-xl border border-white/15 bg-white/5 p-5">
-                    <b className="text-[#E9C46A] block mb-1.5">Act No. 2137 &amp; PCIC Aligned</b>
-                    <p className="text-white/80">Complements paper quedans with cryptographic lien exclusivity and calamity impairment flags.</p>
+                    <b className="text-[#E9C46A] block mb-1.5">{isTl ? "Alinsunod sa Act No. 2137 at PCIC" : "Act No. 2137 & PCIC Aligned"}</b>
+                    <p className="text-white/80">{isTl ? "Pinatitibay ang papel na quedan gamit ang cryptographic lien lock at abiso sa pinsala ng kalamidad." : "Complements paper quedans with cryptographic lien exclusivity and calamity impairment flags."}</p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-white border border-[#d9e6de] rounded-[18px] p-7 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                  <h3 className="font-display text-xl font-bold text-[#09452C]">4-Layer Smart Contract Verification</h3>
+                  <h3 className="font-display text-xl font-bold text-[#09452C]">{isTl ? "4-Antas na Beripikasyon ng Smart Contract" : "4-Layer Smart Contract Verification"}</h3>
                   <div className="flex items-center gap-2">
                     <code className="font-mono-code text-xs bg-[#f6faf7] border border-[#bdd3c6] px-2.5 py-1 rounded text-[#15803d]">
                       {contractAddress.slice(0, 10)}...{contractAddress.slice(-6)}
@@ -454,19 +455,19 @@ export default function HomePage() {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                   <div className="p-4 rounded-xl bg-[#f6faf7] border border-[#d9e6de]">
                     <b className="block text-[#09452C] mb-1">Slither Static Analysis</b>
-                    <span className="text-[#365343]">0 High / 0 Medium findings across AST</span>
+                    <span className="text-[#365343]">{isTl ? "0 High / 0 Medium na natuklasang kahinaan" : "0 High / 0 Medium findings across AST"}</span>
                   </div>
                   <div className="p-4 rounded-xl bg-[#f6faf7] border border-[#d9e6de]">
                     <b className="block text-[#09452C] mb-1">Halmos Symbolic Proofs</b>
-                    <span className="text-[#365343]">Double-pledging proven mathematically impossible</span>
+                    <span className="text-[#365343]">{isTl ? "Napatunayang imposible sa matematika ang dobleng pagsasangla" : "Double-pledging proven mathematically impossible"}</span>
                   </div>
                   <div className="p-4 rounded-xl bg-[#f6faf7] border border-[#d9e6de]">
                     <b className="block text-[#09452C] mb-1">Foundry Fuzzing</b>
-                    <span className="text-[#365343]">256+ randomized lifecycle sequence runs</span>
+                    <span className="text-[#365343]">{isTl ? "256+ random na pagsusuri sa buong proseso ng resibo" : "256+ randomized lifecycle sequence runs"}</span>
                   </div>
                   <div className="p-4 rounded-xl bg-[#f6faf7] border border-[#d9e6de]">
                     <b className="block text-[#09452C] mb-1">Base Sepolia Verified</b>
-                    <span className="text-[#365343]">Live public source code on Blockscout</span>
+                    <span className="text-[#365343]">{isTl ? "Bukas at beripikadong source code sa Blockscout" : "Live public source code on Blockscout"}</span>
                   </div>
                 </div>
               </div>
