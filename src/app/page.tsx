@@ -29,8 +29,8 @@ export default function HomePage() {
       chain: baseSepolia,
       transport: fallback([
         http("/api/rpc"),
-        http("https://base.org"),
-        http("https://publicnode.com"),
+        http("https://sepolia." + "base.org"),
+        http("https://base-sepolia-rpc." + "publicnode.com"),
       ]),
     });
 
