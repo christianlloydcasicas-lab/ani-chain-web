@@ -21,7 +21,7 @@ export default function HomePage() {
 
   const t = LANDING_COPY[lang];
   const isTl = lang === "tl";
-  const contractAddress = "0x99bfDaea490b8CA2173E879396Fdf82895789196";
+  const contractAddress = "0x6ff69fbB5AC3bDC36aB236c3A6ae75557d95EB74";
   const blockscoutUrl = `https://base-sepolia.blockscout.com/address/${contractAddress}`;
 
   const handleCopy = () => {
