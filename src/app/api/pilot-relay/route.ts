@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
       if (role === "warehouse" && action === "mintReceipt") {
         const pcicPolicyId = boundStr(params?.pcicPolicy, "PCIC-2026-PILOT", 48);
         const paperQuedanNo = boundStr(params?.paperQuedanNo, "QDN-2026-PILOT", 48);
-        const depositor = params?.depositor && isAddress(params.depositor.trim()) ? (params.depositor.trim() as `0x${string}`) : account.address;
+        const depositor = (params?.depositor && isAddress(params.depositor.trim()) ? params.depositor.trim() : process.env.PILOT_DEFAULT_DEPOSITOR_ADDRESS?.trim() || "0x6a7AF6c72Cf5e3040DBC0E7990dB39E6c31f607E") as `0x${string}`;
         functionName = "mintReceiptWithQuedan";
         args = [{
           commodity: Number(params?.commodity ?? 0),
@@ -101,13 +101,13 @@ export async function POST(req: NextRequest) {
         functionName = "flagCalamityImpairment";
         args = [BigInt(params?.receiptId || "1"), boundStr(params?.reason, "Verified moisture/calamity impairment", 128)];
       } else if (role === "custody" && action === "pledgeCollateral") {
-        const rawLender = params?.lenderEscrow?.trim() || process.env.PILOT_DEFAULT_LENDER_ADDRESS?.trim() || "";
+        const rawLender = params?.lenderEscrow?.trim() || "0x6a7AF6c72Cf5e3040DBC0E7990dB39E6c31f607E";
         if (rawLender && !isAddress(rawLender)) throw new Error("Valid 0x address required for lenderEscrow.");
         const lender = (rawLender || account.address) as `0x${string}`;
         functionName = "pledgeCollateral";
         args = [BigInt(params?.receiptId || "1"), lender];
       } else if (role === "custody" && action === "settleLoan") {
-        const rawRecipient = params?.recipient?.trim() || process.env.PILOT_DEFAULT_RECIPIENT_ADDRESS?.trim() || "";
+        const rawRecipient = params?.recipient?.trim() || "0x6a7AF6c72Cf5e3040DBC0E7990dB39E6c31f607E";
         if (rawRecipient && !isAddress(rawRecipient)) throw new Error("Valid 0x address required for recipient.");
         const recipient = (rawRecipient || account.address) as `0x${string}`;
         functionName = "settleLoan";
