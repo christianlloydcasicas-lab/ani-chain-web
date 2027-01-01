@@ -116,7 +116,7 @@ export default function LandingRegistry() {
           Ani Chain Receipt Registry
         </h3>
         <div className="font-mono-code text-[11px] text-[#8fa89b]">
-          Contract 0x553c…7909 · Base Sepolia
+          Contract 0x6ff6…EB74 · Base Sepolia
         </div>
       </div>
 
