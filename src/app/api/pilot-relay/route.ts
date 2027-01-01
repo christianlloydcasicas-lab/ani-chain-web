@@ -6,201 +6,128 @@ import { ANI_RECEIPT_CONFIG } from "@/contracts/aniReceiptConfig";
 import { enqueueRoleTx, publicClient } from "@/lib/relayerQueue";
 
 type PilotRole = "warehouse" | "auditor" | "custody";
+const attempts = new Map<string, { count: number; resetAt: number }>();
 
-function getRoleKey(role: PilotRole): `0x${string}` | null {
-  const raw =
-    role === "warehouse"
-      ? process.env.PILOT_WAREHOUSE_PRIVATE_KEY
-      : role === "auditor"
-        ? process.env.PILOT_AUDITOR_PRIVATE_KEY
-        : process.env.PILOT_CUSTODY_PRIVATE_KEY;
+function checkLimit(ip: string): boolean {
+  const e = attempts.get(ip);
+  if (!e) return false;
+  if (Date.now() > e.resetAt) { attempts.delete(ip); return false; }
+  return e.count >= 5;
+}
 
+function failAttempt(ip: string) {
+  const now = Date.now(), e = attempts.get(ip);
+  if (!e || now > e.resetAt) attempts.set(ip, { count: 1, resetAt: now + 600_000 });
+  else e.count += 1;
+}
+
+function boundStr(v: unknown, fb: string, max = 64): string {
+  return (typeof v === "string" && v.trim() ? v.trim() : fb).slice(0, max);
+}
+
+function safeErr(err: unknown): { message: string; status: number } {
+  const m = err instanceof Error ? err.message : "";
+  if (m === "Unsupported role/action combination." || m.startsWith("Valid 0x")) return { message: m, status: 400 };
+  if (m.includes("UnverifiedLender")) return { message: "Lender address is not verified on-chain.", status: 400 };
+  if (m.includes("AccessControlUnauthorizedAccount")) return { message: "Relayer lacks required role.", status: 403 };
+  return { message: "Transaction simulation or broadcast reverted.", status: 500 };
+}
+
+function getKey(role: PilotRole): `0x${string}` | null {
+  const raw = role === "warehouse" ? process.env.PILOT_WAREHOUSE_PRIVATE_KEY
+    : role === "auditor" ? process.env.PILOT_AUDITOR_PRIVATE_KEY : process.env.PILOT_CUSTODY_PRIVATE_KEY;
   if (!raw) return null;
-  const normalized = (raw.startsWith("0x") ? raw : `0x${raw}`).trim();
-  return /^0x[0-9a-fA-F]{64}$/.test(normalized)
-    ? (normalized as `0x${string}`)
-    : null;
+  const norm = (raw.startsWith("0x") ? raw : `0x${raw}`).trim();
+  return /^0x[0-9a-fA-F]{64}$/.test(norm) ? (norm as `0x${string}`) : null;
 }
 
-function getExpectedRolePin(role: PilotRole): string | null {
-  const roleSpecific =
-    role === "warehouse"
-      ? process.env.PILOT_WAREHOUSE_PIN
-      : role === "auditor"
-        ? process.env.PILOT_AUDITOR_PIN
-        : process.env.PILOT_CUSTODY_PIN;
-
-  const pin = roleSpecific || process.env.PILOT_ACCESS_PIN;
-  return pin ? pin.trim() : null;
+function getPin(role: PilotRole): string | null {
+  const p = (role === "warehouse" ? process.env.PILOT_WAREHOUSE_PIN
+    : role === "auditor" ? process.env.PILOT_AUDITOR_PIN : process.env.PILOT_CUSTODY_PIN) || process.env.PILOT_ACCESS_PIN;
+  return p ? p.trim() : null;
 }
 
-function verifyPin(provided: string, expected: string): boolean {
-  const a = Buffer.from(provided.trim());
-  const b = Buffer.from(expected.trim());
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
+function verifyPin(a: string, b: string): boolean {
+  const ba = Buffer.from(a.trim()), bb = Buffer.from(b.trim());
+  return ba.length === bb.length && timingSafeEqual(ba, bb);
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { pin, role, action, params } = body as {
-      pin?: string;
-      role?: PilotRole;
-      action?: string;
-      params?: Record<string, string>;
-    };
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    if (checkLimit(ip)) return NextResponse.json({ error: "Too many failed PIN attempts. Try again later." }, { status: 429 });
 
+    const { pin, role, action, params } = (await req.json()) as {
+      pin?: string; role?: PilotRole; action?: string; params?: Record<string, string>;
+    };
     if (!role || !["warehouse", "auditor", "custody"].includes(role)) {
       return NextResponse.json({ error: "Invalid pilot role." }, { status: 400 });
     }
-
-    const expectedPin = getExpectedRolePin(role);
-    if (!expectedPin) {
-      return NextResponse.json(
-        { error: `Server PIN for role '${role}' is not configured yet.` },
-        { status: 503 }
-      );
+    const expected = getPin(role);
+    if (!expected) return NextResponse.json({ error: `Server PIN for '${role}' not configured.` }, { status: 503 });
+    if (!pin || !verifyPin(pin, expected)) {
+      failAttempt(ip);
+      return NextResponse.json({ error: `Invalid Pilot Access PIN for ${role} role.` }, { status: 401 });
     }
+    attempts.delete(ip);
 
-    if (!pin || !verifyPin(pin, expectedPin)) {
-      return NextResponse.json(
-        { error: `Invalid Pilot Access PIN for ${role} role.` },
-        { status: 401 }
-      );
-    }
+    const pk = getKey(role);
+    if (!pk) return NextResponse.json({ error: `Server key for '${role}' not configured.` }, { status: 503 });
 
-    const pk = getRoleKey(role);
-    if (!pk) {
-      return NextResponse.json(
-        { error: `Server key for role '${role}' is not configured in Vercel env.` },
-        { status: 503 }
-      );
-    }
+    const result = await enqueueRoleTx(pk, async ({ walletClient, account, nonce, lowBalanceWarning }) => {
+      let functionName: "mintReceiptWithQuedan" | "updatePostDryingMetrics" | "flagCalamityImpairment" | "pledgeCollateral" | "settleLoan" | "redeemReceipt";
+      let args: readonly unknown[];
 
-    const result = await enqueueRoleTx(
-      pk,
-      async ({ walletClient, account, nonce, lowBalanceWarning }) => {
-        let functionName:
-          | "mintReceiptWithQuedan"
-          | "updatePostDryingMetrics"
-          | "flagCalamityImpairment"
-          | "pledgeCollateral"
-          | "settleLoan"
-          | "redeemReceipt";
-        let args: readonly unknown[];
-
-        if (role === "warehouse" && action === "mintReceipt") {
-          const commodity = Number(params?.commodity ?? 0);
-          const weightKg = BigInt(params?.weightKg || "5000");
-          const moisture = BigInt(params?.moisture || "14");
-          const location = (params?.location || "Pilot Warehouse #1").trim();
-          const coopId = (params?.coopId || "CDA-ISABELA-001").trim();
-          const pcicPolicy = (params?.pcicPolicy || "PCIC-2026-PILOT").trim();
-          const paperQuedan = (params?.paperQuedanNo || "QDN-2026-PILOT").trim();
-          const depositor =
-            params?.depositor && isAddress(params.depositor.trim())
-              ? (params.depositor.trim() as `0x${string}`)
-              : account.address;
-
-          const qualityCertHash = keccak256(
-            toHex(`${pcicPolicy}-${paperQuedan}-${Date.now()}`)
-          );
-
-          const priorLienPhp = BigInt((params?.warehouseLienPhp || "0").replace(/[^0-9]/g, "") || "0");
-          functionName = "mintReceiptWithQuedan";
-          args = [{
-            commodity,
-            netWeightKg: weightKg,
-            moisturePercentage: moisture,
-            storageLocation: location,
-            coopId,
-            pcicPolicyId: pcicPolicy,
-            paperQuedanNo: paperQuedan,
-            priorWarehouseLienPhp: priorLienPhp,
-            qualityCertHash,
-            depositor,
-          }];
-        } else if (role === "warehouse" && action === "updatePostDryingMetrics") {
-          functionName = "updatePostDryingMetrics";
-          args = [
-            BigInt(params?.receiptId || "1"),
-            BigInt(params?.driedWeightKg || "4850"),
-            BigInt(params?.finalMoisture || "13"),
-          ];
-        } else if (role === "auditor" && action === "flagCalamityImpairment") {
-          functionName = "flagCalamityImpairment";
-          args = [
-            BigInt(params?.receiptId || "1"),
-            (params?.reason || "Verified moisture/calamity impairment").trim(),
-          ];
-        } else if (role === "custody" && action === "pledgeCollateral") {
-          const lenderEscrow =
-            params?.lenderEscrow && isAddress(params.lenderEscrow.trim())
-              ? (params.lenderEscrow.trim() as `0x${string}`)
-              : account.address;
-
-          functionName = "pledgeCollateral";
-          args = [BigInt(params?.receiptId || "1"), lenderEscrow];
-        } else if (role === "custody" && action === "settleLoan") {
-          const recipient =
-            params?.recipient && isAddress(params.recipient.trim())
-              ? (params.recipient.trim() as `0x${string}`)
-              : account.address;
-
-          functionName = "settleLoan";
-          args = [
-            BigInt(params?.receiptId || "1"),
-            recipient,
-            BigInt(params?.payoutAmount || "0"),
-          ];
-        } else if (
-          (role === "custody" || role === "warehouse") &&
-          action === "redeemReceipt"
-        ) {
-          functionName = "redeemReceipt";
-          args = [BigInt(params?.receiptId || "1")];
-        } else {
-          throw new Error("Unsupported role/action combination.");
-        }
-
-        const { request } = await publicClient.simulateContract({
-          address: ANI_RECEIPT_CONFIG.address,
-          abi: ANI_RECEIPT_CONFIG.abi,
-          functionName,
-          args: args as never,
-          account,
-        });
-
-        const hash = await walletClient.writeContract({
-          ...request,
-          chain: baseSepolia,
-          account,
-          nonce,
-        });
-
-        await publicClient.waitForTransactionReceipt({
-          hash,
-          confirmations: 1,
-        });
-
-        return {
-          txHash: hash,
-          signer: account.address,
-          lowBalanceWarning,
-        };
+      if (role === "warehouse" && action === "mintReceipt") {
+        const pcicPolicyId = boundStr(params?.pcicPolicy, "PCIC-2026-PILOT", 48);
+        const paperQuedanNo = boundStr(params?.paperQuedanNo, "QDN-2026-PILOT", 48);
+        const depositor = params?.depositor && isAddress(params.depositor.trim()) ? (params.depositor.trim() as `0x${string}`) : account.address;
+        functionName = "mintReceiptWithQuedan";
+        args = [{
+          commodity: Number(params?.commodity ?? 0),
+          netWeightKg: BigInt(params?.weightKg || "5000"),
+          moisturePercentage: BigInt(params?.moisture || "14"),
+          storageLocation: boundStr(params?.location, "Pilot Warehouse #1", 64),
+          coopId: boundStr(params?.coopId, "CDA-ISABELA-001", 48),
+          pcicPolicyId, paperQuedanNo,
+          priorWarehouseLienPhp: BigInt((params?.warehouseLienPhp || "0").replace(/[^0-9]/g, "") || "0"),
+          qualityCertHash: keccak256(toHex(`${pcicPolicyId}-${paperQuedanNo}-${Date.now()}`)),
+          depositor,
+        }];
+      } else if (role === "warehouse" && action === "updatePostDryingMetrics") {
+        functionName = "updatePostDryingMetrics";
+        args = [BigInt(params?.receiptId || "1"), BigInt(params?.driedWeightKg || "4850"), BigInt(params?.finalMoisture || "13")];
+      } else if (role === "auditor" && action === "flagCalamityImpairment") {
+        functionName = "flagCalamityImpairment";
+        args = [BigInt(params?.receiptId || "1"), boundStr(params?.reason, "Verified moisture/calamity impairment", 128)];
+      } else if (role === "custody" && action === "pledgeCollateral") {
+        const lender = params?.lenderEscrow?.trim() || "";
+        if (!isAddress(lender)) throw new Error("Valid 0x address required for lenderEscrow.");
+        functionName = "pledgeCollateral";
+        args = [BigInt(params?.receiptId || "1"), lender as `0x${string}`];
+      } else if (role === "custody" && action === "settleLoan") {
+        const recipient = params?.recipient?.trim() || "";
+        if (!isAddress(recipient)) throw new Error("Valid 0x address required for recipient.");
+        functionName = "settleLoan";
+        args = [BigInt(params?.receiptId || "1"), recipient as `0x${string}`, BigInt(params?.payoutAmount || "0")];
+      } else if ((role === "custody" || role === "warehouse") && action === "redeemReceipt") {
+        functionName = "redeemReceipt";
+        args = [BigInt(params?.receiptId || "1")];
+      } else {
+        throw new Error("Unsupported role/action combination.");
       }
-    );
 
-    return NextResponse.json({
-      ok: true,
-      ...result,
+      const { request } = await publicClient.simulateContract({
+        address: ANI_RECEIPT_CONFIG.address, abi: ANI_RECEIPT_CONFIG.abi, functionName, args: args as never, account,
+      });
+      const hash = await walletClient.writeContract({ ...request, chain: baseSepolia, account, nonce });
+      await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
+      return { txHash: hash, signer: account.address, lowBalanceWarning };
     });
+
+    return NextResponse.json({ ok: true, ...result });
   } catch (err: unknown) {
-    const message =
-      err instanceof Error ? err.message : "Transaction relay failed.";
-    const status =
-      message === "Unsupported role/action combination." ? 400 : 500;
+    const { message, status } = safeErr(err);
     return NextResponse.json({ error: message }, { status });
   }
 }
