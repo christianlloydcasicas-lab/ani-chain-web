@@ -160,6 +160,82 @@ export default function SolutionsPage() {
             </div>
           </ScrollReveal>
         </section>
+        {/* 5. Dark-Green Verification Primitives (Dimitra Authority Pattern) */}
+        <section className="py-16 lg:py-20 bg-[#09452C] text-white border-t border-[#1e3a2e]">
+          <ScrollReveal>
+            <div className="max-w-[1040px] mx-auto px-6 space-y-10">
+              <div className="max-w-[680px]">
+                <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#A7F3D0] mb-2">
+                  Shared Verification Infrastructure
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">
+                  What AniChain Enables Across Every Grain Lot
+                </h2>
+                <p className="text-[#d1fae5]/90 leading-relaxed">
+                  One standardized digital warehouse receipt generates reusable cryptographic evidence across cooperative warehousing, rural bank underwriting, and PCIC claims verification.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { title: "CDA Cooperative Accreditation", desc: "Only verified CDA cooperatives can issue receipts on-chain." },
+                  { title: "Act No. 2137 Quedan & Lien Log", desc: "Binds physical Paper Quedan # and prior warehouse storage liens (PHP)." },
+                  { title: "Net Dry Weight & Moisture Audit", desc: "Tracks intake weight and post-drying shrinkage (12%–14% moisture)." },
+                  { title: "Enforceable Bank Collateral Locks", desc: "Cryptographic PLEDGED lock blocks duplicate loans or early release." },
+                  { title: "PCIC Policy & Calamity Freeze", desc: "Links crop insurance policies and logs auditor-verified impairment." },
+                  { title: "Zero-Wallet QR & Base Proof", desc: "Any phone scans the sack tag to verify live Base Sepolia status." },
+                ].map((item) => (
+                  <div key={item.title} className="rounded-[16px] bg-white/8 border border-white/15 p-5">
+                    <div className="flex items-center gap-2 font-display font-bold text-base text-white mb-1.5">
+                      <span className="text-[#34d399]">✓</span> {item.title}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#d1fae5]/80 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-[14px] bg-white/10 border border-white/20 px-5 py-4 text-xs sm:text-sm text-[#ecfdf5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <span>
+                  <strong className="text-[#A7F3D0]">Built for governance, not experimentation:</strong> Evidence is recorded once at weigh-in and reused across lending, insurance, and regulatory audits.
+                </span>
+                <Link
+                  href="/dashboard"
+                  className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-xs bg-white text-[#09452C] hover:bg-[#ecfdf5] transition-colors"
+                >
+                  Open Live Pilot Console →
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
+        {/* 6. Institutional Tagline Banner */}
+        <section className="py-14 bg-white border-t border-[#d9e6de]">
+          <div className="max-w-[1040px] mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <div className="font-mono-code text-xs font-bold uppercase tracking-wider text-[#0DA86B] mb-1">
+                Verified harvests, unlocked capital.
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#09452C]">
+                Ready to evaluate AniChain for your cooperative or rural bank?
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm bg-[#09452C] text-white hover:bg-[#0DA86B] transition-colors"
+              >
+                Launch Pilot Console →
+              </Link>
+              <Link
+                href="/verify"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm border border-[#bdd3c6] text-[#09452C] hover:border-[#0DA86B] transition-colors"
+              >
+                Verify Quedan #1
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="bg-[#0b1f16] border-t border-[#1e3a2e] py-10 text-[#c8ddd2] text-sm">
