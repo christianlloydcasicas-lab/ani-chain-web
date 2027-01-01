@@ -29,7 +29,7 @@ function safeErr(err: unknown): { message: string; status: number } {
   const m = err instanceof Error ? err.message : "";
   if (m === "Unsupported role/action combination." || m.startsWith("Valid 0x")) return { message: m, status: 400 };
   if (m.includes("UnverifiedLender")) return { message: "Lender address is not verified on-chain.", status: 400 };
-  if (m.includes("AccessControlUnauthorizedAccount")) return { message: "Relayer lacks required role.", status: 403 };
+  if (m.includes("AccessControlUnauthorizedAccount")) { const addr = m.match(/0x[a-fA-F0-9]{40}/)?.[0] || "unknown"; return { message: `Relayer (${addr}) lacks RELAYER_ROLE.`, status: 403 }; }
   const reasonMatch = m.match(/reverted with the following reason:\s*([^\n]+)/i) || m.match(/reason:\s*([^\n]+)/i);
   if (reasonMatch?.[1]) return { message: `Contract reverted: ${reasonMatch[1].trim()}`, status: 400 };
   return { message: "Transaction simulation or broadcast reverted.", status: 500 };
