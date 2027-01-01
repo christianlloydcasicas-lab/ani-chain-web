@@ -97,8 +97,8 @@ export function ReceiptInspector({
               </div>
               <div>
                 <span className="text-xs text-[#4b6658] block mb-0.5">Status</span>
-                <span className="inline-block font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] border border-[#86efac]">
-                  {STATUSES[Number(receipt.status)]}
+                <span className={`inline-block font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-full ${receipt.isImpaired ? "bg-rose-50 text-rose-800 border border-rose-200" : "bg-[#dcfce7] text-[#14532d] border border-[#86efac]"}`}>
+                  {receipt.isImpaired ? "IMPAIRED" : STATUSES[Number(receipt.status)]}
                 </span>
               </div>
               <div>

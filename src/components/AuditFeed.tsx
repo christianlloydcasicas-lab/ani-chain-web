@@ -44,7 +44,7 @@ export function AuditFeed({ onSelectReceipt }: { onSelectReceipt: (id: string) =
         if (!data || data.receiptId === 0n) break;
 
         const statusCode = Number(data.status);
-        const meta = STATUS_META[statusCode] ?? {
+        const meta = data.isImpaired ? STATUS_META[4] : (STATUS_META[statusCode] ?? {
           label: "UNKNOWN",
           color: "bg-slate-100 text-slate-700 border border-slate-300",
         };

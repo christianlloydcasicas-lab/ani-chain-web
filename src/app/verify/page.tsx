@@ -25,6 +25,7 @@ interface OnChainReceipt {
   paperQuedanNo: string;
   priorWarehouseLienPhp: bigint;
   status: number;
+  isImpaired?: boolean;
 }
 
 const publicClient = createPublicClient({
@@ -110,7 +111,7 @@ function VerifyContent() {
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between py-1.5 border-b border-slate-800/70">
                   <span className="text-slate-400">{isTl ? "Kasalukuyang Katayuan" : "Current Status"}</span>
-                  <span className="font-bold text-emerald-400">{(isTl ? STATUSES_TL : STATUSES_EN)[Number(data.status)]}</span>
+                  <span className={`font-bold ${data.isImpaired ? "text-rose-400" : "text-emerald-400"}`}>{(isTl ? STATUSES_TL : STATUSES_EN)[data.isImpaired ? 4 : Number(data.status)]}</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-slate-800/70">
                   <span className="text-slate-400">{isTl ? "Papel na Quedan (Act 2137)" : "Paper Quedan (Act 2137)"}</span>

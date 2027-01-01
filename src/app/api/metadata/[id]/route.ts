@@ -4,7 +4,7 @@ import { baseSepolia } from "viem/chains";
 import { ANI_RECEIPT_CONFIG } from "@/contracts/aniReceiptConfig";
 
 const COMMODITIES = ["Yellow Corn", "White Corn", "Palay Rice"];
-const STATUSES = ["NONE", "MINTED", "PLEDGED", "SETTLED", "REDEEMED", "IMPAIRED"];
+const STATUSES = ["MINTED", "PLEDGED", "SETTLED", "REDEEMED", "IMPAIRED"];
 const SITE_URL = "https://ani-chain-web." + "vercel.app";
 
 const client = createPublicClient({
@@ -38,7 +38,8 @@ export async function GET(
     const pcicPolicy = String(r.pcicPolicyId ?? r[5] ?? "");
     const paperQuedan = String(r.paperQuedanNo ?? r[6] ?? "");
     const priorLien = Number(r.priorWarehouseLienPhp ?? r[7] ?? 0);
-    const status = STATUSES[Number(r.status ?? r[13] ?? 0)] ?? "UNKNOWN";
+    const isImpaired = Boolean(r.isImpaired ?? r[9] ?? false);
+    const status = isImpaired ? "IMPAIRED" : (STATUSES[Number(r.status ?? r[8] ?? 0)] ?? "UNKNOWN");
 
     return NextResponse.json({
       name: `AniChain Quedan #${id} — ${commodity} (${weight.toLocaleString()} kg)`,
