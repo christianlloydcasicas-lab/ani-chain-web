@@ -101,15 +101,17 @@ export async function POST(req: NextRequest) {
         functionName = "flagCalamityImpairment";
         args = [BigInt(params?.receiptId || "1"), boundStr(params?.reason, "Verified moisture/calamity impairment", 128)];
       } else if (role === "custody" && action === "pledgeCollateral") {
-        const lender = params?.lenderEscrow?.trim() || "";
-        if (!isAddress(lender)) throw new Error("Valid 0x address required for lenderEscrow.");
+        const rawLender = params?.lenderEscrow?.trim() || process.env.PILOT_DEFAULT_LENDER_ADDRESS?.trim() || "";
+        if (rawLender && !isAddress(rawLender)) throw new Error("Valid 0x address required for lenderEscrow.");
+        const lender = (rawLender || account.address) as `0x${string}`;
         functionName = "pledgeCollateral";
-        args = [BigInt(params?.receiptId || "1"), lender as `0x${string}`];
+        args = [BigInt(params?.receiptId || "1"), lender];
       } else if (role === "custody" && action === "settleLoan") {
-        const recipient = params?.recipient?.trim() || "";
-        if (!isAddress(recipient)) throw new Error("Valid 0x address required for recipient.");
+        const rawRecipient = params?.recipient?.trim() || process.env.PILOT_DEFAULT_RECIPIENT_ADDRESS?.trim() || "";
+        if (rawRecipient && !isAddress(rawRecipient)) throw new Error("Valid 0x address required for recipient.");
+        const recipient = (rawRecipient || account.address) as `0x${string}`;
         functionName = "settleLoan";
-        args = [BigInt(params?.receiptId || "1"), recipient as `0x${string}`, BigInt(params?.payoutAmount || "0")];
+        args = [BigInt(params?.receiptId || "1"), recipient, BigInt(params?.payoutAmount || "0")];
       } else if ((role === "custody" || role === "warehouse") && action === "redeemReceipt") {
         functionName = "redeemReceipt";
         args = [BigInt(params?.receiptId || "1")];

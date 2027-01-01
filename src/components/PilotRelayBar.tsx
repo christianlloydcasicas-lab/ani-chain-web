@@ -36,6 +36,7 @@ export function PilotRelayBar({
   const [finalMoisture, setFinalMoisture] = useState("13");
   const [reason, setReason] = useState("Typhoon moisture damage verified on site");
   const [lenderEscrow, setLenderEscrow] = useState("");
+  const [escrowMode, setEscrowMode] = useState<"default" | "custom">("default");
 
   useEffect(() => {
     if (selectedReceiptId) {
@@ -87,7 +88,8 @@ export function PilotRelayBar({
             driedWeightKg: driedWeight,
             finalMoisture,
             reason,
-            lenderEscrow,
+            lenderEscrow: escrowMode === "custom" ? lenderEscrow.trim() : "",
+            recipient: escrowMode === "custom" ? lenderEscrow.trim() : "",
           },
         }),
       });
@@ -282,16 +284,38 @@ export function PilotRelayBar({
                 <input value={targetId} onChange={(e) => setTargetId(e.target.value)} className={inputClass} />
               </div>
               {action !== "redeemReceipt" && (
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-semibold text-[#365343] mb-1.5">
-                    {action === "pledgeCollateral" ? "Bank Escrow Address (optional)" : "Recipient Address (optional)"}
-                  </label>
-                  <input
-                    value={lenderEscrow}
-                    onChange={(e) => setLenderEscrow(e.target.value)}
-                    placeholder="0x... (leave blank for default pilot escrow)"
-                    className={`${inputClass} font-mono-code text-xs`}
-                  />
+                <div className="md:col-span-2 space-y-2.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#365343] mb-1.5">
+                      {action === "pledgeCollateral"
+                        ? "Partner Rural Bank Escrow"
+                        : "Settlement Release Destination"}
+                    </label>
+                    <select
+                      value={escrowMode}
+                      onChange={(e) => {
+                        const mode = e.target.value as "default" | "custom";
+                        setEscrowMode(mode);
+                        if (mode === "default") setLenderEscrow("");
+                      }}
+                      className={inputClass}
+                    >
+                      <option value="default">
+                        {action === "pledgeCollateral"
+                          ? "Default Pilot Escrow — Region II Rural Bank (Zero-Wallet)"
+                          : "Default Cooperative Treasury — CDA-ISABELA-001 (Zero-Wallet)"}
+                      </option>
+                      <option value="custom">Custom Verified 0x Address (Advanced)</option>
+                    </select>
+                  </div>
+                  {escrowMode === "custom" && (
+                    <input
+                      value={lenderEscrow}
+                      onChange={(e) => setLenderEscrow(e.target.value)}
+                      placeholder="0x... verified lender or recipient address"
+                      className={`${inputClass} font-mono-code text-xs`}
+                    />
+                  )}
                 </div>
               )}
             </div>
