@@ -1,29 +1,32 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { Lang } from "@/lib/landingContent";
+import { SOLUTIONS_TL } from "@/lib/solutionsContent";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { AniLogoMark } from "@/components/AniLogoMark";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function SolutionsPage() {
+  const [lang, setLang] = useState<Lang>("en");
+  const isTl = lang === "tl";
   return (
     <div className="min-h-screen bg-[#f6faf7] text-[#09452C]">
-      <Navbar />
+      <Navbar lang={lang} setLang={setLang} />
 
       <main>
         {/* Hero Header */}
         <section className="py-16 lg:py-20 bg-gradient-to-b from-white to-[#eef6f1] border-b border-[#d9e6de]">
           <div className="max-w-[1040px] mx-auto px-6 animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#dcfce7] border border-[#bbf7d0] font-mono-code text-xs font-semibold uppercase text-[#09452C]">
-              AniChain For Every Stakeholder
+              {isTl ? SOLUTIONS_TL.badge : "AniChain For Every Stakeholder"}
             </div>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-4 mb-5 leading-tight text-[#09452C]">
-              Built for{" "}
-              <span className="text-[#0DA86B]">Cooperatives, Rural Banks &amp; Auditors</span>.
+              {isTl ? SOLUTIONS_TL.heroLead : "Built for "}<span className="text-[#0DA86B]">{isTl ? SOLUTIONS_TL.heroEm : "Cooperatives, Rural Banks & Auditors"}</span>.
             </h1>
             <p className="text-lg text-[#365343] max-w-[720px] leading-relaxed">
-              Every participant in the Philippine grain value chain interacts with the same tamper-evident warehouse receipt—with role-specific controls that fit existing workflows.
+              {isTl ? SOLUTIONS_TL.heroDesc : "Every participant in the Philippine grain value chain interacts with the same tamper-evident warehouse receipt—with role-specific controls that fit existing workflows."}
             </p>
           </div>
         </section>
@@ -34,10 +37,10 @@ export default function SolutionsPage() {
             <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
                 <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
-                  01 · Cooperatives &amp; Farmers
+                  {isTl ? SOLUTIONS_TL.coopsTag : "01 · Cooperatives & Farmers"}
                 </div>
                 <h2 className="font-display text-3xl font-bold mb-4">
-                  Turn Harvested Grain Into Bank-Ready Collateral Without Crypto Complexity
+                  {isTl ? SOLUTIONS_TL.coopsTitle : "Turn Harvested Grain Into Bank-Ready Collateral Without Crypto Complexity"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-5">
                   Farmers never need a crypto wallet, seed phrase, or gas fees. Cooperative staff log weigh-in tickets and moisture readings once, generating an instant digital <em>quedan</em> and printable QR sack tag.
@@ -49,13 +52,13 @@ export default function SolutionsPage() {
                 </ul>
               </div>
               <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
-                <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">COOP WORKFLOW SNAPSHOT</div>
-                <div className="font-display text-xl font-bold mb-3">From Scale Ticket to QR Lot Tag in 60 Seconds</div>
+                <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">{isTl ? SOLUTIONS_TL.coopsCardTag : "COOP WORKFLOW SNAPSHOT"}</div>
+                <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.coopsCardTitle : "From Scale Ticket to QR Lot Tag in 60 Seconds"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
                   Each minted receipt binds the farmer’s cooperative ID, commodity variety (Yellow Corn, White Corn, Palay), net weight, and PCIC policy number into a single verifiable record.
                 </p>
                 <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
-                  Try Warehouse Minting in Console →
+                  {isTl ? SOLUTIONS_TL.coopsCardCta : "Try Warehouse Minting in Console →"}
                 </Link>
               </div>
             </div>
@@ -67,21 +70,21 @@ export default function SolutionsPage() {
           <ScrollReveal>
             <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div className="order-2 lg:order-1 bg-white border border-[#bdd3c6] rounded-[18px] p-7 shadow-xs">
-                <div className="font-mono-code text-xs text-[#b45309] font-bold mb-2">CREDIT RISK PROTECTION</div>
-                <div className="font-display text-xl font-bold mb-3">Cryptographic Lien Lock (`PLEDGED` State)</div>
+                <div className="font-mono-code text-xs text-[#b45309] font-bold mb-2">{isTl ? SOLUTIONS_TL.banksCardTag : "CREDIT RISK PROTECTION"}</div>
+                <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.banksCardTitle : "Cryptographic Lien Lock (`PLEDGED` State)"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
                   Once a rural bank locks a receipt as collateral, the smart contract blocks any second pledge or warehouse withdrawal until the lender explicitly releases the lien upon loan repayment.
                 </p>
                 <Link href="/verify" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
-                  Open Public Quedan Verifier →
+                  {isTl ? SOLUTIONS_TL.banksCardCta : "Open Public Quedan Verifier →"}
                 </Link>
               </div>
               <div className="order-1 lg:order-2">
                 <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
-                  02 · Rural Banks &amp; Lenders
+                  {isTl ? SOLUTIONS_TL.banksTag : "02 · Rural Banks & Lenders"}
                 </div>
                 <h2 className="font-display text-3xl font-bold mb-4">
-                  Verify Collateral Authenticity &amp; Lien Priority in Seconds
+                  {isTl ? SOLUTIONS_TL.banksTitle : "Verify Collateral Authenticity & Lien Priority in Seconds"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-5">
                   Eliminate phone-tag with distant warehouses and prevent duplicate financing across competing lenders. Loan officers scan a QR tag or enter a receipt ID to verify live collateral status before disbursing pesos.
@@ -102,10 +105,10 @@ export default function SolutionsPage() {
             <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div>
                 <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
-                  03 · PCIC &amp; Field Auditors
+                  {isTl ? SOLUTIONS_TL.auditorsTag : "03 · PCIC & Field Auditors"}
                 </div>
                 <h2 className="font-display text-3xl font-bold mb-4">
-                  Immutable Pre-Calamity Stock Proof &amp; Impairment Logs
+                  {isTl ? SOLUTIONS_TL.auditorsTitle : "Immutable Pre-Calamity Stock Proof & Impairment Logs"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-5">
                   When typhoons or flooding strike Cagayan Valley or Visayas warehouses, adjusters need indisputable proof of stored grain volume prior to the event. AniChain timestamps every deposit and lets authorized auditors flag verified damage (`IMPAIRED`).
@@ -117,8 +120,8 @@ export default function SolutionsPage() {
                 </ul>
               </div>
               <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
-                <div className="font-mono-code text-xs text-[#09452C] font-bold mb-2">AUDIT &amp; CLAIMS TELEMETRY</div>
-                <div className="font-display text-xl font-bold mb-3">Verifiable Chain of Custody</div>
+                <div className="font-mono-code text-xs text-[#09452C] font-bold mb-2">{isTl ? SOLUTIONS_TL.auditorsCardTag : "AUDIT & CLAIMS TELEMETRY"}</div>
+                <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.auditorsCardTitle : "Verifiable Chain of Custody"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed">
                   Every state transition (`MINTED → PLEDGED → IMPAIRED` or `REDEEMED`) emits an immutable Base event log—eliminating backdated paper entries during insurance claims.
                 </p>
@@ -132,21 +135,21 @@ export default function SolutionsPage() {
           <ScrollReveal>
             <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <div className="order-2 lg:order-1 bg-white border border-[#bdd3c6] rounded-[18px] p-7 shadow-xs">
-                <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">CUSTODY &amp; RELEASE GATE</div>
-                <div className="font-display text-xl font-bold mb-3">Zero Unauthorized Grain Release</div>
+                <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">{isTl ? SOLUTIONS_TL.opsCardTag : "CUSTODY & RELEASE GATE"}</div>
+                <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.opsCardTitle : "Zero Unauthorized Grain Release"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
                   Warehousemen see immediately whether a sack stack is locked by a bank lien before releasing grain to a buyer or miller, protecting the warehouse from Act No. 2137 liability.
                 </p>
                 <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
-                  Explore Operator Actions →
+                  {isTl ? SOLUTIONS_TL.opsCardCta : "Explore Operator Actions →"}
                 </Link>
               </div>
               <div className="order-1 lg:order-2">
                 <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
-                  04 · Warehouse Operators
+                  {isTl ? SOLUTIONS_TL.opsTag : "04 · Warehouse Operators"}
                 </div>
                 <h2 className="font-display text-3xl font-bold mb-4">
-                  Post-Drying Shrinkage Logs &amp; Bank-Gated Release
+                  {isTl ? SOLUTIONS_TL.opsTitle : "Post-Drying Shrinkage Logs & Bank-Gated Release"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-5">
                   Maintain accurate net dry-weight records and enforce strict release rules. Once the lender marks a loan settled, the operator executes final redemption (`REDEEMED`) to close out the lot cleanly.
@@ -166,13 +169,13 @@ export default function SolutionsPage() {
             <div className="max-w-[1040px] mx-auto px-6 space-y-10">
               <div className="max-w-[680px]">
                 <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#A7F3D0] mb-2">
-                  Shared Verification Infrastructure
+                  {isTl ? SOLUTIONS_TL.infraTag : "Shared Verification Infrastructure"}
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">
-                  What AniChain Enables Across Every Grain Lot
+                  {isTl ? SOLUTIONS_TL.infraTitle : "What AniChain Enables Across Every Grain Lot"}
                 </h2>
                 <p className="text-[#d1fae5]/90 leading-relaxed">
-                  One standardized digital warehouse receipt generates reusable cryptographic evidence across cooperative warehousing, rural bank underwriting, and PCIC claims verification.
+                  {isTl ? SOLUTIONS_TL.infraDesc : "One standardized digital warehouse receipt generates reusable cryptographic evidence across cooperative warehousing, rural bank underwriting, and PCIC claims verification."}
                 </p>
               </div>
 
@@ -202,7 +205,7 @@ export default function SolutionsPage() {
                   href="/dashboard"
                   className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full font-semibold text-xs bg-white text-[#09452C] hover:bg-[#ecfdf5] transition-colors"
                 >
-                  Open Live Pilot Console →
+                  {isTl ? SOLUTIONS_TL.bannerCta : "Open Live Pilot Console →"}
                 </Link>
               </div>
             </div>
@@ -214,10 +217,10 @@ export default function SolutionsPage() {
           <div className="max-w-[1040px] mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <div className="font-mono-code text-xs font-bold uppercase tracking-wider text-[#0DA86B] mb-1">
-                Verified harvests, unlocked capital.
+                {isTl ? SOLUTIONS_TL.ctaTag : "Verified harvests, unlocked capital."}
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#09452C]">
-                Ready to evaluate AniChain for your cooperative or rural bank?
+                {isTl ? SOLUTIONS_TL.ctaTitle : "Ready to evaluate AniChain for your cooperative or rural bank?"}
               </h3>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -225,13 +228,13 @@ export default function SolutionsPage() {
                 href="/dashboard"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm bg-[#09452C] text-white hover:bg-[#0DA86B] transition-colors"
               >
-                Launch Pilot Console →
+                {isTl ? SOLUTIONS_TL.ctaPrimary : "Launch Pilot Console →"}
               </Link>
               <Link
                 href="/verify"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm border border-[#bdd3c6] text-[#09452C] hover:border-[#0DA86B] transition-colors"
               >
-                Verify Quedan #1
+                {isTl ? SOLUTIONS_TL.ctaSecondary : "Verify Quedan #1"}
               </Link>
             </div>
           </div>
@@ -248,7 +251,7 @@ export default function SolutionsPage() {
             </span>
           </div>
           <div className="font-mono-code text-xs text-[#8fa89b]">
-            © 2026 AniChain Labs · Built for Philippine Agri-Finance
+            {isTl ? SOLUTIONS_TL.footerText : "© 2026 AniChain Labs · Built for Philippine Agri-Finance"}
           </div>
         </div>
       </footer>
