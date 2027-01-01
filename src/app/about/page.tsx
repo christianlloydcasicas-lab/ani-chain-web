@@ -24,10 +24,10 @@ export default function AboutPage() {
             </div>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-4 mb-5 leading-tight text-[#09452C]">
               Unlocking Rural Agricultural Credit Through{" "}
-              <span className="text-[#0DA86B]">Verifiable Warehouse Receipts</span>.
+              <span className="text-[#0DA86B]">{isTl ? ABOUT_TL.heroEm : 'Verifiable Warehouse Receipts'}</span>.
             </h1>
             <p className="text-lg text-[#365343] max-w-[720px] leading-relaxed">
-              AniChain is an independent Philippine agricultural fintech software R&amp;D initiative building cryptographic collateral verification tools for farmer cooperatives, rural banks, and crop insurers.
+              {isTl ? ABOUT_TL.heroDesc : 'AniChain is an independent Philippine agricultural fintech software R&D initiative building cryptographic collateral verification tools for farmer cooperatives, rural banks, and crop insurers.'}
             </p>
           </div>
         </section>
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
               <div>
                 <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
-                  Our Mission
+                  {isTl ? ABOUT_TL.missionTag : 'Our Mission'}
                 </div>
                 <h2 className="font-display text-3xl font-bold mb-4">
                   {isTl ? ABOUT_TL.missionTitle : "Ending Double-Pledging Without Disrupting Warehouse Operations"}
@@ -115,7 +115,7 @@ export default function AboutPage() {
           <ScrollReveal>
             <div className="max-w-[1040px] mx-auto px-6">
               <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
-                2-Month Shadow Pilot
+                {isTl ? ABOUT_TL.pilotTag : '2-Month Shadow Pilot'}
               </div>
               <h2 className="font-display text-3xl font-bold mb-4">
                 Zero-Disruption Rollout Alongside Existing Paper Ledgers
@@ -170,7 +170,7 @@ export default function AboutPage() {
                   href="/#registry"
                   className="px-5 py-3.5 rounded-[11px] bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition-colors"
                 >
-                  View Sample Lots
+                  {isTl ? ABOUT_TL.ctaSecondary : 'View Sample Lots'}
                 </Link>
               </div>
             </div>
