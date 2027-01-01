@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { AniLogoMark } from "@/components/AniLogoMark";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { HexPortrait } from "@/components/HexPortrait";
 
 export default function SolutionsPage() {
   const [lang, setLang] = useState<Lang>("en");
@@ -51,7 +52,9 @@ export default function SolutionsPage() {
                   <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.coopsBullets[2] : "Faster working-capital loan approvals at partner rural banks"}</li>
                 </ul>
               </div>
-              <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
+              <div className="space-y-5">
+                <HexPortrait src="/images/coop-farmers.png" alt="Filipino cooperative farmers with harvested grain sacks" badge="CDA-ISABELA-001 · COOP" accent="green" />
+                <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
                 <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">{isTl ? SOLUTIONS_TL.coopsCardTag : "COOP WORKFLOW SNAPSHOT"}</div>
                 <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.coopsCardTitle : "From Scale Ticket to QR Lot Tag in 60 Seconds"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
@@ -60,6 +63,7 @@ export default function SolutionsPage() {
                 <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
                   {isTl ? SOLUTIONS_TL.coopsCardCta : "Try Warehouse Minting in Console →"}
                 </Link>
+                </div>
               </div>
             </div>
           </ScrollReveal>
@@ -69,7 +73,9 @@ export default function SolutionsPage() {
         <section id="banks" className="py-16 bg-[#f6faf7] border-b border-[#d9e6de] scroll-mt-20">
           <ScrollReveal>
             <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-              <div className="order-2 lg:order-1 bg-white border border-[#bdd3c6] rounded-[18px] p-7 shadow-xs">
+              <div className="order-2 lg:order-1 space-y-5">
+                <HexPortrait src="/images/rural-bank.png" alt="Philippine rural bank branch facade" badge="RA 11057 · RURAL BANK" accent="amber" />
+                <div className="bg-white border border-[#bdd3c6] rounded-[18px] p-7 shadow-xs">
                 <div className="font-mono-code text-xs text-[#b45309] font-bold mb-2">{isTl ? SOLUTIONS_TL.banksCardTag : "CREDIT RISK PROTECTION"}</div>
                 <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.banksCardTitle : "Cryptographic Lien Lock (`PLEDGED` State)"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
@@ -78,6 +84,7 @@ export default function SolutionsPage() {
                 <Link href="/verify" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
                   {isTl ? SOLUTIONS_TL.banksCardCta : "Open Public Quedan Verifier →"}
                 </Link>
+                </div>
               </div>
               <div className="order-1 lg:order-2">
                 <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
@@ -119,12 +126,15 @@ export default function SolutionsPage() {
                   <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.auditorsBullets[2] : "Real-time visibility for both cooperative and lending bank"}</li>
                 </ul>
               </div>
-              <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
+              <div className="space-y-5">
+                <HexPortrait src="/images/pcic-office.png" alt="Philippine Crop Insurance Corporation regional office" badge="PCIC · REGION II AUDIT" accent="dark" />
+                <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
                 <div className="font-mono-code text-xs text-[#09452C] font-bold mb-2">{isTl ? SOLUTIONS_TL.auditorsCardTag : "AUDIT & CLAIMS TELEMETRY"}</div>
                 <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.auditorsCardTitle : "Verifiable Chain of Custody"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed">
                   {isTl ? SOLUTIONS_TL.auditorsCardDesc : "Every state transition (`MINTED → PLEDGED → IMPAIRED` or `REDEEMED`) emits an immutable Base event log—eliminating backdated paper entries during insurance claims."}
                 </p>
+                </div>
               </div>
             </div>
           </ScrollReveal>
@@ -134,7 +144,9 @@ export default function SolutionsPage() {
         <section id="operators" className="py-16 bg-[#f6faf7] scroll-mt-20">
           <ScrollReveal>
             <div className="max-w-[1040px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-              <div className="order-2 lg:order-1 bg-white border border-[#bdd3c6] rounded-[18px] p-7 shadow-xs">
+              <div className="order-2 lg:order-1 space-y-5">
+                <HexPortrait src="/images/hero-warehouse.png" alt="Philippine grain warehouse inventory" badge="ACT 2137 · WAREHOUSE" accent="green" />
+                <div className="bg-white border border-[#bdd3c6] rounded-[18px] p-7 shadow-xs">
                 <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">{isTl ? SOLUTIONS_TL.opsCardTag : "CUSTODY & RELEASE GATE"}</div>
                 <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.opsCardTitle : "Zero Unauthorized Grain Release"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
@@ -143,6 +155,7 @@ export default function SolutionsPage() {
                 <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
                   {isTl ? SOLUTIONS_TL.opsCardCta : "Explore Operator Actions →"}
                 </Link>
+                </div>
               </div>
               <div className="order-1 lg:order-2">
                 <div className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#0DA86B] mb-2">
