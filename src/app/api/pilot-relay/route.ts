@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       if (role === "warehouse" && action === "mintReceipt") {
         const pcicPolicyId = boundStr(params?.pcicPolicy, "PCIC-2026-PILOT", 48);
         const paperQuedanNo = boundStr(params?.paperQuedanNo, "QDN-2026-PILOT", 48);
-        const depositor = (params?.depositor && isAddress(params.depositor.trim()) ? params.depositor.trim() : process.env.PILOT_DEFAULT_DEPOSITOR_ADDRESS?.trim() || "0x6a7AF6c72Cf5e3040DBC0E7990dB39E6c31f607E") as `0x${string}`;
+        const depositor = (params?.depositor && isAddress(params.depositor.trim()) ? params.depositor.trim() : "0x6a7AF6c72Cf5e3040DBC0E7990dB39E6c31f607E") as `0x${string}`;
         functionName = "mintReceiptWithQuedan";
         args = [{
           commodity: Number(params?.commodity ?? 0),
