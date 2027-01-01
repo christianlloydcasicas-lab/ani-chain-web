@@ -1,22 +1,26 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { Lang } from "@/lib/landingContent";
+import { ABOUT_TL } from "@/lib/aboutContent";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { AniLogoMark } from "@/components/AniLogoMark";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function AboutPage() {
+  const [lang, setLang] = useState<Lang>("en");
+  const isTl = lang === "tl";
   return (
     <div className="min-h-screen bg-[#f6faf7] text-[#09452C]">
-      <Navbar />
+      <Navbar lang={lang} setLang={setLang} />
 
       <main>
         {/* Hero Banner */}
         <section className="py-16 lg:py-20 bg-gradient-to-b from-white to-[#eef6f1] border-b border-[#d9e6de]">
           <div className="max-w-[1040px] mx-auto px-6 animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#dcfce7] border border-[#bbf7d0] font-mono-code text-xs font-semibold uppercase text-[#09452C]">
-              About AniChain Labs
+              {isTl ? ABOUT_TL.badge : "About AniChain Labs · Verified harvests, unlocked capital."}
             </div>
             <h1 className="font-display text-4xl sm:text-5xl font-bold mt-4 mb-5 leading-tight text-[#09452C]">
               Unlocking Rural Agricultural Credit Through{" "}
@@ -37,7 +41,7 @@ export default function AboutPage() {
                   Our Mission
                 </div>
                 <h2 className="font-display text-3xl font-bold mb-4">
-                  Ending Double-Pledging Without Disrupting Warehouse Operations
+                  {isTl ? ABOUT_TL.missionTitle : "Ending Double-Pledging Without Disrupting Warehouse Operations"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-4">
                   Across Cagayan Valley, Central Luzon, and Visayas, smallholder grain farmers store harvested palay and corn in cooperative warehouses—yet rural banks often hesitate to lend against paper <em>quedans</em> due to verification delays and collateral fraud risks.
@@ -149,7 +153,7 @@ export default function AboutPage() {
                   Partner With AniChain Labs
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">
-                  Ready to Test Digital Quedan Verification?
+                  {isTl ? ABOUT_TL.ctaTitle : "Ready to Test Digital Quedan Verification?"}
                 </h2>
                 <p className="text-sm sm:text-base text-[#d4e6dc] leading-relaxed">
                   Explore our live Base Sepolia sandbox registry or open the operator console to walk through minting, pledging, and redeeming a sample grain lot.
@@ -160,7 +164,7 @@ export default function AboutPage() {
                   href="/dashboard"
                   className="px-5 py-3.5 rounded-[11px] bg-[#0DA86B] hover:bg-[#10b981] text-white font-semibold text-sm transition-colors"
                 >
-                  Open Console →
+                  {isTl ? ABOUT_TL.ctaBtn : "Open Console →"}
                 </Link>
                 <Link
                   href="/#registry"
