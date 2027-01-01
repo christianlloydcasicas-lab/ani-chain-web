@@ -43,19 +43,19 @@ export default function SolutionsPage() {
                   {isTl ? SOLUTIONS_TL.coopsTitle : "Turn Harvested Grain Into Bank-Ready Collateral Without Crypto Complexity"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-5">
-                  Farmers never need a crypto wallet, seed phrase, or gas fees. Cooperative staff log weigh-in tickets and moisture readings once, generating an instant digital <em>quedan</em> and printable QR sack tag.
+                  {isTl ? SOLUTIONS_TL.coopsDesc : "Farmers never need a crypto wallet, seed phrase, or gas fees. Cooperative staff log weigh-in tickets and moisture readings once, generating an instant digital quedan and printable QR sack tag."}
                 </p>
                 <ul className="space-y-2.5 text-sm text-[#365343]">
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Mobile-friendly weigh-in &amp; moisture logging (`13%–14%`)</li>
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Printable QR lot tags for physical warehouse sack stacks</li>
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Faster working-capital loan approvals at partner rural banks</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.coopsBullets[0] : "Mobile-friendly weigh-in & moisture logging (`13%–14%`)"}</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.coopsBullets[1] : "Printable QR lot tags for physical warehouse sack stacks"}</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.coopsBullets[2] : "Faster working-capital loan approvals at partner rural banks"}</li>
                 </ul>
               </div>
               <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
                 <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">{isTl ? SOLUTIONS_TL.coopsCardTag : "COOP WORKFLOW SNAPSHOT"}</div>
                 <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.coopsCardTitle : "From Scale Ticket to QR Lot Tag in 60 Seconds"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
-                  Each minted receipt binds the farmer’s cooperative ID, commodity variety (Yellow Corn, White Corn, Palay), net weight, and PCIC policy number into a single verifiable record.
+                  {isTl ? SOLUTIONS_TL.coopsCardDesc : "Each minted receipt binds the farmer’s cooperative ID, commodity variety (Yellow Corn, White Corn, Palay), net weight, and PCIC policy number into a single verifiable record."}
                 </p>
                 <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
                   {isTl ? SOLUTIONS_TL.coopsCardCta : "Try Warehouse Minting in Console →"}
@@ -73,7 +73,7 @@ export default function SolutionsPage() {
                 <div className="font-mono-code text-xs text-[#b45309] font-bold mb-2">{isTl ? SOLUTIONS_TL.banksCardTag : "CREDIT RISK PROTECTION"}</div>
                 <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.banksCardTitle : "Cryptographic Lien Lock (`PLEDGED` State)"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
-                  Once a rural bank locks a receipt as collateral, the smart contract blocks any second pledge or warehouse withdrawal until the lender explicitly releases the lien upon loan repayment.
+                  {isTl ? SOLUTIONS_TL.banksCardDesc : "Once a rural bank locks a receipt as collateral, the smart contract blocks any second pledge or warehouse withdrawal until the lender explicitly releases the lien upon loan repayment."}
                 </p>
                 <Link href="/verify" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
                   {isTl ? SOLUTIONS_TL.banksCardCta : "Open Public Quedan Verifier →"}
@@ -87,12 +87,12 @@ export default function SolutionsPage() {
                   {isTl ? SOLUTIONS_TL.banksTitle : "Verify Collateral Authenticity & Lien Priority in Seconds"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-5">
-                  Eliminate phone-tag with distant warehouses and prevent duplicate financing across competing lenders. Loan officers scan a QR tag or enter a receipt ID to verify live collateral status before disbursing pesos.
+                  {isTl ? SOLUTIONS_TL.banksDesc : "Eliminate phone-tag with distant warehouses and prevent duplicate financing across competing lenders. Loan officers scan a QR tag or enter a receipt ID to verify live collateral status before disbursing pesos."}
                 </p>
                 <ul className="space-y-2.5 text-sm text-[#365343]">
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Instant confirmation that a receipt is `MINTED` and unencumbered</li>
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Exclusive bank custody lock (`PLEDGED`) aligned with RA 11057</li>
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Direct verification of active PCIC crop insurance policy numbers</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.banksBullets[0] : "Instant confirmation that a receipt is `MINTED` and unencumbered"}</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.banksBullets[1] : "Exclusive bank custody lock (`PLEDGED`) aligned with RA 11057"}</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.banksBullets[2] : "Direct verification of active PCIC crop insurance policy numbers"}</li>
                 </ul>
               </div>
             </div>
@@ -111,19 +111,19 @@ export default function SolutionsPage() {
                   {isTl ? SOLUTIONS_TL.auditorsTitle : "Immutable Pre-Calamity Stock Proof & Impairment Logs"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-5">
-                  When typhoons or flooding strike Cagayan Valley or Visayas warehouses, adjusters need indisputable proof of stored grain volume prior to the event. AniChain timestamps every deposit and lets authorized auditors flag verified damage (`IMPAIRED`).
+                  {isTl ? SOLUTIONS_TL.auditorsDesc : "When typhoons or flooding strike Cagayan Valley or Visayas warehouses, adjusters need indisputable proof of stored grain volume prior to the event. AniChain timestamps every deposit and lets authorized auditors flag verified damage (`IMPAIRED`)."}
                 </p>
                 <ul className="space-y-2.5 text-sm text-[#365343]">
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Timestamped pre-typhoon deposit records linked to PCIC policy IDs</li>
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Dedicated `AUDITOR_ROLE` for transparent calamity impairment tagging</li>
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Real-time visibility for both cooperative and lending bank</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.auditorsBullets[0] : "Timestamped pre-typhoon deposit records linked to PCIC policy IDs"}</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.auditorsBullets[1] : "Dedicated `AUDITOR_ROLE` for transparent calamity impairment tagging"}</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.auditorsBullets[2] : "Real-time visibility for both cooperative and lending bank"}</li>
                 </ul>
               </div>
               <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7">
                 <div className="font-mono-code text-xs text-[#09452C] font-bold mb-2">{isTl ? SOLUTIONS_TL.auditorsCardTag : "AUDIT & CLAIMS TELEMETRY"}</div>
                 <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.auditorsCardTitle : "Verifiable Chain of Custody"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed">
-                  Every state transition (`MINTED → PLEDGED → IMPAIRED` or `REDEEMED`) emits an immutable Base event log—eliminating backdated paper entries during insurance claims.
+                  {isTl ? SOLUTIONS_TL.auditorsCardDesc : "Every state transition (`MINTED → PLEDGED → IMPAIRED` or `REDEEMED`) emits an immutable Base event log—eliminating backdated paper entries during insurance claims."}
                 </p>
               </div>
             </div>
@@ -138,7 +138,7 @@ export default function SolutionsPage() {
                 <div className="font-mono-code text-xs text-[#0DA86B] font-bold mb-2">{isTl ? SOLUTIONS_TL.opsCardTag : "CUSTODY & RELEASE GATE"}</div>
                 <div className="font-display text-xl font-bold mb-3">{isTl ? SOLUTIONS_TL.opsCardTitle : "Zero Unauthorized Grain Release"}</div>
                 <p className="text-sm text-[#4b6658] leading-relaxed mb-4">
-                  Warehousemen see immediately whether a sack stack is locked by a bank lien before releasing grain to a buyer or miller, protecting the warehouse from Act No. 2137 liability.
+                  {isTl ? SOLUTIONS_TL.opsCardDesc : "Warehousemen see immediately whether a sack stack is locked by a bank lien before releasing grain to a buyer or miller, protecting the warehouse from Act No. 2137 liability."}
                 </p>
                 <Link href="/dashboard" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0DA86B] hover:text-[#09452C]">
                   {isTl ? SOLUTIONS_TL.opsCardCta : "Explore Operator Actions →"}
@@ -152,12 +152,12 @@ export default function SolutionsPage() {
                   {isTl ? SOLUTIONS_TL.opsTitle : "Post-Drying Shrinkage Logs & Bank-Gated Release"}
                 </h2>
                 <p className="text-[#365343] leading-relaxed mb-5">
-                  Maintain accurate net dry-weight records and enforce strict release rules. Once the lender marks a loan settled, the operator executes final redemption (`REDEEMED`) to close out the lot cleanly.
+                  {isTl ? SOLUTIONS_TL.opsDesc : "Maintain accurate net dry-weight records and enforce strict release rules. Once the lender marks a loan settled, the operator executes final redemption (`REDEEMED`) to close out the lot cleanly."}
                 </p>
                 <ul className="space-y-2.5 text-sm text-[#365343]">
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Clear separation between `WAREHOUSE_OPERATOR` and `DEFAULT_ADMIN`</li>
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Instant QR scan lookup on any warehouse smartphone</li>
-                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> Full audit trail from harvest intake to final buyer release</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.opsBullets[0] : "Clear separation between `WAREHOUSE_OPERATOR` and `DEFAULT_ADMIN`"}</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.opsBullets[1] : "Instant QR scan lookup on any warehouse smartphone"}</li>
+                  <li className="flex gap-2.5"><span className="text-[#0DA86B] font-bold">✓</span> {isTl ? SOLUTIONS_TL.opsBullets[2] : "Full audit trail from harvest intake to final buyer release"}</li>
                 </ul>
               </div>
             </div>
@@ -180,14 +180,14 @@ export default function SolutionsPage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {[
+                {(isTl ? SOLUTIONS_TL.primitives : [
                   { title: "CDA Cooperative Accreditation", desc: "Only verified CDA cooperatives can issue receipts on-chain." },
                   { title: "Act No. 2137 Quedan & Lien Log", desc: "Binds physical Paper Quedan # and prior warehouse storage liens (PHP)." },
                   { title: "Net Dry Weight & Moisture Audit", desc: "Tracks intake weight and post-drying shrinkage (12%–14% moisture)." },
                   { title: "Enforceable Bank Collateral Locks", desc: "Cryptographic PLEDGED lock blocks duplicate loans or early release." },
                   { title: "PCIC Policy & Calamity Freeze", desc: "Links crop insurance policies and logs auditor-verified impairment." },
                   { title: "Zero-Wallet QR & Base Proof", desc: "Any phone scans the sack tag to verify live Base Sepolia status." },
-                ].map((item) => (
+                ]).map((item) => (
                   <div key={item.title} className="rounded-[16px] bg-white/8 border border-white/15 p-5">
                     <div className="flex items-center gap-2 font-display font-bold text-base text-white mb-1.5">
                       <span className="text-[#34d399]">✓</span> {item.title}
@@ -199,7 +199,7 @@ export default function SolutionsPage() {
 
               <div className="rounded-[14px] bg-white/10 border border-white/20 px-5 py-4 text-xs sm:text-sm text-[#ecfdf5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <span>
-                  <strong className="text-[#A7F3D0]">Built for governance, not experimentation:</strong> Evidence is recorded once at weigh-in and reused across lending, insurance, and regulatory audits.
+                  <strong className="text-[#A7F3D0]">{isTl ? SOLUTIONS_TL.bannerLead : "Built for governance, not experimentation:"}</strong> {isTl ? SOLUTIONS_TL.bannerBody : "Evidence is recorded once at weigh-in and reused across lending, insurance, and regulatory audits."}
                 </span>
                 <Link
                   href="/dashboard"
