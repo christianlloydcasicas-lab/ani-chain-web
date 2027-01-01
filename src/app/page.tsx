@@ -1,6 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { createPublicClient, http, fallback } from "viem";
+import { baseSepolia } from "viem/chains";
+import { ANI_RECEIPT_CONFIG } from "@/contracts/aniReceiptConfig";
 import Image from "next/image";
 import Link from "next/link";
 import LandingRegistry from "@/components/LandingRegistry";
@@ -18,6 +21,49 @@ export default function HomePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
   const [packetOpen, setPacketOpen] = useState(false);
+  const [liveStats, setLiveStats] = useState({ totalCount: 8, activeKg: 16550, cumulativeKg: 28215 });
+
+  useEffect(() => {
+    let active = true;
+    const client = createPublicClient({
+      chain: baseSepolia,
+      transport: fallback([
+        http("/api/rpc"),
+        http("https://base.org"),
+        http("https://publicnode.com"),
+      ]),
+    });
+
+    async function loadLiveHeroStats() {
+      try {
+        let count = 0;
+        let activeSum = 0;
+        let totalSum = 0;
+        for (let i = 1n; i <= 50n; i++) {
+          const r = await client.readContract({
+            address: ANI_RECEIPT_CONFIG.address,
+            abi: ANI_RECEIPT_CONFIG.abi,
+            functionName: "receipts",
+            args: [i],
+          });
+          if (!r || r.receiptId === 0n) break;
+          count++;
+          const kg = Number(r.netWeightKg);
+          totalSum += kg;
+          const st = Number(r.status);
+          if (!r.isImpaired && st !== 3) {
+            activeSum += kg;
+          }
+        }
+        if (active && count > 0) {
+          setLiveStats({ totalCount: count, activeKg: activeSum, cumulativeKg: totalSum });
+        }
+      } catch {}
+    }
+
+    loadLiveHeroStats();
+    return () => { active = false; };
+  }, []);
 
   const t = LANDING_COPY[lang];
   const isTl = lang === "tl";
@@ -82,16 +128,20 @@ export default function HomePage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[#d9e6de] pt-6">
                   <div>
                     <div className="flex items-center gap-2">
-                      <b className="font-display text-[28px] font-bold text-[#09452C]"><AnimatedCounter target={4} /></b>
+                      <b className="font-display text-[28px] font-bold text-[#09452C]"><AnimatedCounter key={liveStats.totalCount} target={liveStats.totalCount} /></b>
                       <span className="font-mono-code text-[10px] font-semibold px-2 py-0.5 rounded bg-[#fef3c7] text-[#92400e] border border-[#fcd34d]">
                         {t.sampleBadge}
                       </span>
                     </div>
-                    <span className="text-sm font-medium text-[#4b6658]">{t.stat1Label}</span>
+                    <span className="text-sm font-medium text-[#4b6658]">{isTl ? "Mga on-chain na resibo" : "On-chain receipts"}</span>
                   </div>
                   <div>
-                    <b className="block font-display text-[28px] font-bold text-[#09452C]">{t.stat2Value}</b>
-                    <span className="text-xs font-medium text-[#4b6658] leading-snug block">{t.stat2Label}</span>
+                    <b className="block font-display text-[28px] font-bold text-[#09452C]">{liveStats.activeKg.toLocaleString("en-US")} kg</b>
+                    <span className="text-xs font-medium text-[#4b6658] leading-snug block">
+                      {isTl
+                        ? `Aktibong naka-tokenize (${liveStats.cumulativeKg.toLocaleString("en-US")} kg kabuuan)`
+                        : `Active tokenized (${liveStats.cumulativeKg.toLocaleString("en-US")} kg cumulative)`}
+                    </span>
                   </div>
                   <div>
                     <b className="block font-display text-[28px] font-bold text-[#09452C]">{t.stat3Value}</b>
