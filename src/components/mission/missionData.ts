@@ -126,8 +126,7 @@ export const EXPANSION_REGIONS: RegionNode[] = [
     regionName: "Region II · Cagayan Valley",
     shortName: "Cagayan Valley",
     focusProvinces: "Isabela (Ilagan, Cauayan, Santiago) → Cagayan",
-    cx: 175,
-    cy: 76,
+    cx: 492, cy: 232,
     palay2026: {
       headline: "PSA 2026 Q2 & Q3 National Leader",
       volume: "1.20M MT (Q2) · 375.40K MT (Q3)",
@@ -153,8 +152,7 @@ export const EXPANSION_REGIONS: RegionNode[] = [
     regionName: "Region III · Central Luzon",
     shortName: "Central Luzon",
     focusProvinces: "Nueva Ecija (Cabanatuan), Tarlac",
-    cx: 144,
-    cy: 132,
+    cx: 438, cy: 336,
     palay2026: {
       headline: "PSA 2026 Highest Yielding Rice Bowl",
       volume: "826.10K MT (Q1) · 1.10M MT (Q2)",
@@ -180,8 +178,7 @@ export const EXPANSION_REGIONS: RegionNode[] = [
     regionName: "Region X · Northern Mindanao",
     shortName: "Northern Mindanao",
     focusProvinces: "Bukidnon (Valencia, Malaybalay), Misamis Oriental",
-    cx: 242,
-    cy: 312,
+    cx: 676, cy: 775,
     palay2026: {
       headline: "PSA 2026 Top-3 Yield Performer",
       volume: "High-efficiency irrigated river basins",
@@ -207,8 +204,7 @@ export const EXPANSION_REGIONS: RegionNode[] = [
     regionName: "Region XII & BARMM · Southern Grain Belt",
     shortName: "SOCCSKSARGEN / BARMM",
     focusProvinces: "South Cotabato, Sultan Kudarat, Maguindanao",
-    cx: 238,
-    cy: 356,
+    cx: 678, cy: 868,
     palay2026: {
       headline: "PSA 2026 Q3 Wet-Season Powerhouse",
       volume: "375.33K MT (SOCCSKSARGEN) · 290.20K MT (BARMM)",
