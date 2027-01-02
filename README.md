@@ -7,6 +7,12 @@
 
 ---
 
+## Protocol Litepaper (v1.0)
+
+- **Download PDF (GitHub):** [AniChain Protocol Litepaper v1.0](./public/AniChain_Protocol_Litepaper_v1.pdf)
+- **Live Web Mirror:** [ani-chain-web.vercel.app/AniChain_Protocol_Litepaper_v1.pdf](https://vercel.app)
+- **Scope:** ERC-1155 Digital Quedan state machine, anti-double-pledging transfer locks, Philippine statutory alignment (Act No. 2137 & RA 11057 PPSA), Halmos & Slither formal verification, B2B revenue model, and 2026–2028 PSA-anchored regional rollout.
+
 ## Key Features & Architecture
 
 * **Walletless Public Audit Mode:** Anyone visiting the dashboard or scanning a sack QR tag can read real-time warehouse receipt data directly from Base Sepolia without installing MetaMask.
