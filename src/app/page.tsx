@@ -180,7 +180,7 @@ export default function HomePage() {
                   <div className="p-6 bg-white">
                     <div className="flex items-center justify-between gap-3 mb-3">
                       <div className="flex items-center gap-2.5">
-                        <AniLogoMark className="w-8 h-8" />
+                        <AniLogoMark className="w-8 h-8" mode="icon" />
                         <div>
                           <div className="font-mono-code text-[10px] font-bold tracking-wider text-[#0DA86B]">
                             COLLATERAL ASSET PROOF · ERC-1155
@@ -574,8 +574,7 @@ export default function HomePage() {
         <div className="max-w-[1180px] mx-auto px-6 flex flex-col sm:flex-row justify-between gap-6 items-start sm:items-center">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5 font-display font-bold text-base text-[#eef6f1]">
-              <AniLogoMark className="w-8 h-8" variant="inverse" />
-              <span className="tracking-tight"><span className="text-white">Ani</span><span className="text-[#A7F3D0]">Chain</span></span>
+              <AniLogoMark className="h-10 w-36" variant="inverse" mode="wordmark" />
               <span className="font-mono-code text-[11px] font-normal text-[#34d399] bg-[#34d399]/10 border border-[#34d399]/30 px-2 py-0.5 rounded">
                 Built by AniChain Labs
               </span>

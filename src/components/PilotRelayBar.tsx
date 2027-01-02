@@ -119,7 +119,7 @@ export function PilotRelayBar({
     <section className="rounded-[18px] bg-white border border-[#bdd3c6] p-6 shadow-xs space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <AniLogoMark className="w-10 h-10 shrink-0" />
+          <AniLogoMark className="w-10 h-10 shrink-0" mode="icon" />
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-display text-xl sm:text-2xl font-bold text-[#09452C]">

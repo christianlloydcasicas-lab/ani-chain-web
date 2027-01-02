@@ -257,11 +257,7 @@ export default function SolutionsPage() {
       <footer className="bg-[#0b1f16] border-t border-[#1e3a2e] py-10 text-[#c8ddd2] text-sm">
         <div className="max-w-[1180px] mx-auto px-6 flex flex-col sm:flex-row justify-between gap-6 items-start sm:items-center">
           <div className="flex items-center gap-2.5 font-display font-bold text-base">
-            <AniLogoMark className="w-8 h-8" variant="inverse" />
-            <span>
-              <span className="text-white">Ani</span>
-              <span className="text-[#A7F3D0]">Chain</span>
-            </span>
+            <AniLogoMark className="h-10 w-36" variant="inverse" mode="wordmark" />
           </div>
           <div className="font-mono-code text-xs text-[#8fa89b]">
             {isTl ? SOLUTIONS_TL.footerText : "© 2026 AniChain Labs · Built for Philippine Agri-Finance"}

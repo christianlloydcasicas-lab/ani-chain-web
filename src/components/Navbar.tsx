@@ -33,15 +33,8 @@ export function Navbar({ lang, setLang }: NavbarProps) {
       className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#d9e6de] shadow-xs"
     >
       <div className="max-w-[1180px] mx-auto px-6 h-[72px] flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 font-display font-bold text-[22px] tracking-tight">
-          <AniLogoMark className="w-[38px] h-[38px]" />
-          <span>
-            <span className="text-[#09452C]">Ani</span>
-            <span className="text-[#0DA86B]">Chain</span>
-            <small className="block font-mono-code text-[10px] tracking-[0.14em] text-[#0DA86B] font-semibold uppercase -mt-0.5">
-              Base Sepolia Testnet
-            </small>
-          </span>
+        <Link href="/" className="flex items-center">
+          <AniLogoMark className="h-12 w-44" mode="wordmark" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#365343]">

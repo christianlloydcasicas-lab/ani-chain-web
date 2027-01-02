@@ -62,7 +62,7 @@ export default function AboutPage() {
               </div>
               <div className="bg-[#f6faf7] border border-[#bdd3c6] rounded-[18px] p-7 space-y-4">
                 <div className="flex items-center gap-3">
-                  <AniLogoMark className="w-10 h-10" />
+                  <AniLogoMark className="w-10 h-10" mode="icon" />
                   <div>
                     <div className="font-display font-bold text-lg">AniChain Labs</div>
                     <div className="font-mono-code text-xs text-[#4b6658]">{isTl ? ABOUT_TL.labSub : "Agri-Fintech Infrastructure R&D"}</div>
@@ -226,11 +226,7 @@ export default function AboutPage() {
       <footer className="bg-[#0b1f16] border-t border-[#1e3a2e] py-10 text-[#c8ddd2] text-sm">
         <div className="max-w-[1180px] mx-auto px-6 flex flex-col sm:flex-row justify-between gap-6 items-start sm:items-center">
           <div className="flex items-center gap-2.5 font-display font-bold text-base">
-            <AniLogoMark className="w-8 h-8" variant="inverse" />
-            <span>
-              <span className="text-white">Ani</span>
-              <span className="text-[#A7F3D0]">Chain</span>
-            </span>
+            <AniLogoMark className="h-10 w-36" variant="inverse" mode="wordmark" />
           </div>
           <div className="font-mono-code text-xs text-[#8fa89b]">
             {isTl ? ABOUT_TL.footerText : "© 2026 AniChain Labs · Built for Philippine Agri-Finance"}
