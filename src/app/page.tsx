@@ -13,6 +13,7 @@ import { Navbar } from "@/components/Navbar";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { LANDING_COPY, Lang } from "@/lib/landingContent";
+import MissionAndRoadmap from "@/components/MissionAndRoadmap";
 
 export default function HomePage() {
   const [lang, setLang] = useState<Lang>("en");
@@ -560,6 +561,11 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
+          </ScrollReveal>
+        </section>
+        <section id="mission-roadmap" className="max-w-[1180px] mx-auto px-6 pb-16">
+          <ScrollReveal>
+            <MissionAndRoadmap />
           </ScrollReveal>
         </section>
       </main>
