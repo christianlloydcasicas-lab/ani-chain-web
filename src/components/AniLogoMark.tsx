@@ -7,7 +7,7 @@ export interface AniLogoMarkProps {
 }
 
 export function AniLogoMark({
-  className = "h-11 w-40",
+  className = "h-11 w-44",
   variant = "default",
   mode = "wordmark",
 }: AniLogoMarkProps) {
@@ -38,17 +38,14 @@ export function AniLogoMark({
     <span
       className={
         "relative inline-flex shrink-0 items-center justify-center overflow-hidden " +
-        (isInverse ? "rounded-lg bg-white px-2.5 py-1 " : "") +
+        (isInverse ? "rounded-lg bg-white/95 px-2.5 py-1 shadow-xs " : "") +
         className
       }
     >
       <img
         src="/ani-wordmark.png"
         alt="AniChain — Verified Harvests • Unlocked Capital"
-        className={
-          "h-full w-full scale-[1.68] object-contain select-none " +
-          (isInverse ? "" : "mix-blend-multiply")
-        }
+        className="h-full w-full scale-[1.68] object-contain select-none"
       />
     </span>
   );
