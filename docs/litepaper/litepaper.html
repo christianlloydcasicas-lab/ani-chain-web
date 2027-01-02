@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AniChain Litepaper v1.0</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; color: #0b1f16; }
+    .page { width: 210mm; height: 297mm; padding: 18mm; box-sizing: border-box; page-break-after: always; position: relative; }
+    .cover { background: radial-gradient(circle at center, #0e4d33 0%, #062116 100%); color: #eef6f1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .cover h1 { font-size: 38px; letter-spacing: 0.08em; margin: 0 0 12px; }
+    .badge { border: 1px solid #34d399; color: #34d399; padding: 6px 18px; border-radius: 99px; font-size: 13px; letter-spacing: 0.2em; }
+    .header { border-bottom: 2px solid #059669; padding-bottom: 8px; margin-bottom: 18px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #059669; }
+    h2 { color: #09452c; font-size: 20px; margin-top: 0; }
+    p, li { font-size: 12px; line-height: 1.6; color: #243b30; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .card { background: #f2f7f4; border: 1px solid #bdd3c6; border-radius: 10px; padding: 12px; }
+    .card h3 { margin: 0 0 6px; font-size: 13px; color: #0b1f16; }
+    .footer { position: absolute; bottom: 12mm; left: 18mm; right: 18mm; border-top: 1px solid #d9e6de; padding-top: 6px; display: flex; justify-content: space-between; font-size: 10px; color: #4b6658; }
+  </style>
+</head>
+<body>
+  <div class="page cover">
+    <h1>ANICHAIN PROTOCOL</h1>
+    <div class="badge">LITEPAPER v1.0</div>
+    <p style="color:#a7f3d0; max-width:420px; margin-top:24px;">Verifiable Digital Warehouse Receipts &amp; Non-Double-Pledgeable Agricultural Collateral on Base</p>
+  </div>
+
+  <div class="page">
+    <div class="header"><span>ANICHAIN PROTOCOL LITEPAPER</span><span>DISCLAIMER &amp; SCOPE</span></div>
+    <h2>1. Regulatory &amp; Prototype Notice</h2>
+    <p>AniChain Labs is an independent agricultural fintech software initiative in the Philippines. AniChain provides non-custodial software infrastructure and does not operate as a bank, lender, insurer, or bonded warehouseman.</p>
+    <p>Smart contracts are deployed on Base Sepolia for cooperative and rural bank pilot evaluation. This document is informational and does not constitute financial, legal, or investment advice.</p>
+    <div class="footer"><span>AniChain Labs · Philippines</span><span>Page 2</span></div>
+  </div>
+
+  <div class="page">
+    <div class="header"><span>ANICHAIN PROTOCOL LITEPAPER</span><span>EXECUTIVE SUMMARY</span></div>
+    <h2>2. Solving Post-Harvest Distress Selling</h2>
+    <p>Smallholder rice and corn farmers in Isabela and across the Philippines often sell wet grain immediately after harvest at depressed farmgate prices because paper warehouse receipts (quedans) face double-pledging risks and slow bank verification.</p>
+    <div class="grid">
+      <div class="card"><h3>Non-Double-Pledgeable Collateral</h3><p>ERC-1155 transfer locks prevent pledged grain lots from being re-pledged or redeemed while under bank lien.</p></div>
+      <div class="card"><h3>Walletless Field &amp; Bank QR Audit</h3><p>Physical sack tags link to live on-chain weight, moisture, CDA co-op status, and PCIC policy data via any smartphone.</p></div>
+      <div class="card"><h3>Statutory Alignment</h3><p>Designed around Philippine Warehouse Receipts Law (Act No. 2137) and the Personal Property Security Act (RA 11057).</p></div>
+      <div class="card"><h3>Four-Layer Security Assurance</h3><p>Validated using Slither static analysis, Halmos formal proofs, Foundry fuzzing, and Hardhat lifecycle tests.</p></div>
+    </div>
+    <div class="footer"><span>AniChain Labs · Base Sepolia</span><span>Page 3</span></div>
+  </div>
+
+  <div class="page">
+    <div class="header"><span>ANICHAIN PROTOCOL LITEPAPER</span><span>ARCHITECTURE &amp; ROADMAP</span></div>
+    <h2>3. Protocol Lifecycle &amp; 2026–2028 Rollout</h2>
+    <ul>
+      <li><strong>Phase 01 (Live on Base Sepolia):</strong> Digital Quedan minting, CDA cooperative verification, collateral lien locking, PCIC calamity flagging, and QR verification.</li>
+      <li><strong>Phase 02 (Q1–Q2 2027):</strong> Sponsored gasless web logins for warehouse and rural bank staff, plus partial tranche lien releases.</li>
+      <li><strong>Phase 03 (Q3–Q4 2027):</strong> Automated PCIC weather claim triggers and farmer credit passports for lower-rate input loans.</li>
+      <li><strong>Phase 04 (2028):</strong> Institutional miller bidding portal and automated Peso settlement rails across Region II, Region III, Region X, and Region XII/BARMM.</li>
+    </ul>
+    <div class="footer"><span>ani-chain-web.vercel.app</span><span>Page 4</span></div>
+  </div>
+</body>
+</html>
