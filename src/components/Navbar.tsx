@@ -88,6 +88,15 @@ export function Navbar({ lang, setLang }: NavbarProps) {
               </button>
             </div>
           )}
+          <a
+            href="/AniChain_Protocol_Litepaper_v1.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            download="AniChain_Protocol_Litepaper_v1.pdf"
+            className="hidden sm:inline-flex items-center gap-1.5 border border-[#bdd3c6] bg-[#f1f7f3] hover:bg-[#e2f0e8] hover:border-[#0DA86B] text-[#09452C] font-semibold text-[13px] px-3.5 py-2.5 rounded-[10px] transition-all"
+          >
+            {isTl ? "Litepaper" : "Litepaper"} ↓
+          </a>
           <Link
             href="/dashboard"
             className="inline-flex items-center gap-1.5 bg-[#09452C] hover:bg-[#0DA86B] text-white font-semibold text-[13.5px] px-4 py-2.5 rounded-[10px] shadow-sm transition-all"
@@ -126,6 +135,20 @@ export function Navbar({ lang, setLang }: NavbarProps) {
                 <div className="font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">{isTl ? "Makipagtulungan sa Amin" : "Partner With Us"}</div>
                 <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Magpa-iskedyul ng demo para sa inyong lending desk" : "Request a walkthrough for your lending desk"}</p>
               </Link>
+              <a
+                href="/AniChain_Protocol_Litepaper_v1.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="AniChain_Protocol_Litepaper_v1.pdf"
+                onClick={() => setOpenMenu(null)}
+                className="block group rounded-xl p-3 -m-3 hover:bg-[#f6faf7]"
+              >
+                <div className="flex items-center gap-2 font-display text-lg font-bold text-[#09452C] group-hover:text-[#0DA86B]">
+                  <span>{isTl ? "Protocol Litepaper v1.0" : "Protocol Litepaper v1.0"}</span>
+                  <span className="rounded-md bg-[#e6f6ef] px-2 py-0.5 font-mono-code text-[11px] font-semibold text-[#09452C]">PDF</span>
+                </div>
+                <p className="text-sm text-[#4b6658] mt-0.5">{isTl ? "Basahin ang arkitektura, batas, at 2026–2028 roadmap" : "Technical architecture, statutory alignment & 2026–2028 roadmap"}</p>
+              </a>
             </div>
           </div>
         </div>
@@ -165,6 +188,10 @@ export function Navbar({ lang, setLang }: NavbarProps) {
           <Link href="/#flow" onClick={() => setMobileNav(false)}>{isTl ? "5-Hakbang na Proseso" : "5-Step Flow"}</Link>
           <Link href="/#registry" onClick={() => setMobileNav(false)}>{isTl ? "Live na Rehistro" : "Live Registry"}</Link>
           <Link href="/verify" onClick={() => setMobileNav(false)}>{isTl ? "I-verify ang Quedan" : "Verify Quedan"}</Link>
+          <a href="/AniChain_Protocol_Litepaper_v1.pdf" target="_blank" rel="noopener noreferrer" download="AniChain_Protocol_Litepaper_v1.pdf" onClick={() => setMobileNav(false)} className="pt-1 border-t border-[#e5efe9] font-semibold text-[#09452C] flex items-center justify-between">
+            <span>{isTl ? "I-download ang Litepaper (PDF)" : "Download Protocol Litepaper (PDF)"}</span>
+            <span>↓</span>
+          </a>
         </div>
       )}
     </header>
